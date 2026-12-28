@@ -5,7 +5,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 ## Commands (run from repo root)
 `tools/skillrun.py NAME.py ...` runs any skill script from any shell.
 - Setup:    `python -X utf8 tools/doctor_check.py` (phase-0 check: doctor, guard, smoke of the original disc)
-- Build:    `python -X utf8 tools/build.py` -> build/salaryman_en.bin + .cue (not written yet: phase 3; must call `check_rom.check()` first)
+- Build:    `python -X utf8 tools/build.py` -> build/salaryman_en.bin + .cue (checks the dump first, then unpacks a fresh tree)
+- Identity: `python -X utf8 -m pytest -q tests/test_identity.py` (slow, excluded from pre-commit)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (ends on the title; original disc: `"rom/Salaryman Champ - Tatakau Salaryman (Japan).cue"`)
 - Warp:     `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames N --debugger` (names and N: `tools/debug/scenes.tsv`; all states: phase-2 check in `docs/status.json`; never ask the user to play to a scene)
