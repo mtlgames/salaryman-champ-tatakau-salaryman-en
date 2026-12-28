@@ -273,7 +273,7 @@ block	sprites	style	opts	jp	en
 111z	40+41	plain	keep join copy=234,46,40,8:225,59 rect=218,45,68,10 fill=2 size=10	差引残高	Balance
 112z	0	banner	size=22 align=l	お金を集めよう！	Grab the cash!
 117z	0	banner	size=22 align=l w=232	うまく崖をおりろ！	Climb down the cliff safely!
-121z	7	tiny	keep wipe=26,7,48,12:5:6,7,8 rect=26,7,50,12 fill=6 lead=6	スーパーライト1500	SUPERLITE/1500
+121z	7	tiny	keep wipe=26,7,50,12:5:6,7,8 rect=26,7,50,12 fill=6 lead=6	スーパーライト1500	SUPERLITE/1500
 121z	9	tiny	keep clear=5,18,20,6:5 rect=4,18,24,6 fill=7	アリ〼	HERE
 121z	10	tiny	keep clear=11,4,8,32:13 rect=10,3,10,34 rot=90 fill=8	大売り出し	BIG SALE
 121z	11	tiny	keep clear=3,10,10,26:13 rect=2,9,12,27 rot=90 fill=6	○○荘	OO INN

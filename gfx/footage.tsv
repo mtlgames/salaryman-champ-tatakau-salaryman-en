@@ -1,0 +1,290 @@
+frames	art	place	opts	jp	en
+# Results staircase, one row per lane and step. Tiles are 18.29 x 17.02 px here
+236	tower:123,40,9,10	-16.288,65.864,1.143,1.064	clip=0,50,106,211 mix track=1	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+237	tower:123,39,9,10	-27.718,52.032,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+238-240	tower:123,39,9,10	-32.29,53.096,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+241	tower:124,39,9,10	-25.432,57.352,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+242	tower:125,39,9,10	-19.717,61.608,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+243	tower:125,39,9,10	-31.147,64.8,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+244	tower:126,38,9,10	-25.432,52.032,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+245-247	tower:126,38,9,10	-33.433,54.16,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+248	tower:127,38,9,10	-23.146,57.352,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+249	tower:128,38,9,10	-17.431,60.544,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+250	tower:128,38,9,10	-28.861,64.8,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+251	tower:129,37,9,10	-22.003,52.032,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+252-264	tower:129,37,9,10	-32.861,54.16,1.143,1.064	clip=0,50,106,211 slack=75	忘れ物王 地方出張 花見場所取 ..	rank titles, lane 1
+236	tower:143,33,9,10	76.853,65.864,1.143,1.064	clip=107,50,217,211 mix track=1	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+237	tower:144,32,9,10	83.711,52.032,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+238-240	tower:144,32,9,10	79.139,53.096,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+241	tower:145,32,9,10	85.997,57.352,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+242	tower:146,32,9,10	91.712,61.608,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+243	tower:146,32,9,10	80.282,64.8,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+244	tower:147,31,9,10	85.997,52.032,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+245-247	tower:147,31,9,10	77.996,54.16,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+248	tower:148,31,9,10	88.283,57.352,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+249	tower:148,31,9,10	75.71,60.544,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+250	tower:149,31,9,10	82.568,64.8,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+251	tower:150,30,9,10	89.426,52.032,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+252-264	tower:150,30,9,10	78.567,54.16,1.143,1.064	clip=107,50,217,211 slack=75	通勤電車王 顧客獲得 晴れ男 ..	rank titles, lane 2
+236	tower:134,36,9,10	187.853,65.864,1.143,1.064	clip=218,50,320,211 mix track=1	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+237	tower:135,35,9,10	194.711,52.032,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+238-240	tower:135,35,9,10	190.139,53.096,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+241	tower:136,35,9,10	196.997,57.352,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+242	tower:137,35,9,10	202.712,61.608,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+243	tower:137,35,9,10	191.282,64.8,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+244	tower:138,34,9,10	196.997,52.032,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+245-247	tower:138,34,9,10	188.996,54.16,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+248	tower:139,34,9,10	199.283,57.352,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+249	tower:139,34,9,10	186.71,60.544,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+250	tower:140,34,9,10	193.568,64.8,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+251	tower:141,33,9,10	200.426,52.032,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+252-264	tower:141,33,9,10	189.567,54.16,1.143,1.064	clip=218,50,320,211 slack=75	人気者 頑張り屋 皆勤賞 ..	rank titles, lane 3
+236	005z:184	-7,8,1.155,1.06	glass=.23 tone=200,5,5 clip=0,8,320,75	1位	1ST
+237-264	005z:184	-7,8,1.155,1.06	glass=.45 tone=200,5,5 clip=0,8,320,75	1位	1ST
+236	005z:184	104,8,1.155,1.06	glass=.23 tone=200,5,5 clip=0,8,320,75	1位	1ST
+237-264	005z:184	104,8,1.155,1.06	glass=.45 tone=200,5,5 clip=0,8,320,75	1位	1ST
+236	005z:184	215.5,8,1.155,1.06	glass=.23 tone=200,5,5 clip=0,8,320,75	1位	1ST
+237-264	005z:184	215.5,8,1.155,1.06	glass=.45 tone=200,5,5 clip=0,8,320,75	1位	1ST
+# Strips of play scenes behind the captions 264-399
+265-272	ink	13,145,22,54	scroll=-8.7 any grow=2 rot=90 font=LilitaOne-Regular.ttf size=18 fill=214,38,40 ring=250,245,248 edge=1.6	まぜる	MIX
+265-274	ink	55,145,22,54	scroll=-8.7 any grow=2 rot=90 font=LilitaOne-Regular.ttf size=18 fill=38,34,200 ring=245,245,255 edge=1.6	まぜる	MIX
+288	106z:23	172,17.5,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+289	106z:23	163.3,25.3,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+290	106z:23	154.6,33.1,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+291	106z:23	145.9,40.9,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+292	106z:23	137.2,48.7,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+293	106z:23	128.5,56.5,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+294	106z:23	119.8,64.3,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+295	106z:23	111.1,72.1,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+296	106z:23	102.4,79.9,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+297	106z:23	93.7,87.7,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+298	106z:23	85,95.5,1,0.96	track=3 clip=0,33,320,210 slack=90	重要	VITAL
+324-333	081z:10	183,107.8,1,0.95	scroll=-10.88 track=1 clip=0,33,320,210 own slack=65	印	OK
+329-334	081z:10	128.4,160,1,0.95	scroll=-10.88 track=1 clip=0,33,320,210 own slack=65	印	OK
+336-342	081z:10	52.2,160,1,0.95	scroll=-10.88 track=1 clip=0,33,320,210 own slack=65	印	OK
+344-349	081z:10	21.3,134,1,0.95	scroll=-10.88 track=1 clip=0,33,320,210 own slack=65	印	OK
+320-342	096z:10	324.6,26,1.01,1	scroll=-10.87 clip=0,33,320,210 tone=25,25,25 slack=130	存じて	I am well
+320-342	096z:11	324.6,46,1.01,1	scroll=-10.87 clip=0,33,320,210 tone=25,25,25 slack=130	おります	aware of it.
+343-350	096z:5	74.8,26,1.01,1	scroll=-10.87 clip=0,33,320,210 tone=25,25,25 slack=130	お願い	We kindly
+343-350	096z:6	74.8,46,1.01,1	scroll=-10.87 clip=0,33,320,210 tone=25,25,25 slack=130	申し上げ	request
+343-350	096z:7	74.8,66,1.01,1	scroll=-10.87 clip=0,33,320,210 tone=25,25,25 slack=130	ます	your help.
+331-349	111z:40	203.5,7,0.99,0.95	scroll=-10.87 clip=290,33,390,210 follow slack=35	普通預金	Savings
+331-349	111z:41	346,7,0.99,0.95	scroll=-10.87 clip=290,33,390,210 follow slack=35	（お借入明細）	(Loan Statement)
+334	111z:6	266.5,31.5,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+335	111z:6	243.5,39,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+335	111z:5	262.5,163.9,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+336	111z:5	264.5,170.1,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+336	111z:5	244.5,159.9,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+337	111z:5	262.5,174,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+337	111z:5	274.5,56.9,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+338	111z:5	246.5,172,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+338	111z:5	237.5,52,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+339	111z:5	241.5,176,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+339	111z:5	221.4,56,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+339	111z:5	258.4,64.1,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+340	111z:5	212.5,29.8,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+340	111z:5	231.5,179.8,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+340	111z:5	210.5,59.8,1,0.96	slack=45 clip=0,33,320,210	円	(yen sign)
+348	ink	206,33,47,78	any=70 grow=2 font=LiberationSerif-Bold.ttf size=19 lead=18 fill=20,20,20 ring=255,255,255 edge=1.3	まさしく、	is/truly,
+349	ink	246,33,44,78	any=70 grow=2 font=LiberationSerif-Bold.ttf size=19 lead=18 fill=20,20,20 ring=255,255,255 edge=1.3	まさしく、	is/truly,
+350	ink	204,33,58,78	any=70 grow=2 font=LiberationSerif-Bold.ttf size=19 lead=18 fill=20,20,20 ring=255,255,255 edge=1.3	まさしく、	is/truly,
+356-369	086z:56	90.6,40,0.955,0.94	scroll=-5.32 track=2 own slack=80 clip=0,33,320,210	消火器	FIRE EXTINGUISHER
+356-359	101z:26	146,51,1,0.95	scroll=-5.32 track=2 own slack=90 clip=192,33,254,90 follow	はいて	Out
+360-381	101z:27	124.7,51,1,0.95	scroll=-5.32 track=2 own slack=90 clip=171,33,233,90 follow	とめて	Hold
+384-396	101z:28	-2.8,51,1,0.95	scroll=-5.32 track=2 own slack=90 clip=43,33,105,90 follow	すって	In
+396-399	ink	311,37,13,34	scroll=-5.3 dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	BEER
+389-398	161z:10	294,33,0.98,0.97	scroll=-5.3 track=3 clip=310,33,440,120 follow whole	イッキ	CHUG!
+# Spinning clips 456-480
+456	051z:5	95,8.5,1.12,1.1,-31	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
+457	051z:5	101,6,1.12,1.08,-28	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
+458	051z:5	108,2,1.1,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
+459	051z:5	106,6,1.18,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
+460	051z:5	114,2,1.14,1.08,-22	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
+461	066z:6	191,199,1.14,1.06,29	slack=90	梅田さん！	Umeda-san!
+462	066z:6	200,177,1.14,1.06,26	slack=90	梅田さん！	Umeda-san!
+463	066z:6	205,165.2,1.14,1.06,21	slack=90	梅田さん！	Umeda-san!
+464	066z:6	208.1,162.9,1.14,1.06,20	slack=90	梅田さん！	Umeda-san!
+465	066z:6	210.6,161.8,1.14,1.06,17	slack=110 below=197.3,230.2,313.4,167.6	梅田さん！	Umeda-san!
+466	066z:6	212.9,159.5,1.14,1.06,15	slack=110 below=266.6,195.6,313.4,171.6	梅田さん！	Umeda-san!
+467	066z:6	213.9,159.3,1.14,1.06,11	slack=110 below=262.9,199.3,310,178.3	梅田さん！	Umeda-san!
+468	066z:6	213.6,160,1.14,1.06,8	slack=110 below=258.8,203,309.3,184.5	梅田さん！	Umeda-san!
+473-480	121z:7	118,44,0.98,0.89	track=1 slack=90	スーパーライト1500	SUPERLITE 1500
+# Quiz hosts 626-645: every picture moves 23 px per frame
+626-631	168z:0	48,-11.5,1.12,1.05	scroll=23 top clip=0,5,320,40	電	RAIL
+633-634,638-639	182z:0	60,6,1.1,1.02	scroll=23 mix	問題	QUIZ
+635-637	182z:0	106,6,1.1,1.02	scroll=23	問題	QUIZ
+638-640	188z:0	53,25,1.02,0.98	scroll=23 mix	手相	PALMS READ
+642-645	188z:0	145,25,1.02,0.98	scroll=23	手相	PALMS READ
+# Play scenes 646-794
+651	086z:56	213.4,21.3,1.219,1.153		消火器	FIRE EXTINGUISHER
+652	086z:56	212.4,21.7,1.219,1.153		消火器	FIRE EXTINGUISHER
+653	086z:56	211.4,22.5,1.219,1.153		消火器	FIRE EXTINGUISHER
+654	086z:56	210.4,23.4,1.219,1.153		消火器	FIRE EXTINGUISHER
+655	086z:56	209.4,24,1.219,1.153		消火器	FIRE EXTINGUISHER
+656	086z:56	208.3,24.6,1.219,1.153		消火器	FIRE EXTINGUISHER
+657	086z:56	207.4,25.3,1.219,1.153		消火器	FIRE EXTINGUISHER
+670-674	ink	17,153,25,59	any grow=3 rot=90 font=LilitaOne-Regular.ttf size=20 fill=214,38,40 ring=250,245,248 edge=1.8	まぜる	MIX
+670-674	ink	63.5,153,25,59	any grow=3 rot=90 font=LilitaOne-Regular.ttf size=20 fill=38,34,200 ring=245,245,255 edge=1.8	まぜる	MIX
+670-674	ink	127,153,25,59	any grow=3 rot=90 font=LilitaOne-Regular.ttf size=20 fill=214,38,40 ring=250,245,248 edge=1.8	まぜる	MIX
+670-674	ink	175,153,25,59	any grow=3 rot=90 font=LilitaOne-Regular.ttf size=20 fill=38,34,200 ring=245,245,255 edge=1.8	まぜる	MIX
+670-674	ink	236,153,25,59	any grow=3 rot=90 font=LilitaOne-Regular.ttf size=20 fill=214,38,40 ring=250,245,248 edge=1.8	まぜる	MIX
+670-674	ink	286,153,25,59	any grow=3 rot=90 font=LilitaOne-Regular.ttf size=20 fill=38,34,200 ring=245,245,255 edge=1.8	まぜる	MIX
+690-693	081z:10	257.2,100,1.13,1.13		印	OK
+690-693	081z:10	225,131.5,1.13,1.13		印	OK
+690-693	081z:10	257.2,131.5,1.13,1.13		印	OK
+690-693	081z:10	289.2,131.5,1.13,1.13		印	OK
+690-693	081z:10	257.2,163.1,1.13,1.13		印	OK
+694	081z:10	312.2,100,1.13,1.13		印	OK
+694	081z:10	280,131.5,1.13,1.13		印	OK
+694	081z:10	312.2,131.5,1.13,1.13		印	OK
+694	081z:10	344.2,131.5,1.13,1.13		印	OK
+694	081z:10	312.2,163.1,1.13,1.13		印	OK
+715-717	096z:30	5.4,12.9,1.157,1.06	track=1	かしこまり	Certainly,
+715-717	096z:31	5.4,37.3,1.157,1.06	track=1	ました	right away.
+715-717	096z:30	116.4,12.9,1.157,1.06	track=1	かしこまり	Certainly,
+715-717	096z:31	116.4,37.3,1.157,1.06	track=1	ました	right away.
+715-717	096z:34	227.4,12.9,1.157,1.06	track=1	かしたまま	Certain Lee
+715-717	096z:35	227.4,37.3,1.157,1.06	track=1	でした	ran away.
+718-719	096z:12	5.4,12.9,1.157,1.06	track=1	在じて	I am wall
+718-719	096z:11	5.4,37.3,1.157,1.06	track=1	おります	aware of it.
+718-719	096z:10	116.4,12.9,1.157,1.06	track=1	存じて	I am well
+718-719	096z:11	116.4,37.3,1.157,1.06	track=1	おります	aware of it.
+718-719	096z:10	227.4,12.9,1.157,1.06	track=1	存じて	I am well
+718-719	096z:11	227.4,37.3,1.157,1.06	track=1	おります	aware of it.
+720-724	101z:26	158.375,43.188,1.149,1.059		はいて	Out
+725	106z:23	105,105.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	-6,98.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	143,105.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	254.9,27,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	32,98.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	292.4,68.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	216,65.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	70.5,76.2,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	181.9,68.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	32,185.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	104.8,185.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	143,185.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	292.5,73,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	-6,103,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	254.9,28,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	181.9,73,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	32,103,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	105,109.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	216,69.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	143.5,109.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+726	106z:23	70.5,80.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	105,118,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	254.9,30.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	292.5,81.5,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	-6,111.5,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	70.5,89.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	143,118,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	181.9,81.5,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	32,111.5,1.13,1.068	clip=0,8,320,211	重要	VITAL
+727	106z:23	216,78.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	292.5,90.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	-5.5,120.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	254.9,32.4,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	181.9,90.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	32,120.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	216.6,87,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	70.5,97.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	105,126.5,1.13,1.068	clip=0,8,320,211	重要	VITAL
+728	106z:23	143,126.5,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	-6,128.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	292.5,98.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	254.9,40.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	216.6,95.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	70.5,106.2,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	32,128.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	181.9,98.6,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	105,135.1,1.13,1.068	clip=0,8,320,211	重要	VITAL
+729	106z:23	143,135,1.13,1.068	clip=0,8,320,211	重要	VITAL
+725	106z:23	-6,185.8,1.13,1.068	clip=0,8,320,211	重要	VITAL
+730-734	111z:40	-2.2,-8.5,1.14,1.05	clip=0,8,320,212 slack=35	普通預金	Savings
+730-734	111z:41	162,-8.5,1.14,1.05	clip=0,8,320,212 slack=35	（お借入明細）	(Loan Statement)
+730	111z:6	277.6,98.8,1.14,1.064	slack=45	円	(yen sign)
+730	111z:6	70.5,111.6,1.14,1.064	slack=45	円	(yen sign)
+730	111z:5	-2.2,143.8,1.14,1.064	slack=45	円	(yen sign)
+730	111z:6	180.8,69.9,1.14,1.064	slack=45	円	(yen sign)
+730	111z:6	228.4,47,1.14,1.064	slack=45	円	(yen sign)
+730	111z:5	228.2,126.6,1.14,1.064	slack=45	円	(yen sign)
+730	111z:5	83.4,42.1,1.14,1.064	slack=45	円	(yen sign)
+730	111z:5	183.2,107,1.14,1.064	slack=45	円	(yen sign)
+731	111z:6	275.4,101,1.14,1.064	slack=45	円	(yen sign)
+731	111z:6	63.6,116,1.14,1.064	slack=45	円	(yen sign)
+731	111z:6	228.4,49.2,1.14,1.064	slack=45	円	(yen sign)
+731	111z:5	-1.2,146,1.14,1.064	slack=45	円	(yen sign)
+731	111z:5	175.8,111.6,1.14,1.064	slack=45	円	(yen sign)
+731	111z:5	221.4,131,1.14,1.064	slack=45	円	(yen sign)
+731	111z:6	187.8,74.2,1.14,1.064	slack=45	円	(yen sign)
+731	111z:5	78.8,44.1,1.14,1.064	slack=45	円	(yen sign)
+732	111z:6	201.6,82.6,1.14,1.064	slack=45	円	(yen sign)
+732	111z:6	49.6,124.4,1.14,1.064	slack=45	円	(yen sign)
+732	111z:5	121.8,6.5,1.14,1.064	slack=45	円	(yen sign)
+732	111z:6	267.4,105.1,1.14,1.064	slack=45	円	(yen sign)
+732	111z:5	75.4,48,1.14,1.064	slack=45	円	(yen sign)
+732	111z:5	5.8,150.2,1.14,1.064	slack=45	円	(yen sign)
+732	111z:5	209.8,135.1,1.14,1.064	slack=45	円	(yen sign)
+732	111z:6	229.5,53.8,1.14,1.064	slack=45	円	(yen sign)
+732	111z:5	162.4,120.1,1.14,1.064	slack=45	円	(yen sign)
+733	111z:6	253.6,111.6,1.14,1.064	slack=45	円	(yen sign)
+733	111z:6	287.9,34.2,1.14,1.064	slack=45	円	(yen sign)
+733	111z:6	35.6,132.2,1.14,1.064	slack=45	円	(yen sign)
+733	111z:5	18.4,155.5,1.14,1.064	slack=45	円	(yen sign)
+733	111z:6	214.5,88.2,1.14,1.064	slack=45	円	(yen sign)
+733	111z:5	75.4,52.6,1.14,1.064	slack=45	円	(yen sign)
+733	111z:5	148.4,128.8,1.14,1.064	slack=45	円	(yen sign)
+733	111z:5	203.8,139.4,1.14,1.064	slack=45	円	(yen sign)
+733	111z:5	115.8,10.9,1.14,1.064	slack=45	円	(yen sign)
+733	111z:5	87.8,23.8,1.14,1.064	slack=45	円	(yen sign)
+734	111z:6	274.2,41,1.14,1.064	slack=45	円	(yen sign)
+734	111z:6	248.8,63.1,1.14,1.064	slack=45	円	(yen sign)
+734	111z:5	203.8,143.8,1.14,1.064	slack=45	円	(yen sign)
+734	111z:6	25.5,136.1,1.14,1.064	slack=45	円	(yen sign)
+734	111z:6	239.8,120.1,1.14,1.064	slack=45	円	(yen sign)
+734	111z:5	32.2,164.2,1.14,1.064	slack=45	円	(yen sign)
+734	111z:5	74.2,32,1.14,1.064	slack=45	円	(yen sign)
+734	111z:5	100.8,65.5,1.14,1.064	slack=45	円	(yen sign)
+734	111z:5	81.2,57.1,1.14,1.064	slack=45	円	(yen sign)
+734	111z:6	221.5,92,1.14,1.064	slack=45	円	(yen sign)
+760-764	121z:7	34.8,12,1.15,1.04	scroll=-4 track=2	スーパーライト1500	SUPERLITE 1500
+765-769	126z:11	32.2,8.9,1.106,1.106		わ日柄もよく	so fright and bair,
+765-769	126z:10	138.4,8.7,1.106,1.106		お日柄もよく	so bright and fair,
+765-769	126z:12	245.2,8.9,1.106,1.106		おE柄もよく	so bright and hair,
+780-784	146z:0	-3.9,8.4,1.147,1.064	track=2 clip=0,40,76,110	（壁の品書き）	BEER, SAKE, TOFU ..
+780-784	146z:0	-3.9,8.4,1.147,1.064	track=2 clip=168,40,204,110	（壁の品書き）	BEER, SAKE, TOFU ..
+780-784	146z:23	178.8,53.75,1.16,1.065	track=1 slack=140	そう思うだろ？	Don't you think so?
+780-784	146z:19	3.06,141.7,1.159,1.04	track=1	思う思う	Yes, yes!
+780-784	146z:20	110.6,153,1.159,1.04	track=1	怒るなよ	Calm down!
+780-784	146z:21	218.6,141.7,1.159,1.04	own slack=50	ねるなよ	Stay awake!
+790-794	ink	99.4,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	BEER
+790-794	ink	117.3,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	SAKE
+790-794	ink	136,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	TOFU
+790-794	ink	154.6,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	RICE
+790-794	ink	171.2,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	FISH
+790-794	ink	190,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	EGGS
+790-794	ink	209.1,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	STEW
+790-794	ink	265.6,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	BEER
+790-794	ink	284.2,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	SAKE
+790-794	ink	302.4,26,12,34	dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	TOFU
+790-794	161z:25	124.5,67.44,1.152,1.09	track=1	今週の限定メニュー	WEEK'S SPECIAL
+790-794	ink	278,69,41,48	dark=18 grow=1 font=LiberationSansNarrow-Bold.ttf size=12.5 lead=11.5 fill=150,150,150	本日のおすすめ 桃の味噌風味	Today's/Special:/Peach/Miso
+790-792	161z:10	-23.5,0,1.14,1.07	track=2 whole clip=0,8,320,212 own	イッキ	CHUG!
+790	161z:11	105,-12,1.16,1.07	track=2 whole clip=0,8,320,212	イッキ	CHUG!
+793	161z:10	92,-22,1.12,1.04	track=2 whole clip=0,8,320,212 own	イッキ	CHUG!
+794	161z:10	87,-17,1.14,1.04	track=2 whole clip=0,8,320,212 own	イッキ	CHUG!
+790	161z:11	214,12,1.15,1.08	track=2 whole clip=0,8,320,212	イッキ	CHUG!
+791	161z:11	214.5,13,1.15,1.08	track=2 whole clip=0,8,320,212	イッキ	CHUG!
+792	161z:11	216,14,1.15,1.08	track=2 whole clip=0,8,320,212	イッキ	CHUG!
+793	161z:11	218,14,1.12,1.08	track=2 whole clip=0,8,320,212	イッキ	CHUG!
+794	161z:11	28,39,0.47,0.46	track=1	イッキ	CHUG!
+# Subtitle under the title logo; the logo itself stays (decision D5)
+869	009z:0	139.5,86.5,0.17,0.155	top	たたかうサラリーマン	Fighting Salaryman
+870	009z:0	126,76,0.28,0.26	top	たたかうサラリーマン	Fighting Salaryman
+871	009z:0	111,64,0.4,0.38	top	たたかうサラリーマン	Fighting Salaryman
+872	009z:0	97,56,0.52,0.45	top	たたかうサラリーマン	Fighting Salaryman
+873	009z:0	82,44,0.64,0.57	top	たたかうサラリーマン	Fighting Salaryman
+874	009z:0	66.5,33,0.765,0.68	top	たたかうサラリーマン	Fighting Salaryman
+875	009z:0	53,20,0.88,0.81	top	たたかうサラリーマン	Fighting Salaryman
+876-898	009z:0	38,5,1,0.95	top	たたかうサラリーマン	Fighting Salaryman

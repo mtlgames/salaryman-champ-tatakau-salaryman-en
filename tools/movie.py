@@ -1,4 +1,4 @@
-"""English captions in the opening movie (docs/re/movies.md).
+"""English captions in the opening movie, and English art in the play scenes it shows (footage.py; docs/re/movies.md).
 
     python -X utf8 tools/movie.py build              work/disc/tree/OPENING.STR + gfx/movie.tsv -> work/movie/OPENING.STR
     python -X utf8 tools/movie.py sheet OUT.png N..  original | English frames (numbers from 1; A-B/STEP for a range)
@@ -8,6 +8,8 @@ Only the 16 x 16 blocks a caption touches are encoded again, each in the quality
 follows the original's moves; the picture under a caption comes from a frame without it, or is filled in from around it.
 """
 import hashlib
+import json
+import os
 import re
 import sys
 import warnings
@@ -19,7 +21,11 @@ import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import footage
+import gfx
+import markers
 import mdec
+from footage import fill_in
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "work/disc/tree/OPENING.STR"
@@ -49,11 +55,8 @@ def original(n):
     return mdec.to_rgb(*mdec.planes(*mdec.parse(mdec.frame(data, shots[n - 1]), W * H // 256 * 6), W, H)).astype(np.float32)
 
 
-def fill_in(img, mask, grow=2):
-    """Paint the masked pixels from their surroundings."""
-    mask = cv2.dilate(mask.astype(np.uint8), np.ones((2 * grow + 1,) * 2, np.uint8))
-    out = cv2.inpaint(np.clip(img, 0, 255).astype(np.uint8), mask, 4, cv2.INPAINT_TELEA).astype(np.float32)
-    return np.where(mask[..., None] > 0, out, img)
+def grown(mask, by):
+    return cv2.dilate(mask.astype(np.uint8), np.ones((2 * by + 1,) * 2, np.uint8)) > 0
 
 
 def fade(frame, before, after):
@@ -206,6 +209,7 @@ def shot_faces(en):
     out.update(third)
     # 220 already shows a trace of the third face only; 236 dissolves into the stairs
     crossfade(out, 235, (236,), 237)
+    out[236] = footage.apply(236, out[236], original(236))
     return out
 
 
@@ -225,7 +229,7 @@ def shot_stairs(en):
         if n >= 245:
             band[120:182] = True
         dark = (img.max(-1) < 150) | ((img[..., 0] > 90) & (img[..., 2] < 60) & (img[..., 1] < 0.72 * img[..., 0]))
-        img = fill_in(img, dark & band, 5)
+        img = footage.apply(n, fill_in(img, dark & band, 5), img, grown(dark & band, 5))
         dx = max(0, left.get(n, 0) - 4)
         img = put(img, first, still[1][0] + dx, still[1][1])
         shown = 0 if n < 245 else 1 if n < 250 else 2 if n < 255 else 3
@@ -285,8 +289,15 @@ def shot_group(en, name):
     at_text = (x0 + slogan.shape[1] / 2 + 4, (y0 + y1) / 2 + 1)
     at_head = (g["head"][0] + title.shape[1] / 2, (g["head"][1] + g["head"][3]) / 2)
     side = [(dx, 0) for dx in range(-330, 331)]
-    rise = {315: 176, 316: 157, 317: 135, 318: 104, 319: 80, 320: 51, 321: 25}  # "pick" comes up from below
+    rise = {315: 176, 316: 157, 317: 135, 318: 104, 319: 80, 320: 51, 321: 25, 322: 0}  # "pick" comes up from below
+    known = {324: -296}  # too little of the slogan is in the frame to find it
     out = {}
+    # what stands still over the moving scenes: the line under the title, and the figure once it has landed
+    letters = grown(text | head, 3)
+    line, figure = (np.std(np.stack([original(n) for n in frames]), 0).max(-1) < 22 for frames in (range(g["shape"][0], g["rest"][0] + 8), g["rest"]))
+    line, figure = (cv2.morphologyEx((m & ~letters).astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) for m in (line, figure))
+    figure = np.where(grown(head, 3), cv2.morphologyEx(figure, cv2.MORPH_CLOSE, np.ones((41, 41), np.uint8)),
+                      cv2.morphologyEx(figure, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)))
     for n in range(g["span"][0], g["span"][1] + 1):
         frame = img = original(n)
         found, still = [], n >= g["shape"][0]
@@ -296,7 +307,7 @@ def shot_group(en, name):
         if move is not None and (miss < 75 or n in rise):
             found.append((head, title, at_head, move))
         if n >= g["slogan"]:
-            miss, move = (0, (0, 0)) if n >= g["rest"][0] else track(frame, picture, text, side)
+            miss, move = (0, (known.get(n, 0), 0)) if n in known or n >= g["rest"][0] else track(frame, picture, text, side)
             if move is not None and miss < 75:
                 found.append((text, slogan, at_text, move))
         hide = np.zeros((H, W), bool)
@@ -306,9 +317,15 @@ def shot_group(en, name):
             if gone.sum() > 40:
                 hide = cv2.morphologyEx(gone, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))
                 hide = cv2.dilate(hide, np.ones((3, 3), np.uint8)) > 0
+        free = np.zeros((H, W), bool)
         for mask, _, _, (dx, dy) in found:
             img = fill_in(img, shifted(mask, dx, dy) & ~hide, 3)
+            free |= grown(shifted(mask, dx, dy) & ~hide, 3)
         img = np.where(hide[..., None], frame, img)
+        front = hide | (line > 0) if still else hide
+        if n >= g["rest"][0]:
+            front = front | (figure > 0)
+        img = footage.apply(n, img, frame, free & ~front, front)
         for mask, art, (cx, cy), (dx, dy) in found:
             img = put(img, art, cx + dx, cy + dy, hide if mask is head else None)
         out[n] = img
@@ -322,35 +339,152 @@ def shot_quiz(en):
     one = layer([en["quiz", 1]], 27, [(25, 25, 20)], rings, font=LILITA, width=316)
     two = layer([en["quiz", 2]], 27, [(25, 25, 20)], rings, font=LILITA, width=316)
     lines = {1: (one, 66, -1), 2: (two, 99, 1)}
-    clean = original(411)
+    scene = QuizScene()
     out = {}
-    for n in range(406, 449):
-        img = original(n)
-        gold = (img[..., 0] > 150) & (img[..., 1] > 90) & (img[..., 2] < 0.55 * img[..., 0])
+    for n in range(406, 452):
         size = {406: 2.3, 407: 1.75, 408: 1.35, 409: 1.12}.get(n, 1)
-        limit = {406: 100, 407: 78, 408: 62, 409: 52}.get(n, 44)
-        gold[limit:] = False
-        if n < 406 + 4:  # the big title covers the screen: take the picture from the clean frame
-            img = np.where(cv2.dilate(gold.astype(np.uint8), np.ones((19, 19), np.uint8))[..., None] > 0, clean, img)
-            under = clean
-            gold = (under[..., 0] > 150) & (under[..., 1] > 90) & (under[..., 2] < 0.55 * under[..., 0])
-            gold[44:] = False
-        img = fill_in(img, gold, 4)
-        if n >= 412:
-            changed = np.abs(original(n) - clean).max(-1) > 24
-            band = np.zeros((H, W), bool)
-            band[50:117] = True
-            changed = cv2.morphologyEx((changed & band).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-            changed = cv2.dilate(changed, np.ones((5, 5), np.uint8)) > 0
-            img = np.where(changed[..., None], clean, img)
+        img = scene.frame(n)
         img = put(img, turned(title, 0, size) if size != 1 else title, 160, 27 + (size - 1) * 24)
         away = max(0, 416 - n) * 80
         if n >= 412:
             for art, y, way in lines.values():
                 img = put(img, art, 160 + way * away, y)
         out[n] = img
-    crossfade(out, 448, (449, 450, 451), 452)
+    for n in (449, 450, 451):
+        out[n] = scene.dissolve(n, out[n])
     return out
+
+
+QUIZ = 12  # the question shown in the movie
+ANSWERS = (2, 0, 1)  # the order of its answers there: red, green, blue (0 is the right one)
+SHOUT_Y = {438: 40, 439: 56, 440: 92, 441: 110, 442: 98, 443: 73, 444: 62, 445: 76, 446: 96, 447: 100, 448: 87, 449: 73, 450: 73, 451: 82}
+
+
+class QuizScene:
+    """The recorded quiz scene, put together again from its layers: the picture without lettering, the question and
+    answers in the game's own font, the "That's all!" dropping in, and the three figures in front."""
+
+    def __init__(self):
+        self.clean = original(411)
+        gold = (self.clean[..., 0] > 150) & (self.clean[..., 1] > 90) & (self.clean[..., 2] < 0.55 * self.clean[..., 0])
+        gold[44:] = False
+        self.clean = fill_in(self.clean, gold, 4)
+        self.boxes = np.zeros((H, W), bool)
+        self.boxes[33:91, 113:288] = True
+        self.boxes[114:200, 70:140] = True
+        self.glyphs = self.lettering(self.clean) & self.boxes
+        self.plate = fill_in(self.clean, self.glyphs, 1)
+        words = [e["en"] for e in json.loads((ROOT / "script/quiz.json").read_text(encoding="utf-8"))["entries"] if e.get("question") == QUIZ]
+        self.question, answers = words[:3], words[3:6]
+        self.answers = [answers[i] for i in ANSWERS]
+        self.font = markers.font()
+        # the captions at rest, before the figures appear
+        self.caption = grown(np.abs(original(418) - self.clean).max(-1) > 20, 2)
+        self.caption[118:] = False
+        self.front = {n: self.figures(n) for n in range(419, 438)}
+        # the green of the letters in the footage, where nothing covers them
+        self.tint = np.eye(3, dtype=np.float32), np.zeros(3, np.float32)
+        art = self.shout(441, False)
+        seen = (art[..., 3] > 0.97) & ~grown(self.front[437], 2) & ~self.caption
+        seen[:118] = False
+        self.tint = footage.tones(art[..., :3], original(441), seen)
+
+    @staticmethod
+    def lettering(img):
+        """Small bright letters"""
+        lum = img.mean(-1)
+        return lum - cv2.medianBlur(np.clip(lum, 0, 255).astype(np.uint8), 21) > 22
+
+    def words(self, typed=99):
+        """How much of every pixel the English question and answers cover. typed: letters of the third line."""
+        big = np.zeros((H, W), np.float32)
+        lines = [(116, y, text) for y, text in zip((23.5, 46.0, 68.5), (*self.question[:2], self.question[2][:typed]))]
+        for x, y, text in lines + [(72, y, text) for y, text in zip((117.5, 147.5, 177.5), self.answers)]:
+            bits = np.zeros((16, 8 * len(text)), np.float32)
+            for i, c in enumerate(text):
+                rows_ = np.frombuffer(self.font[(ord(c) - 32) * 8:][:8], np.uint8)
+                bits[:, 8 * i:8 * i + 8] = np.repeat(np.unpackbits(rows_[:, None], axis=1), 2, 0)
+            m = np.float32([[0.9375, 0, x], [0, 0.94, y]])
+            big = np.maximum(big, cv2.warpAffine(bits, m, (W, H), flags=cv2.INTER_LINEAR))
+        return big[..., None]
+
+    def text(self, n):
+        typed = {406: 3, 407: 3, 408: 3, 409: 3, 410: 4, 411: 4, 412: 5, 413: 5}.get(n, 8) / 8
+        return self.words(round(len(self.question[2]) * typed))
+
+    def shout(self, n, english):
+        """The green letters that drop in, as one picture"""
+        out = np.zeros((H, W, 4), np.float32)
+        for art, x in (("002z:21", 31.9), ("002z:22", 161.2)):
+            jp, en, left, top, _ = footage.pair(art)
+            part = footage.lay(en if english else jp, x, SHOUT_Y[n], 0.927, 0.94, left=left, top=top)
+            out = out * (1 - part[..., 3:]) + part
+        out[..., :3] = np.clip(out[..., :3] @ self.tint[0] + self.tint[1] * out[..., 3:], 0, 255)
+        return out
+
+    def figures(self, n):
+        """Mask of what stands in front of the scene in frame n"""
+        changed = (np.abs(original(n) - self.clean).max(-1) > (20 if n > 421 else 12)) & ~self.caption
+        changed[:92] = False
+        changed = cv2.morphologyEx(changed.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        whole = cv2.morphologyEx(changed, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+        tall = cv2.morphologyEx(changed, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8))  # up behind the caption
+        return np.where(self.caption, tall, whole) > 0
+
+    def behind(self, n, english):
+        """What stands behind the figures, lettering in either language"""
+        words = self.text(n)
+        scene = self.plate * (1 - words) + 232 * words if english else self.clean
+        if n >= 438:
+            art = self.shout(n, english)
+            art[:33], art[206:] = 0, 0
+            scene = scene * (1 - art[..., 3:]) + art[..., :3]
+        return scene
+
+    def frame(self, n):
+        """Frame n without its captions, in English"""
+        scene = self.behind(n, True)
+        if n < 419:
+            if n > 411:
+                return scene
+            img = original(n).copy()  # the title is still large: keep what lies clear of it
+            limit = {406: 104, 407: 84, 408: 68, 409: 58}.get(n, 50)
+            img[:limit] = scene[:limit]
+            return np.where(self.boxes[..., None], scene, img)
+        front = self.front[min(n, 437)]
+        img = fill_in(original(min(n, 448)), self.caption & front, 1)
+        if n < 424:  # the figures fade in: the Japanese shows through them
+            seen = front & grown(self.glyphs, 1)
+            bare = fill_in(img, seen, 1)
+            for x0, x1 in ((0, 107), (107, 213)):
+                part = seen.copy()
+                part[:, :x0], part[:, x1:] = False, False
+                glyph = (self.clean - self.plate)[part]
+                share = float(((img - bare)[part] * glyph).sum() / max((glyph ** 2).sum(), 1)) if part.sum() > 40 else 0
+                if share > 0.04 or n < 421:  # 419 and 420 are bare shadows
+                    img[:, x0:x1] = (bare + share * (scene - self.plate))[:, x0:x1]
+        soft = cv2.GaussianBlur(front.astype(np.float32), (3, 3), 0.6)[..., None]
+        return scene * (1 - soft) + img * soft
+
+    def dissolve(self, n, english):
+        """Frames 449-451: the shot, the bare quiz scene and the next shot over one another. english: the shot redrawn."""
+        words = self.words()
+        old, new = self.behind(n, False), self.behind(n, True)
+        soft = cv2.GaussianBlur(self.front[437].astype(np.float32), (3, 3), 0.6)[..., None]
+        shot = old * (1 - soft) + original(448) * soft  # the same shot as the original had it
+        top = np.zeros((H, W), bool)
+        top[:50] = True
+        shot = np.where((self.caption | top)[..., None], original(448), shot)
+        img = original(n)
+        rows_ = slice(50, 204)
+        x = np.stack([shot[rows_].ravel(), old[rows_].ravel(), original(452)[rows_].ravel(), np.ones(old[rows_].size)], 1)
+        a, b, _, _ = np.linalg.lstsq(x, img[rows_].ravel(), rcond=None)[0]
+        out = np.clip(img + a * (english - shot) + b * (new - old), 0, 255)
+        # the first line of the question, hidden until now
+        top = np.zeros((H, W), bool)
+        top[20:42, 113:288] = True
+        left = self.lettering(out) & top & (words[..., 0] < 0.2)
+        return fill_in(out, left, 1) if left.any() else out
 
 
 def shot_count(en):
@@ -375,13 +509,22 @@ def shot_count(en):
 
 
 SHOTS = [("faces", shot_faces), ("stairs", shot_stairs), ("quiz", shot_quiz), ("count", shot_count)]
+CAPTIONED = [(236, 264), *(g["span"] for g in GROUPS.values()), (406, 451)]  # shots that call footage.apply themselves
+
+
+def plain():
+    """The frames of recorded play without a caption, in chunks that take about as long as a captioned shot."""
+    left = [n for n in footage.frames() if not any(a <= n <= b for a, b in CAPTIONED)]
+    return [left[i::12] for i in range(12)]
 
 
 def draw(job):
-    """[(frame number, new frame bytes)] of one shot"""
-    name = job
+    """[(frame number, new frame bytes)] of one shot, or of a list of frames"""
     en = rows()
-    made = shot_group(en, name) if name in GROUPS else dict(SHOTS)[name](en)
+    if isinstance(job, list):
+        made = {n: footage.apply(n, original(n), original(n)) for n in job}
+    else:
+        made = shot_group(en, job) if job in GROUPS else dict(SHOTS)[job](en)
     data, shots = movie()
     out = []
     for n, img in sorted(made.items()):
@@ -396,8 +539,10 @@ def draw(job):
 
 def stamp():
     h = hashlib.sha1()
-    for p in [Path(__file__), ROOT / "tools/mdec.py", ROOT / "gfx/movie.tsv", ROOT / "fonts" / TITAN, ROOT / "fonts" / LILITA]:
+    for p in [Path(__file__), Path(footage.__file__), ROOT / "tools/mdec.py", ROOT / "gfx/movie.tsv", footage.TABLE, ROOT / "fonts" / TITAN,
+              ROOT / "fonts" / LILITA, ROOT / "script/quiz.json", ROOT / "fonts/quiz.txt"]:
         h.update(p.read_bytes())
+    h.update(gfx.stamp().encode())  # the English sprites in the recorded play scenes
     return h.hexdigest()
 
 
@@ -409,8 +554,8 @@ def build():
     data, shots = movie()
     new = bytearray(data)
     count = 0
-    with ProcessPoolExecutor(7) as pool:
-        for made in pool.map(draw, [*GROUPS, *(name for name, _ in SHOTS)]):
+    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
+        for made in pool.map(draw, [*GROUPS, *(name for name, _ in SHOTS), *plain()]):
             for n, frame in made:
                 mdec.put(new, shots[n - 1], frame)
                 count += 1
@@ -423,7 +568,7 @@ def build():
 
 
 def check():
-    problems = [f"gfx/movie.tsv {key}: no English" for key, en in rows().items() if not en.strip()]
+    problems = [f"gfx/movie.tsv {key}: no English" for key, en in rows().items() if not en.strip()] + footage.check()
     if len(OUT.read_bytes() if build() else b"") != SOURCE.stat().st_size:
         problems.append("the movie changed its length")
     return problems

@@ -10,11 +10,13 @@ encodes it: 71 of 71 sampled frames came back byte-identical, EDC and ECC includ
 
 Voice in the movie: not checked.
 
-### English captions
+### English captions and play scenes
 
-`gfx/movie.tsv` holds the text, `tools/movie.py` redraws it and `tools/build.py --english` puts the result on the disc.
-Only the 16 x 16 blocks a caption touches are encoded again: 254 frames, 2,222 of 9,112 sectors (about 5 MB before
-compression). Frames, counted from 1:
+`gfx/movie.tsv` holds the captions, `tools/movie.py` redraws them and `tools/build.py --english` puts the result on the disc.
+`gfx/footage.tsv` lists the Japanese inside the recorded play scenes; `tools/footage.py` lays the English sprite of
+`gfx/text.tsv` over the original one there (place, scale, colour and dissolve measured in the frame), or writes text over
+lettering that is no sprite. Only the 16 x 16 blocks that change are encoded again: 382 frames, 3,325 of 9,112 sectors.
+Frames, counted from 1:
 
 | Frames | Caption |
 |---|---|
@@ -28,10 +30,21 @@ compression). Frames, counted from 1:
 | 406-451 | `クイズもあるぞ！` and two lines |
 | 488-492 | `ミニゲーム数 27 ＆クイズ！` |
 
-Left Japanese: text inside the recorded play scenes (title cards flashing by, quiz box 406-450, stills 634-646, play from
-671), because it is footage of the original game, and the logo at the end (866-900, decision D5).
+| Frames | Play scene with Japanese in it |
+|---|---|
+| 236-264 | results staircase: rank titles, `1位` stamps (236 is a dissolve) |
+| 266-399 | strips of minigames scrolling behind the three captions |
+| 406-451 | quiz box: question 12 in the game's own font (`QuizScene` in `tools/movie.py`), `そこまで！`, dissolve at 449-451 |
+| 456-480 | spinning clips of minigames |
+| 626-645 | stills of the hosts, with their signs and the `問題` card |
+| 651-794 | full-screen play: signs, controls, `まぜる` 671, `イッキ` 790 |
+| 869-898 | logo: subtitle `Fighting Salaryman` |
 
-To check: `tools/movie.py sheet OUT.png 185-400/9` shows original and English side by side; on the built disc, unpack
+Left Japanese: the main title in the logo (869-898, decision D5). Scribbles that cannot be read in the original either stay
+as they are: door plates 680-684, papers on the stairs 675-679, bar poster 785-789, bottle labels 775-779.
+
+To check: `tools/movie.py sheet OUT.png 185-400/9` shows original and English side by side (codex reviewed 118 such pairs
+over all scenes and transitions: no readable Japanese left, four minor smears); on the built disc, unpack
 OPENING.STR and decode it with ffmpeg (done: all 911 frames decode, mean difference to `tools/mdec.py` under 0.8 of 255).
 
 ## Emulator
