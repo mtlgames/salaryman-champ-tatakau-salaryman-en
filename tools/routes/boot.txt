@@ -1,0 +1,5 @@
+# Cold boot to the title screen. Start skips the opening movie (black in PCSX-Redux, see docs/status.md); without it
+# the screen stays black. The title is up by frame 1000 and gives way to the demo at about frame 1600.
+900 -
+6 start
+300 -
