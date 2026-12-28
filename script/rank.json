@@ -1,0 +1,735 @@
+{
+ "entry": 165,
+ "entries": [
+  {
+   "id": "165_06B24",
+   "offset": 27428,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 0",
+   "jp": "大富豪",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B2F",
+   "offset": 27439,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 1",
+   "jp": "夜の帝王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B3A",
+   "offset": 27450,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 2",
+   "jp": "名誉会長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B45",
+   "offset": 27461,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 3",
+   "jp": "会長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B50",
+   "offset": 27472,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 4",
+   "jp": "豪邸獲得",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B5B",
+   "offset": 27483,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 5",
+   "jp": "社長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B66",
+   "offset": 27494,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 6",
+   "jp": "副社長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B71",
+   "offset": 27505,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 7",
+   "jp": "社の宝",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B7C",
+   "offset": 27516,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 8",
+   "jp": "専務",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B87",
+   "offset": 27527,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 9",
+   "jp": "常務",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B92",
+   "offset": 27538,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 10",
+   "jp": "次長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06B9D",
+   "offset": 27549,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 11",
+   "jp": "逆玉",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BA8",
+   "offset": 27560,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 12",
+   "jp": "モテモテ王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BB3",
+   "offset": 27571,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 13",
+   "jp": "出世頭",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BBE",
+   "offset": 27582,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 14",
+   "jp": "キレ者",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BC9",
+   "offset": 27593,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 15",
+   "jp": "支社長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BD4",
+   "offset": 27604,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 16",
+   "jp": "すご腕",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BDF",
+   "offset": 27615,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 17",
+   "jp": "支店長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BEA",
+   "offset": 27626,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 18",
+   "jp": "栄転",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06BF5",
+   "offset": 27637,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 19",
+   "jp": "営業部長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C00",
+   "offset": 27648,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 20",
+   "jp": "部長代理",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C0B",
+   "offset": 27659,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 21",
+   "jp": "実力主義者",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C16",
+   "offset": 27670,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 22",
+   "jp": "課長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C21",
+   "offset": 27681,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 23",
+   "jp": "係長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C2C",
+   "offset": 27692,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 24",
+   "jp": "主任",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C37",
+   "offset": 27703,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 25",
+   "jp": "班長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C42",
+   "offset": 27714,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 26",
+   "jp": "昇給",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C4D",
+   "offset": 27725,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 27",
+   "jp": "営業成績王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C58",
+   "offset": 27736,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 28",
+   "jp": "宴会部長",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C63",
+   "offset": 27747,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 29",
+   "jp": "接待係",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C6E",
+   "offset": 27758,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 30",
+   "jp": "晴れ男",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C79",
+   "offset": 27769,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 31",
+   "jp": "顧客獲得",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C84",
+   "offset": 27780,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 32",
+   "jp": "通勤電車王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C8F",
+   "offset": 27791,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 33",
+   "jp": "皆勤賞",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06C9A",
+   "offset": 27802,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 34",
+   "jp": "頑張り屋",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CA5",
+   "offset": 27813,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 35",
+   "jp": "人気者",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CB0",
+   "offset": 27824,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 36",
+   "jp": "平社員",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CBB",
+   "offset": 27835,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 37",
+   "jp": "花見場所取",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CC6",
+   "offset": 27846,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 38",
+   "jp": "地方出張",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CD1",
+   "offset": 27857,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 39",
+   "jp": "忘れ物王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CDC",
+   "offset": 27868,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 40",
+   "jp": "遅刻常連",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CE7",
+   "offset": 27879,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 41",
+   "jp": "取引き失敗",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CF2",
+   "offset": 27890,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 42",
+   "jp": "大目玉",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06CFD",
+   "offset": 27901,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 43",
+   "jp": "信頼なし",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D08",
+   "offset": 27912,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 44",
+   "jp": "雨男",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D13",
+   "offset": 27923,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 45",
+   "jp": "おちこぼれ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D1E",
+   "offset": 27934,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 46",
+   "jp": "さぼり魔",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D29",
+   "offset": 27945,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 47",
+   "jp": "いねむり王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D34",
+   "offset": 27956,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 48",
+   "jp": "仲間はずれ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D3F",
+   "offset": 27967,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 49",
+   "jp": "雑用係",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D4A",
+   "offset": 27978,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 50",
+   "jp": "ゴミ当番",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D55",
+   "offset": 27989,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 51",
+   "jp": "トイレ掃除",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D60",
+   "offset": 28000,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 52",
+   "jp": "万年平社員",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D6B",
+   "offset": 28011,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 53",
+   "jp": "窓際族",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D76",
+   "offset": 28022,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 54",
+   "jp": "存在感ゼロ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D81",
+   "offset": 28033,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 55",
+   "jp": "生涯独身",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D8C",
+   "offset": 28044,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 56",
+   "jp": "上司は後輩",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06D97",
+   "offset": 28055,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 57",
+   "jp": "減俸",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DA2",
+   "offset": 28066,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 58",
+   "jp": "小銭王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DAD",
+   "offset": 28077,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 59",
+   "jp": "左遷",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DB8",
+   "offset": 28088,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 60",
+   "jp": "もてない王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DC3",
+   "offset": 28099,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 61",
+   "jp": "ハレンチ王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DCE",
+   "offset": 28110,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 62",
+   "jp": "昇給むり",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DD9",
+   "offset": 28121,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 63",
+   "jp": "ＯＬの敵",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DE4",
+   "offset": 28132,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 64",
+   "jp": "人気なし",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DEF",
+   "offset": 28143,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 65",
+   "jp": "謹慎",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06DFA",
+   "offset": 28154,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 66",
+   "jp": "バイト降格",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06E05",
+   "offset": 28165,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 67",
+   "jp": "大遅刻王",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06E10",
+   "offset": 28176,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 68",
+   "jp": "一文なし",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06E1B",
+   "offset": 28187,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 69",
+   "jp": "トイレ通勤",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06E26",
+   "offset": 28198,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 70",
+   "jp": "社員のはず",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06E31",
+   "offset": 28209,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 71",
+   "jp": "人生はずれ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06E3C",
+   "offset": 28220,
+   "max": 10,
+   "box": "rank",
+   "notes": "Rank 72",
+   "jp": "借金地獄",
+   "en": "",
+   "status": "new"
+  }
+ ]
+}

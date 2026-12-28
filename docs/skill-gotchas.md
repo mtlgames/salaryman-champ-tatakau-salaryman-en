@@ -1,5 +1,7 @@
 # Skill gotchas
 
+- pipeline.md §Extract (PS1): a MIPS shift such as `0x00081840` can look like a pointer into a KUSEG text pool. Disassemble the referring word before recording a pointer or splitting a field.
+
 - emulator-qa.md / warp.lua.template: `scene_states.py regen` passes no route, so a warp that must press through menus queues the presses itself (`L.press(spec, frames)` at script load, PS1 driver).
 - emulator-qa.md §Hooks: a PCSX exec breakpoint in overlay memory also fires in every other overlay loaded at that address; check the instruction bytes at pc before writing registers.
 

@@ -1,0 +1,75 @@
+{
+ "entry": 165,
+ "entries": [
+  {
+   "id": "165_06664",
+   "offset": 26212,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 1",
+   "jp": "１　Ｐｌａｙｅｒ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06675",
+   "offset": 26229,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 2",
+   "jp": "２　Ｐｌａｙｅｒ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06686",
+   "offset": 26246,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 1, 2",
+   "jp": "１Ｐ　と　２Ｐ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_06697",
+   "offset": 26263,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 3",
+   "jp": "３　Ｐｌａｙｅｒ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066A8",
+   "offset": 26280,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 1, 3",
+   "jp": "１Ｐ　と　３Ｐ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066B9",
+   "offset": 26297,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 2, 3",
+   "jp": "２Ｐ　と　３Ｐ",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066CA",
+   "offset": 26314,
+   "max": 16,
+   "box": "winner",
+   "notes": "First place: player(s) 1, 2, 3",
+   "jp": "全員　１位　！！",
+   "en": "",
+   "status": "new"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "entry": 165,
+ "entries": [
+  {
+   "id": "165_066DC",
+   "offset": 26332,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "０",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066DF",
+   "offset": 26335,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "１",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066E2",
+   "offset": 26338,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "２",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066E5",
+   "offset": 26341,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "３",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066E8",
+   "offset": 26344,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "４",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066EB",
+   "offset": 26347,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "５",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066EE",
+   "offset": 26350,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "６",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066F1",
+   "offset": 26353,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "７",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066F4",
+   "offset": 26356,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "８",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_066F7",
+   "offset": 26359,
+   "max": 2,
+   "box": "digit",
+   "notes": "Win count",
+   "jp": "９",
+   "en": "",
+   "status": "new"
+  }
+ ]
+}

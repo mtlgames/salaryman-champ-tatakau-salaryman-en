@@ -1,0 +1,115 @@
+{
+ "entry": 165,
+ "entries": [
+  {
+   "id": "165_00080",
+   "offset": 128,
+   "max": 19,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "１位のプレイヤー",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_00094",
+   "offset": 148,
+   "max": 7,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "（%s）",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_0009C",
+   "offset": 156,
+   "max": 19,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "何勝したでしょう。",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_000B0",
+   "offset": 176,
+   "max": 7,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "%s%s",
+   "en": "",
+   "status": "format"
+  },
+  {
+   "id": "165_000B8",
+   "offset": 184,
+   "max": 11,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "%s%s勝して",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_000C4",
+   "offset": 196,
+   "max": 19,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "１位になったのは",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_000D8",
+   "offset": 216,
+   "max": 15,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "誰でしょう。",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_000E8",
+   "offset": 232,
+   "max": 3,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "%s",
+   "en": "",
+   "status": "format"
+  },
+  {
+   "id": "165_000EC",
+   "offset": 236,
+   "max": 7,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "１位の",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_000F4",
+   "offset": 244,
+   "max": 19,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "役職は何でしょう",
+   "en": "",
+   "status": "new"
+  },
+  {
+   "id": "165_00108",
+   "offset": 264,
+   "max": 14,
+   "box": "result",
+   "notes": "Keep %s arguments in order",
+   "jp": "「%s」の役職で",
+   "en": "",
+   "status": "new"
+  }
+ ]
+}
