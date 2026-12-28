@@ -5,7 +5,137 @@
 Each compressed entry is a chain of chunks: `CPT` (4bpp pixels), `CPL` (16-colour palettes), `CDT` (sprite
 table), some `ANM`, `EOF`. Chunk header: tag, u32 0, u32 data offset from the block start, u32 data size.
 `CDT`: 16-byte count header, then 80-byte records: u16 width, u16 height, s16 x, s16 y, u32 pixel offset.
-Which palette each sprite uses is not decoded (the sheets use palette 0).
+The palette number is in the sprite record (`tools/gfx.py`); 0x100 means 8 bits per pixel with the block's palettes in a
+row as one of 256 colours (the quiz hosts, 168z-190z).
+
+Rules the game relies on (all verified by breaking them):
+
+- **Every chunk size is a multiple of 16.** The chunk finder (EXE 0x8002E588) steps to offset + size without aligning; an
+  odd size hangs the title cards.
+- Sprite width a multiple of 4 and height a multiple of 8 (the VRAM allocator at 0x80028F34 counts rows of 8).
+- A sprite 256 or more px wide is stored as its left half, then its right half.
+- `READY` and the other words of 002z are drawn as quads from the original size and corner: keep the full sprite size.
+- Loaders: 0x80028860 (whole block), 0x8002976C (one sprite). Every block unpacks to 0x8017D000 (largest original
+  284,520 bytes); the packed copies share RAM with their neighbours, so a grown block needs a tour of its scene.
+
+## English art
+
+`gfx/text.tsv` (sprites), `gfx/titles.tsv` (27 title cards), `script/rank.json` (rank titles) and `gfx/movie.tsv` (movie
+captions) hold the English. `tools/gfx.py` draws it into the blocks and `tools/english.py` puts the blocks in the archive.
+`python -X utf8 tools/gfx.py check` fails when a sprite in the list below has no row. Rows with `=` or `keep` say why.
+
+Tables patched besides the sprites (`tools/english.py`):
+
+| What | Where |
+|---|---|
+| Title-card layouts | entry 006 from 0x1C: 27 lists of s16 (x, y, sprite, 0), each ended by four -1, order 033z .. 163z |
+| Rank titles, vertical | 011z: entry 010 0x238, stride 12; 013z: entry 012 0x21C, stride 12; 019z: entry 018 0x1AF6, stride 10 |
+| Rank titles, ranking list | 028z: entry 027 0x9C, stride 12, sprites from 7 |
+| Tower map (005z) | 256 x 85 cells of 16 px, s16, packed at entry 006 0xF238 (RAM 0x6B008), unpacked to 0x12EE00 by 0x8005F030 |
+| GAME OVER | entry 020 0x0C, stride 12: sprite of each of the 7 slots, 40 px apart |
+| Phrase pieces (096z) | entry 095 0x548, three s32 each, -1 blank |
+
+```survey
+001z 0-3
+002z 12-14 16 19-26 29 36
+004z 0-13
+005z 4-182 184-187
+009z 0-2
+011z 72 75-253
+013z 67 69-247
+015z 4-10
+017z 10-11
+019z 0-181 185
+021z 0-4
+023z 2-3 5 25-26
+024z 0-17 19-23 25-30 32-47 49-50
+026z 10-12 69 92-93
+028z 2-3 7-185
+030z 2-17 19 22-31 33 36-43 45-53
+032z 12
+036z 58-63
+037z 0
+042z 0-1
+046z 5 8
+047z 0-1
+051z 4-5
+052z 0
+056z 7
+057z 0-1
+061z 16-24 43
+062z 0
+066z 6 26
+067z 0-2
+072z 0-1
+077z 0-2
+081z 10
+082z 0-1
+086z 56
+087z 0-1
+092z 0
+096z 0-42
+097z 0
+101z 26-28
+102z 0
+106z 23-24
+107z 0-1
+111z 5-6 40-41
+112z 0
+117z 0
+121z 7 9-11
+122z 0
+126z 5-34
+127z 0
+132z 0
+137z 0
+142z 0
+146z 0 19-21 23-24
+147z 0
+151z 17
+152z 0
+156z 9
+157z 0
+161z 10-11 22-26
+162z 0-1
+166z 39-50 129-130
+167z 0
+168z 0
+172z 0 2
+178z 0
+182z 0
+188z 0
+033z 4
+038z 4
+043z 4
+048z 4
+053z 4
+058z 4
+063z 4
+068z 4
+073z 4
+078z 4
+083z 4
+088z 4
+093z 4
+098z 4
+103z 4
+108z 4
+113z 4
+118z 4
+123z 4
+128z 4
+133z 4
+138z 4
+143z 4
+148z 4
+153z 4
+158z 4
+163z 4
+```
+
+Kept Japanese: the logo (009z 1, decision D5; its subtitle is English) and the print on the magazine covers (172z), smudges
+of 3 to 4 px with no readable character. 166z 51-128 is a hiragana set that no code in the quiz overlay refers to
+(searched for its base number): unused, left alone. 041z 28-29 are pictures of paper with scribbles, no characters.
 
 `python -X utf8 tools/cpt.py render work/sweep/cpt` renders one sheet per block; `cpt.py list 004z` lists a table.
 
@@ -65,12 +195,15 @@ every screen's Japanese is here.
 | 141z (curry) | 138z `彼の華麗なカレーはかれ` | 142z `ひたすら連打！` | |
 | 146z (complaints) | 143z `まったくだゲーム！！` | 147z `愚痴にこたえろ！` | 146z 19-24 reply labels and bubbles, 0 wall posters |
 | 151z (bar) | 148z `「あちらか」ゲーム！！` | 152z `♥で止めろ！` | 151z 17 `あちらから` |
-| 156z (karaoke) | 153z `力をあわせて大合唱！！` | 157z `音符を集めよう！` | 156z 7 tiny panel |
+| 156z (karaoke) | 153z `力をあわせて大合唱！！` | 157z `音符を集めよう！` | 156z 9 beer poster (7 is a stereo, English) |
 | 161z (bathhouse drinking) | 158z `早飲みTHE牛乳！！` | 162z `コールと同じ色を押せ！` | 161z 10-11 `イッキ`, 22-26 wall signs |
 | 166z (quiz) | 163z `早押しクイズゲーム！！` | 167z `三択早押しクイズ！` | 166z 39-50 dark text blocks, 51-128 hiragana font, 129-130 `第` `問` |
 
-Blocks with no Japanese: 003z (English), 071z, 076z, 091z, 116z, 131z, 136z, 141z, 168z-190z (dithered picture
-pieces).
+168z-190z (even numbers) are the quiz hosts in 256 colours; 4 bits per pixel shows them as noise. Japanese on 168z (cap
+badge `電`), 172z (magazine covers), 178z (badge), 182z (paper `問題`) and 188z (sign `手相`).
+
+Blocks with no Japanese: 003z (English), 071z, 076z, 091z, 116z, 131z, 136z, 141z, 170z, 174z, 176z, 180z, 184z, 186z,
+190z.
 
 ## Elsewhere
 

@@ -8,8 +8,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "０",
-   "en": "",
-   "status": "new"
+   "en": "0",
+   "status": "done"
   },
   {
    "id": "165_066DF",
@@ -18,8 +18,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "１",
-   "en": "",
-   "status": "new"
+   "en": "1",
+   "status": "done"
   },
   {
    "id": "165_066E2",
@@ -28,8 +28,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "２",
-   "en": "",
-   "status": "new"
+   "en": "2",
+   "status": "done"
   },
   {
    "id": "165_066E5",
@@ -38,8 +38,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "３",
-   "en": "",
-   "status": "new"
+   "en": "3",
+   "status": "done"
   },
   {
    "id": "165_066E8",
@@ -48,8 +48,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "４",
-   "en": "",
-   "status": "new"
+   "en": "4",
+   "status": "done"
   },
   {
    "id": "165_066EB",
@@ -58,8 +58,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "５",
-   "en": "",
-   "status": "new"
+   "en": "5",
+   "status": "done"
   },
   {
    "id": "165_066EE",
@@ -68,8 +68,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "６",
-   "en": "",
-   "status": "new"
+   "en": "6",
+   "status": "done"
   },
   {
    "id": "165_066F1",
@@ -78,8 +78,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "７",
-   "en": "",
-   "status": "new"
+   "en": "7",
+   "status": "done"
   },
   {
    "id": "165_066F4",
@@ -88,8 +88,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "８",
-   "en": "",
-   "status": "new"
+   "en": "8",
+   "status": "done"
   },
   {
    "id": "165_066F7",
@@ -98,8 +98,8 @@
    "box": "digit",
    "notes": "Win count",
    "jp": "９",
-   "en": "",
-   "status": "new"
+   "en": "9",
+   "status": "done"
   }
  ]
 }

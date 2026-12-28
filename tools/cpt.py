@@ -47,6 +47,12 @@ def sprites(data):
     return [struct.unpack_from("<HHhhI", data, off + 16 + 80 * i) for i in range(count)]
 
 
+def clut_ids(data):
+    """Palette number of each sprite (record offset 12; the game can still draw it with another one)."""
+    off = chunks(data)["CDT"][0]
+    return [struct.unpack_from("<H", data, off + 28 + 80 * i)[0] for i in range(len(sprites(data)))]
+
+
 def palettes(data):
     c = chunks(data)
     if "CPL" not in c:
@@ -59,6 +65,9 @@ def palettes(data):
     return out
 
 
+WIDE = 256  # the loader (EXE 0x80028A3C) splits a sprite this wide into two halves
+
+
 def image(data, sprite, palette=None):
     w, h = sprite[0], sprite[1]
     start = chunks(data)["CPT"][0] + sprite[4]
@@ -67,7 +76,11 @@ def image(data, sprite, palette=None):
     for b in raw:
         idx.append(b & 15)
         idx.append(b >> 4)
-    img = Image.frombytes("P", (w, h), bytes(idx[:w * h]).ljust(w * h, b"\0"))
+    idx = bytes(idx[:w * h]).ljust(w * h, b"\0")
+    if w >= WIDE:  # stored as the left half, then the right half
+        half = w // 2
+        idx = b"".join(idx[half * y:half * (y + 1)] + idx[half * (h + y):half * (h + y + 1)] for y in range(h))
+    img = Image.frombytes("P", (w, h), idx)
     pal = palette or [(i * 17,) * 3 for i in range(16)]
     img.putpalette([v for col in pal for v in col])
     return img
@@ -75,9 +88,9 @@ def image(data, sprite, palette=None):
 
 def sheet(data, width=1024):
     """All sprites of a block, numbered, in rows."""
-    pals = palettes(data)
-    pal = pals[0] if pals else None
-    cells = [(i, image(data, s, pal).convert("RGB")) for i, s in enumerate(sprites(data)) if s[0] and s[1]]
+    pals, clut = palettes(data), clut_ids(data)
+    cells = [(i, image(data, s, pals[clut[i]] if clut[i] < len(pals) else None).convert("RGB"))
+             for i, s in enumerate(sprites(data)) if s[0] and s[1]]
     placed, x, y, row = [], 0, 0, 0
     for i, img in cells:
         w = max(img.width, 20) + 4

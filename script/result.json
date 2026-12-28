@@ -8,8 +8,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "１位のプレイヤー",
-   "en": "",
-   "status": "new"
+   "en": "First place went to",
+   "status": "done"
   },
   {
    "id": "165_00094",
@@ -18,8 +18,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "（%s）",
-   "en": "",
-   "status": "new"
+   "en": "(%s)",
+   "status": "done"
   },
   {
    "id": "165_0009C",
@@ -28,8 +28,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "何勝したでしょう。",
-   "en": "",
-   "status": "new"
+   "en": "with how many wins?",
+   "status": "done"
   },
   {
    "id": "165_000B0",
@@ -48,8 +48,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "%s%s勝して",
-   "en": "",
-   "status": "new"
+   "en": "Wins: %s%s",
+   "status": "done"
   },
   {
    "id": "165_000C4",
@@ -58,8 +58,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "１位になったのは",
-   "en": "",
-   "status": "new"
+   "en": "Who finished in",
+   "status": "done"
   },
   {
    "id": "165_000D8",
@@ -68,8 +68,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "誰でしょう。",
-   "en": "",
-   "status": "new"
+   "en": "first place?",
+   "status": "done"
   },
   {
    "id": "165_000E8",
@@ -88,8 +88,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "１位の",
-   "en": "",
-   "status": "new"
+   "en": "First:",
+   "status": "done"
   },
   {
    "id": "165_000F4",
@@ -98,8 +98,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "役職は何でしょう",
-   "en": "",
-   "status": "new"
+   "en": "What's their title?",
+   "status": "done"
   },
   {
    "id": "165_00108",
@@ -108,8 +108,8 @@
    "box": "result",
    "notes": "Keep %s arguments in order",
    "jp": "「%s」の役職で",
-   "en": "",
-   "status": "new"
+   "en": "Rank: %s",
+   "status": "done"
   }
  ]
 }

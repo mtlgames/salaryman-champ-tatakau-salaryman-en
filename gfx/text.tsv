@@ -1,0 +1,354 @@
+block	sprites	style	opts	jp	en
+001z	0+1+2+3	splash	keep grid erase=1,9,10,11,12,13,14 size=84 angle=6	サラリーマンチャンプ	SALARYMAN/CHAMP!
+002z	12	ready	full size=50	よ	REA
+002z	13	ready	full size=50	ー	DY
+002z	14	ready	full size=56	い	?
+002z	16	nogood	full size=34 angle=6	ダメッ	NO/GOOD!
+002z	19+20	start	full size=64	スタート	START!
+002z	21	stop	full size=52	それ	THAT'S
+002z	22	stop	full size=56	まで	ALL!
+002z	23	timeup	full size=36 angle=6	時間切れ	TIME'S/UP!
+002z	24	clear	full size=36 angle=6	クリア	CLEAR!
+002z	25	training	full size=40	研	TRAI
+002z	26	training	full size=40	修	NING
+002z	29	newhire	full size=38	新入社員登場！	A New Hire/Appears!
+002z	36	burst	keep clear=20,14,64,29:13 rect=14,12,76,32 size=20	研修中	Training
+004z	0+1	rule_orange	size=44	１位が勝ち抜け！	1st Survives!
+004z	2+3	rule_orange	size=44	１位２位が勝ち抜け！	1st & 2nd Survive!
+004z	4	rule_green	size=40	制限時間	Time Limit
+004z	5	rule_green	size=40	秒！	seconds!
+004z	6	rule_green	size=44	ノルマは	Goal:
+004z	7	rule_green	size=40	点！	points!
+004z	8	rule_teal	size=40	制限時間は	Time Limit:
+004z	9	rule_teal	size=38	秒！	seconds!
+004z	10	rule_teal	size=44	万円！	0,000 yen!
+004z	11	rule_teal	size=40	以下がクリア！	or less to clear!
+004z	12+13	rule_teal	size=44	逃げ切ったらクリア！	Get Away to Clear!
+005z	184	stamp	frame angle=7 size=34	１位	1ST
+005z	185	stamp	frame angle=7 size=34	２位	2ND
+005z	186	stamp	frame angle=7 size=34	３位	3RD
+005z	187	stamp	frame angle=7 size=34	リタイア	RETIRED
+009z	0	ribbon	keep clear=60,97,118,13:1 rect=58,95,122,16 size=15 fill=14	たたかうサラリーマン	Fighting Salaryman
+009z	1	title	why=logo(D5)	サラリーマンチャンプ	=
+009z	2	copyright	fill=5	©SUCCESS・プライムシステム ©2000 KONAMI	©SUCCESS//PRIME SYSTEM ©2000 KONAMI
+011z	72	bold	keep wipe=22,24,31,122:6:13,14,15 rect=22,24,31,122 rot=90 over=6 fill=15 size=30	出世街道	FAST TRACK
+013z	67	bold	keep wipe=22,24,31,122:6:13,14,15 rect=22,24,31,122 rot=90 over=6 fill=15 size=30	出世下位道	LAST TRACK
+015z	4	attract_blue	size=40	全部で	In All,
+015z	5	attract_blue	why=number	27	=
+015z	6	attract_blue	size=46	ゲーム！	Games!
+015z	7+8	attract_green	size=50	ミニゲーム	Mini-Games
+015z	9	attract_green	size=58	バリバリ	By the
+015z	10	attract_green	size=44	満載！	Bucketload!
+017z	10	games_left	size=44	あと	Just
+017z	11	games_left	size=44	ゲーム！	To/Go!
+019z	179	place	size=36	１位	1st
+019z	180	place	size=36	２位	2nd
+019z	181	place	size=36	３位	3rd
+019z	185	final	size=34	最終結果	Final Results
+021z	0	gameover	size=36	げ	GA
+021z	1	gameover	size=36	む	ME
+021z	2	gameover	size=36	お	OV
+021z	3	gameover	size=36	ば	ER
+021z	4	gameover	size=40	～	~
+023z	2	plain	keep clear=0,0,34,15:11 rect=0,0,34,15 fill=15 align=l size=17	世寿	CESS
+023z	2	plain	keep clear=0,17,20,9:11 clear=38,40,34,8:11 rect=32,38,44,11 fill=15 size=11	ぶんしつ	Branch
+023z	3	plain	keep clear=43,7,33,15:6 rect=43,8,34,15 fill=8 size=15 align=l	医院	Clinic
+023z	5	tiny	keep clear=101,25,37,7:8 rect=101,25,37,7 fill=1	サクセス	SUCCESS
+023z	25+26	comeagain	keep join clear=20,5,284,54:15 rect=20,3,284,56 size=50	また来てね	Come Again!
+024z	0	credit	size=24	＊プロデューサー＊	* Producer *
+024z	1	credit	size=24	＊ディレクター＊	* Directors *
+024z	2	credit	size=24	＊サウンド＊	* Sound *
+024z	3	credit	size=24	＊プログラマー＊	* Programmers *
+024z	4	credit	size=24	＊キャラクター原案＊	* Original Characters *
+024z	5+6	credit	size=24	＊キャラクターデザイン＊	* Character Design *
+024z	7	credit	size=24	＊デザイナー＊	* Designers *
+024z	8	credit	size=24	＊クイズ問題作成＊	* Quiz Questions *
+024z	9	credit	size=24	＊テーマ曲＊	* Theme Song *
+024z	10	credit	size=24	＊声の出演＊	* Voice Cast *
+024z	11+12	credit	size=24	＊スペシャルサンクス＊	* Special Thanks *
+024z	13	credit	size=24	＊制作＊	* Made by *
+024z	14	credit	size=24	＊監修＊	* Supervision *
+024z	15	credit1	size=17	～曲かき～	~ Music ~
+024z	16	credit1	size=17	～詩かき～	~ Lyrics ~
+024z	17	credit1	size=17	～唄うたい～	~ Vocals ~
+024z	19	credit	size=24	とっても偉い人	A Very Big Shot
+024z	20	credit	size=24	ボンサワール坂井	Bonsoir Sakai
+024z	21	credit	size=24	Eコチン松木	E-Kochin Matsuki
+024z	22	credit	size=24 w=136	根本勝司	Katsuji Nemoto
+024z	23	credit	size=24	ふるる	Fururu
+024z	25	credit	size=24	マッチョ小川	Macho Ogawa
+024z	26	credit	size=24	鈴木舟太	Shuta Suzuki
+024z	27	credit	size=24	山本淳司	Junji Yamamoto
+024z	28	credit	size=24	西村江太郎	Kotaro Nishimura
+024z	29	credit	size=24	小澤豊	Yutaka Ozawa
+024z	30	credit	size=24	も〜いいや、	Mo Iiya,
+024z	32	credit	size=24	音屋参号	Otoya Sango
+024z	33	credit	size=24	唯我夜天	Yaten Yuiga
+024z	34	credit	size=24	B級グルメ	B-Grade Gourmet
+024z	35	credit	size=24	すぱいらるちゃあぢ	Supairaru Chaji
+024z	36	credit	size=24	お下劣斎	Ogeretsusai
+024z	37	credit	size=24	ぷにぷに ぽよ	Punipuni Poyo
+024z	38	credit	size=24	ホルマリナー	Horumarina
+024z	39	credit	size=24	うずまき	Uzumaki
+024z	40	credit	size=24	長尾ケロ美	Keromi Nagao
+024z	41	credit	size=24	あきもふ	Akimofu
+024z	42	credit	size=24	あき	Aki
+024z	43	credit	size=24	田子(関口)美佐子	Misako Tago (Sekiguchi)
+024z	44	credit	size=24	横田麗子	Reiko Yokota
+024z	45	credit	size=24	當間祥代	Sachiyo Toma
+024z	46	credit	size=24	堀池円	Madoka Horiike
+024z	47	credit	size=24	菅谷恵	Megumi Sugaya
+024z	49	credit1	size=24	株式会社サクセス	SUCCESS Corporation
+024z	50	credit1	size=24	コナミ株式会社	KONAMI Co., Ltd.
+026z	10	stamp_ring	keep oval=32,32,24,24:0 rect=9,12,46,40 size=17	もっとがんばろう	Try/Harder!
+026z	11	best	size=15	ベスト	BEST
+026z	12	stamp_ring	keep clear=17,2,30,56:0 rect=13,10,38,40 size=17	よくできました	Well/Done!
+026z	69	key	keep clear=8,2,28,15:13 rect=4,1,38,16 size=17	戻る	Back
+026z	92	nameentry	size=30	ネ〜ムエントリ〜	Name Entry
+026z	93	worst	size=15	ワースト	WORST
+028z	2	best10	size=22	ベスト10	Best 10
+028z	3	worst10	size=22	ワースト10	Worst 10
+030z	2	menu	size=20 align=l	ゲームレベル	Game Level
+030z	3	menu	size=20	かんたん	Easy
+030z	4	menu	size=20	ふつう	Normal
+030z	5	menu	size=20	むずい	Hard
+030z	6	menu	size=20 align=l	ライフ数	Lives
+030z	7	menu	size=20	1コ	1
+030z	8	menu	size=20	2コ	2
+030z	9	menu	size=20	3コ	3
+030z	10	menu	size=20 align=l	サウンド設定	Sound Mode
+030z	11	menu	size=20	モノラル	Mono
+030z	12	menu	size=20	ステレオ	Stereo
+030z	13	menu	size=20 align=l	コントローラ	Controller
+030z	14	menu	size=20	ノーマルコントローラ	Standard Controller
+030z	15	menu	size=20	パーコン	Palm-Con
+030z	16	menu	size=20 align=l	ロード	Load
+030z	17	menu	size=20 align=l	セーブ	Save
+030z	19	menu	size=20 align=l	メモリーカード	Memory Card
+030z	22	menu	size=20	プレイヤー1	Player 1
+030z	23	menu	size=20	プレイヤー2	Player 2
+030z	24	menu	size=20	プレイヤー3	Player 3
+030z	25	menu	size=18	コントローラ端子1	Controller Port 1
+030z	26	menu	size=18	コントローラ端子2	Controller Port 2
+030z	27	menu	size=18	コントローラ端子2-A	Controller Port 2-A
+030z	28	menu	size=18	コントローラ端子2-B	Controller Port 2-B
+030z	29	menu	size=20	パーコン1	Palm-Con 1
+030z	30	menu	size=20	パーコン2	Palm-Con 2
+030z	31	menu	size=20	パーコン3	Palm-Con 3
+030z	33	option	size=36	おぷしょん	Options
+030z	36	message	size=15 align=l lead=17	メモリーカードをチェック中・・・/メモリーカードを抜かないで下さい	Checking the memory card.../Do not remove the memory card.
+030z	37	message	size=15 align=l lead=17	ロード中・・・/メモリーカードを抜かないで下さい	Loading.../Do not remove the memory card.
+030z	38	message	size=15 align=l	ロードが終了しました	Load complete.
+030z	39	message	size=15 align=l	メモリーカードがありません	There is no memory card.
+030z	40	message	size=15 align=l	未初期化のメモリーカードです	Memory card is not formatted.
+030z	41	message	size=15 align=l	データがありません	There is no data.
+030z	42	message	size=15 align=l lead=17	上書きします/よろしいですか？	Overwrite the/data?
+030z	43	message	size=15 align=l lead=17	はい/いいえ	Yes/No
+030z	45	message	size=15 align=l lead=17	セーブ中・・・/メモリーカードを抜かないで下さい	Saving.../Do not remove the memory card.
+030z	46	message	size=15 align=l	セーブが終了しました	Save complete.
+030z	47	message	size=15 align=l lead=17	初期化中・・・/メモリーカードを抜かないで下さい	Formatting.../Do not remove the memory card.
+030z	48	message	size=15 align=l lead=17	未初期化のメモリーカードです/初期化しますか？	Memory card is not formatted./Format it now?
+030z	49	message	size=15 align=l	空きブロックが足りません	Not enough free blocks.
+030z	50	message	size=15 align=l	ロードに失敗しました	Load failed.
+030z	51	message	size=15 align=l	セーブに失敗しました	Save failed.
+030z	52	message	size=15 align=l lead=17	ロードします/よろしいですか？	Load the/data?
+030z	53	message	size=15 align=l lead=17	セーブします/よろしいですか？	Save the/data?
+032z	12	entry	keep clear=0,0,176,24:11 size=20	エントリーうけつけ中！	Now Taking Entries!
+036z	58	cook	rot=90 size=20	切る	CUT
+036z	59	cook	rot=90 size=20	まぜる	MIX
+036z	60	cook	rot=90 size=20	すくう	SCOOP
+036z	61	cook	rot=90 size=20	おさえる	HOLD
+036z	62	cook	rot=90 size=20	まぜる	MIX
+036z	63	cook	rot=90 size=20	盛る	SERVE
+037z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
+042z	0+1	banner	join size=22 align=l	階段の色に合わせて押せ！	Press to match the stair colors!
+046z	5	tiny	keep clear=7,9,23,6:7 rect=7,9,23,6 fill=14	改札口	GATE
+046z	8	tiny	keep clear=7,11,17,8:2 rect=6,11,20,8 fill=5	〒	MAIL
+047z	0	banner	size=22 align=l	連打で走れ！	Mash to run!
+047z	1	banner	size=22 align=l	でジャンプ！	Jump!
+051z	4	tiny	keep clear=49,0,34,5:4 rect=49,0,34,5 fill=14	たたサラ	TATASALA
+051z	5	tiny	keep clear=112,53,14,7:10 rect=111,53,16,7 fill=14	ジコ	HURT
+051z	5	tiny	keep clear=112,61,14,6:10 rect=111,61,16,6 fill=14	死亡	DEAD
+051z	5	small	keep wipe=50,59,12,66:13:1 rect=52,62,11,58 rot=90 over=13 fill=1	大売り出し	BIG SALE
+052z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
+056z	7	tiny	keep clear=59,13,34,6:9 clear=58,12,1,8:15 clear=93,12,1,8:15 clear=59,12,34,1:15 clear=59,19,34,1:15 clear=94,13,2,8:5 clear=60,20,34,1:5 rect=60,13,33,6 fill=10	たたサラ	TATASALA
+057z	0+1	banner	join size=22 align=l	連打して画面内に残れ！	Mash to stay on the screen!
+061z	16	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	16	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	17	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	17	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	18	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	18	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	19	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	19	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	20	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	20	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	21	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	21	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	22	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	22	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	23	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	23	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	24	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
+061z	24	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
+061z	43	preview	size=34	♯試聴♪	Preview
+062z	0	banner	size=22 align=l	鳴ってる電話をとれ！	Pick up the ringing phone!
+066z	6	bubble	keep oval=43,22,39,18:1 rect=6,8,76,28 fill=6 size=18	梅田さん！	Umeda-san!
+066z	26	name	size=28	梅田 好男	Yoshio Umeda
+067z	0	banner	size=22 align=l	梅田さんをおぼえろ！	Memorize Umeda-san!
+067z	1	banner	size=22 align=l	梅田さんなら	If it's Umeda-san
+067z	2	banner	size=22 align=r	違ったら	if not
+072z	0	banner	size=22 align=l	リズムを覚えて	Learn the rhythm,
+072z	1	banner	size=22 align=l w=216	ボタンを押せ！	then press the buttons!
+077z	0	banner	size=22 align=l	左手なら	Left hand
+077z	1	banner	size=22 align=l	右手なら	Right hand
+077z	2	banner	size=22 align=l	それ以外は	Anything else
+081z	10	bold	keep oval=12,12,8,8:0 rect=3,3,18,18 fill=1 size=12	印	OK
+082z	0+1	banner	join size=22 align=l	番号順にボタンを押せ！	Press in number order!
+086z	56	plain	keep clear=4,6,21,52:5 rect=4,6,21,52 rot=90 fill=1 size=12 lead=9 xmin=0.45	消火器	FIRE/EXTINGUISHER
+087z	0	banner	keep clear=0,0,74,24:0 clear=134,0,90,24:0 rect=0,0,72,24 size=22 align=r	課長は○○	Chief?
+087z	0	banner	keep rect=136,0,88,24 size=22 align=l	を連打！	Mash!
+087z	1	banner	keep clear=0,0,98,24:0 clear=126,0,90,24:0 rect=0,0,96,24 size=22 align=r	ダルマは○	Daruma?
+087z	1	banner	keep rect=128,0,88,24 size=22 align=l	を連打！	Mash!
+092z	0	banner	size=22 align=l	同じ色を押せ！	Press that color!
+096z	0	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	お世話に	Thank you
+096z	1	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	なって	for all your
+096z	2	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おります	support.
+096z	3	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	お世辞に	Thank ewe
+096z	4	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	お洒落に	Spank you
+096z	5	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	お願い	We kindly
+096z	6	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	申し上げ	request
+096z	7	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ます	your help.
+096z	8	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	お顔に	We kidney
+096z	9	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	申し土げ	re-quest
+096z	10	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	存じて	I am well
+096z	11	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おります	aware of it.
+096z	12	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	在じて	I am wall
+096z	13	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ご存じで	You're well
+096z	14	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	あります	a wear of it.
+096z	15	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	少々	Just one
+096z	16	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おまち	moment,
+096z	17	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	下さい	please.
+096z	18	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おもち	mochi,
+096z	19	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おせち	muffin,
+096z	20	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	さようで	Is that
+096z	21	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ござい	really
+096z	22	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ますか	so, sir?
+096z	23	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	さざえで	Is bat
+096z	24	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	さまよう	Is flat
+096z	25	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ご連絡	Could you
+096z	26	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	いただけ	call us
+096z	27	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ますか	back?
+096z	28	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ご飯粒	Could ewe
+096z	29	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ご乱心	Could moo
+096z	30	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	かしこまり	Certainly,
+096z	31	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ました	right away.
+096z	32	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	かすたまい	Curtainly,
+096z	33	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	ずしました	right a whey.
+096z	34	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	かしたまま	Certain Lee
+096z	35	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	でした	ran away.
+096z	36	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	承ります	I'll see to it.
+096z	37	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	謝ります	I'll say sorry.
+096z	38	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	蒸します	I'll steam it.
+096z	39	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おそれ	I am much
+096z	40	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	いります	obliged.
+096z	41	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	おおいです	oblong.
+096z	42	phrase	keep clear=0,0,80,20:1 rect=0,0,80,20 size=17 align=l	山です	a bridge.
+097z	0	banner	size=22 align=l	言葉が違うのは誰？！	Spot who said it wrong!
+101z	26	checkup	size=24	はいて	Out
+101z	27	checkup	size=24	とめて	Hold
+101z	28	checkup	size=24	すって	In
+102z	0	banner	size=22 align=l	指示と同じ色を押せ！	Match the cue's color!
+106z	23	plain	keep clear=3,13,27,14:2 rect=2,12,29,16 fill=15 size=13	重要	VITAL
+106z	24	plain	keep clear=3,13,27,14:2 rect=2,12,29,16 fill=15 size=13	重要	VITAL
+107z	0	banner	size=22 align=l w=120	を撃て！	Shoot these!
+107z	1	banner	size=22 align=l w=232	を撃つと減点！	Hit this and lose points!
+111z	5	tiny	keep clear=29,8,5,9:1 rect=28,9,7,7 fill=7	円	¥
+111z	6	tiny	keep clear=30,8,4,9:1 rect=28,9,7,7 fill=7	円	¥
+111z	40+41	plain	keep join copy=54,24,100,14:54,6 copy=154,24,70,14:154,6 rect=40,21,208,19 fill=2 size=17	普通預金（お借入明細）	Savings (Loan Statement)
+111z	40+41	plain	keep join copy=14,46,38,8:86,59 rect=14,45,38,10 fill=2 size=10	年月日	Date
+111z	40+41	plain	keep join copy=56,46,20,8:86,59 rect=55,45,22,10 fill=2 size=10	記号	Code
+111z	40+41	plain	keep join copy=92,46,44,8:86,59 rect=80,45,64,10 fill=2 size=10	お引き出し	Withdrawals
+111z	40+41	plain	keep join copy=160,46,44,8:225,59 rect=150,45,64,10 fill=2 size=10	お預け入れ	Deposits
+111z	40+41	plain	keep join copy=234,46,40,8:225,59 rect=218,45,68,10 fill=2 size=10	差引残高	Balance
+112z	0	banner	size=22 align=l	お金を集めよう！	Grab the cash!
+117z	0	banner	size=22 align=l w=232	うまく崖をおりろ！	Climb down the cliff safely!
+121z	7	tiny	keep wipe=26,7,48,12:5:6,7,8 rect=26,7,50,12 fill=6 lead=6	スーパーライト1500	SUPERLITE/1500
+121z	9	tiny	keep clear=5,18,20,6:5 rect=4,18,24,6 fill=7	アリ〼	HERE
+121z	10	tiny	keep clear=11,4,8,32:13 rect=10,3,10,34 rot=90 fill=8	大売り出し	BIG SALE
+121z	11	tiny	keep clear=3,10,10,26:13 rect=2,9,12,27 rot=90 fill=6	○○荘	OO INN
+122z	0	banner	size=22 align=l	攻撃をよけろ！	Dodge the attacks!
+126z	5	speech	w=64 mid size=22	本日は	This/day,
+126z	6	speech	w=64 mid size=22	木日は	This/bay,
+126z	7	speech	w=64 mid size=22	本目は	This/dye,
+126z	8	speech	w=64 mid size=22	本白は	His/day,
+126z	9	speech	w=64 mid size=22	本日ほ	Thus/day,
+126z	10	speech	w=64 mid size=22	お日柄もよく	so bright/and fair,
+126z	11	speech	w=64 mid size=22	わ日柄もよく	so fright/and bair,
+126z	12	speech	w=64 mid size=22	おE柄もよく	so bright/and hair,
+126z	13	speech	w=64 mid size=22	お田柄もよく	so blight/and fair,
+126z	14	speech	w=64 mid size=22	よ日柄もおく	so bright/and fare,
+126z	15	speech	w=64 mid size=22	まさしく	is/truly,
+126z	16	speech	w=64 mid size=22	きさしく	is/cruelly,
+126z	17	speech	w=64 mid size=22	まちしく	is/newly,
+126z	18	speech	w=64 mid size=22	まきしく	is/a tulip,
+126z	19	speech	w=64 mid size=22	しくしく	is/boo-hoo,
+126z	20	speech	w=64 mid size=22	ご婚礼の儀に	for this/wedding,
+126z	21	speech	w=64 mid size=22	ご婚札の儀に	for this/weeding,
+126z	22	speech	w=64 mid size=22	ご離婚の儀に	for this/divorce,
+126z	23	speech	w=64 mid size=22	ご婚約の儀に	for this/betrothal,
+126z	24	speech	w=64 mid size=22	ご懐妊の儀に	for this/pregnancy,
+126z	25	speech	w=64 mid size=22	ふさわしい日と	a most/fitting/day
+126z	26	speech	w=64 mid size=22	ふされしい日と	a most/flitting/day
+126z	27	speech	w=64 mid size=22	ふさねしい日と	a most/fatting/day
+126z	28	speech	w=64 mid size=22	ふさわしい旧と	a most/fitting/bay
+126z	29	speech	w=64 mid size=22	ふろたわし日と	a most/soapy/day
+126z	30	speech	w=64 mid size=22	なりました	indeed!
+126z	31	speech	w=64 mid size=22	たりましな	in weed!
+126z	32	speech	w=64 mid size=22	なるしすと	in greed!
+126z	33	speech	w=64 mid size=22	なりほした	in bead!
+126z	34	speech	w=64 mid size=22	なるかしら	I wonder?
+127z	0	banner	size=22 align=l	正しい祝辞を選べ！	Pick the right toast!
+132z	0	banner	size=22 align=l w=232	光と同じ色を押せ！	Press the color that lights up!
+137z	0	banner	size=22 align=l	連打で注げ！	Mash to pour!
+142z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
+146z	0	menus	keep fill=6	(壁の品書き)	BEER,SAKE,TOFU,RICE,FISH,EGGS,STEW
+146z	19	reply	size=22	思う思う	Yes, yes!
+146z	20	reply	size=22	怒るなよ	Calm down!
+146z	21	reply	size=22	ねるなよ	Stay awake!
+146z	23	drunk	keep clear=24,8,86,48:5 rect=22,6,90,52 fill=13 size=22	そう思うだろ？	Don't you/think so?
+146z	24	drunk	keep clear=24,8,86,48:5 rect=22,6,90,52 fill=13 size=22	かーっ頭にきた！！	Argh! That/burns me up!!
+147z	0	banner	size=22 align=l	愚痴にこたえろ！	Answer the gripes!
+151z	17	drunk	keep clear=4,3,100,26:1 rect=3,3,102,26 fill=15 size=16	あちらから	From over there.
+152z	0	banner	size=22 align=l w=176	♥で止めろ！	Stop it on the {0,0,24,24}!
+156z	9	tiny	keep wipe=24,83,18,12:10:1,3,5 rect=23,84,20,9 fill=1	えん	yen
+157z	0	banner	size=22 align=l	音符を集めよう！	Collect the notes!
+161z	10	chug	keep oval=47,37,30,18:9 oval=70,37,20,12:9 rect=10,14,76,46 fill=4 ring=5 size=30 angle=6	イッキ	CHUG!
+161z	11	chug	keep oval=47,37,30,18:9 oval=70,37,20,12:9 rect=10,14,76,46 fill=4 ring=5 size=30 angle=6	イッキ	CHUG!
+161z	22	bold	keep clear=91,38,40,62:4 rect=91,36,40,66 rot=90 fill=1 size=30	湯	MEN'S
+161z	24	plain	keep clear=2,1,44,62:1 rect=2,2,44,60 fill=7 size=14	お風呂は静かに入りましょう	Please/bathe/quietly
+161z	25	tiny	keep clear=4,6,63,24:3 clear=4,30,56,8:3 rect=4,6,64,30 fill=6 lead=9	今週の限定メニュー＊ブタの丸焼き＊5000円！	WEEK'S SPECIAL/WHOLE ROAST PIG/5,000 YEN!
+161z	26	plain	keep clear=5,6,39,36:1 rect=4,4,40,40 fill=5 size=14	汗かけ！サウナ月間	Sweat!/Sauna/Month
+162z	0+1	banner	size=22 align=l	コールと同じ色を押せ！	Press the color of the chant!
+166z	39	quiz_a	size=20 align=l lead=20 fill=6 ring=12	あー　そこのキミ/クイズが来るから/下がって。	Hey, you there./Quiz coming./Stand back.
+166z	40	quiz_a	size=20 align=l lead=20 fill=8 ring=5	ちょいと/お若いかた/クイズお忘れですよ。	Pardon me,/young one. You/forgot your quiz.
+166z	41	quiz_a	size=20 align=l lead=22 fill=1 ring=8	はい/500円です。	Here you go./500 yen.
+166z	42	quiz_a	size=20 align=l lead=20 fill=9 ring=1	クイズ/できる人って/いいですよね。	People good/at quizzes are/so dreamy.
+166z	43	quiz_a	size=20 align=l lead=20 fill=3 ring=10	よーし今日は/クイズの/はしごだ！	All right! We're/quiz-hopping/tonight!
+166z	44	quiz_a	size=20 align=l lead=20 fill=3 ring=1	クイズの/調子は/どうかね？	How are/the quizzes/coming along?
+166z	45	quiz_a	size=20 align=l lead=20 fill=3 ring=2	ごめ〜ん/この問題/といてくんない？	Sorryyy! Could/you solve this/one for me?
+166z	46	quiz_a	size=20 align=l lead=20 fill=11 ring=9	クイズを/お届けに/まいりましたー！	Delivery!/I've brought/your quiz!
+166z	47	quiz_a	size=20 align=l lead=20 fill=10 ring=2	このクイズ/今 売れて/るんですよー。	This quiz is/really selling/right now.
+166z	48	quiz_a	size=20 align=l lead=20 fill=6 ring=1	ハズれたら/お店に/寄ってってねぇ	Get it wrong/and you visit/my bar, okaaay?
+166z	49	quiz_a	size=20 align=l lead=20 fill=12 ring=1	あいや待たれい！/クイズの相が/出ておる！	Halt, I say!/I see a quiz/in thy face!
+166z	50	quiz_a	size=20 align=l lead=20 fill=10 ring=2	クイズが恐くて/酒が/飲めるかってんだ！	Think a quiz/can scare me/off my booze?!
+166z	129	number	size=30	第	Quiz
+166z	130	number	size=50	問	!
+167z	0	banner	size=22 align=l	三択早押しクイズ！	Buzz in! Three choices!
+161z	23	bold	keep clear=11,38,44,62:4 rect=13,36,40,66 rot=90 fill=1 size=30	男	BATH
+168z	0	plain	keep oval=118,28,8,8:130 rect=108,20,20,16 fill=255 size=13	電	RR
+172z	0+2	plain	why=illegible(smudges_3_to_4_px_tall,_no_character_can_be_read)	(magazine cover print, no readable character)	=
+178z	0	badge	keep smear=40,160,38,12:158 rect=36,159,46,13 fill=252 ring=13 size=13	ミケネコ	CALICO
+178z	0	badge	keep smear=44,210,30,11:221 rect=36,209,46,13 fill=252 ring=13 size=13	宅配便	EXPRESS
+182z	0	bold	keep smear=12,145,56,31:143 rect=11,144,58,34 fill=38 size=30	問題	QUIZ
+188z	0	bold	keep smear=33,110,32,56:109 rect=27,109,42,56 fill=1 size=18	手相	PALMS/READ

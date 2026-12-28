@@ -8,8 +8,8 @@
    "box": "rank",
    "notes": "Rank 0",
    "jp": "大富豪",
-   "en": "",
-   "status": "new"
+   "en": "Tycoon",
+   "status": "done"
   },
   {
    "id": "165_06B2F",
@@ -18,8 +18,8 @@
    "box": "rank",
    "notes": "Rank 1",
    "jp": "夜の帝王",
-   "en": "",
-   "status": "new"
+   "en": "Night Emperor",
+   "status": "done"
   },
   {
    "id": "165_06B3A",
@@ -28,8 +28,8 @@
    "box": "rank",
    "notes": "Rank 2",
    "jp": "名誉会長",
-   "en": "",
-   "status": "new"
+   "en": "Honorary Chair",
+   "status": "done"
   },
   {
    "id": "165_06B45",
@@ -38,8 +38,8 @@
    "box": "rank",
    "notes": "Rank 3",
    "jp": "会長",
-   "en": "",
-   "status": "new"
+   "en": "Chairman",
+   "status": "done"
   },
   {
    "id": "165_06B50",
@@ -48,8 +48,8 @@
    "box": "rank",
    "notes": "Rank 4",
    "jp": "豪邸獲得",
-   "en": "",
-   "status": "new"
+   "en": "Mansion Owner",
+   "status": "done"
   },
   {
    "id": "165_06B5B",
@@ -58,8 +58,8 @@
    "box": "rank",
    "notes": "Rank 5",
    "jp": "社長",
-   "en": "",
-   "status": "new"
+   "en": "President",
+   "status": "done"
   },
   {
    "id": "165_06B66",
@@ -68,8 +68,8 @@
    "box": "rank",
    "notes": "Rank 6",
    "jp": "副社長",
-   "en": "",
-   "status": "new"
+   "en": "Vice President",
+   "status": "done"
   },
   {
    "id": "165_06B71",
@@ -78,8 +78,8 @@
    "box": "rank",
    "notes": "Rank 7",
    "jp": "社の宝",
-   "en": "",
-   "status": "new"
+   "en": "Company Treasure",
+   "status": "done"
   },
   {
    "id": "165_06B7C",
@@ -88,8 +88,8 @@
    "box": "rank",
    "notes": "Rank 8",
    "jp": "専務",
-   "en": "",
-   "status": "new"
+   "en": "Senior Director",
+   "status": "done"
   },
   {
    "id": "165_06B87",
@@ -98,8 +98,8 @@
    "box": "rank",
    "notes": "Rank 9",
    "jp": "常務",
-   "en": "",
-   "status": "new"
+   "en": "Director",
+   "status": "done"
   },
   {
    "id": "165_06B92",
@@ -108,8 +108,8 @@
    "box": "rank",
    "notes": "Rank 10",
    "jp": "次長",
-   "en": "",
-   "status": "new"
+   "en": "Deputy Manager",
+   "status": "done"
   },
   {
    "id": "165_06B9D",
@@ -118,8 +118,8 @@
    "box": "rank",
    "notes": "Rank 11",
    "jp": "逆玉",
-   "en": "",
-   "status": "new"
+   "en": "Married Rich",
+   "status": "done"
   },
   {
    "id": "165_06BA8",
@@ -128,8 +128,8 @@
    "box": "rank",
    "notes": "Rank 12",
    "jp": "モテモテ王",
-   "en": "",
-   "status": "new"
+   "en": "Heartthrob King",
+   "status": "done"
   },
   {
    "id": "165_06BB3",
@@ -138,8 +138,8 @@
    "box": "rank",
    "notes": "Rank 13",
    "jp": "出世頭",
-   "en": "",
-   "status": "new"
+   "en": "Rising Star",
+   "status": "done"
   },
   {
    "id": "165_06BBE",
@@ -148,8 +148,8 @@
    "box": "rank",
    "notes": "Rank 14",
    "jp": "キレ者",
-   "en": "",
-   "status": "new"
+   "en": "Sharp Mind",
+   "status": "done"
   },
   {
    "id": "165_06BC9",
@@ -158,8 +158,8 @@
    "box": "rank",
    "notes": "Rank 15",
    "jp": "支社長",
-   "en": "",
-   "status": "new"
+   "en": "Branch President",
+   "status": "done"
   },
   {
    "id": "165_06BD4",
@@ -168,8 +168,8 @@
    "box": "rank",
    "notes": "Rank 16",
    "jp": "すご腕",
-   "en": "",
-   "status": "new"
+   "en": "Hotshot",
+   "status": "done"
   },
   {
    "id": "165_06BDF",
@@ -178,8 +178,8 @@
    "box": "rank",
    "notes": "Rank 17",
    "jp": "支店長",
-   "en": "",
-   "status": "new"
+   "en": "Branch Manager",
+   "status": "done"
   },
   {
    "id": "165_06BEA",
@@ -188,8 +188,8 @@
    "box": "rank",
    "notes": "Rank 18",
    "jp": "栄転",
-   "en": "",
-   "status": "new"
+   "en": "Big Promotion",
+   "status": "done"
   },
   {
    "id": "165_06BF5",
@@ -198,8 +198,8 @@
    "box": "rank",
    "notes": "Rank 19",
    "jp": "営業部長",
-   "en": "",
-   "status": "new"
+   "en": "Sales Manager",
+   "status": "done"
   },
   {
    "id": "165_06C00",
@@ -208,8 +208,8 @@
    "box": "rank",
    "notes": "Rank 20",
    "jp": "部長代理",
-   "en": "",
-   "status": "new"
+   "en": "Acting Manager",
+   "status": "done"
   },
   {
    "id": "165_06C0B",
@@ -218,8 +218,8 @@
    "box": "rank",
    "notes": "Rank 21",
    "jp": "実力主義者",
-   "en": "",
-   "status": "new"
+   "en": "Meritocrat",
+   "status": "done"
   },
   {
    "id": "165_06C16",
@@ -228,8 +228,8 @@
    "box": "rank",
    "notes": "Rank 22",
    "jp": "課長",
-   "en": "",
-   "status": "new"
+   "en": "Section Chief",
+   "status": "done"
   },
   {
    "id": "165_06C21",
@@ -238,8 +238,8 @@
    "box": "rank",
    "notes": "Rank 23",
    "jp": "係長",
-   "en": "",
-   "status": "new"
+   "en": "Subsection Chief",
+   "status": "done"
   },
   {
    "id": "165_06C2C",
@@ -248,8 +248,8 @@
    "box": "rank",
    "notes": "Rank 24",
    "jp": "主任",
-   "en": "",
-   "status": "new"
+   "en": "Supervisor",
+   "status": "done"
   },
   {
    "id": "165_06C37",
@@ -258,8 +258,8 @@
    "box": "rank",
    "notes": "Rank 25",
    "jp": "班長",
-   "en": "",
-   "status": "new"
+   "en": "Team Leader",
+   "status": "done"
   },
   {
    "id": "165_06C42",
@@ -268,8 +268,8 @@
    "box": "rank",
    "notes": "Rank 26",
    "jp": "昇給",
-   "en": "",
-   "status": "new"
+   "en": "Pay Raise",
+   "status": "done"
   },
   {
    "id": "165_06C4D",
@@ -278,8 +278,8 @@
    "box": "rank",
    "notes": "Rank 27",
    "jp": "営業成績王",
-   "en": "",
-   "status": "new"
+   "en": "Sales King",
+   "status": "done"
   },
   {
    "id": "165_06C58",
@@ -288,8 +288,8 @@
    "box": "rank",
    "notes": "Rank 28",
    "jp": "宴会部長",
-   "en": "",
-   "status": "new"
+   "en": "Party Manager",
+   "status": "done"
   },
   {
    "id": "165_06C63",
@@ -298,8 +298,8 @@
    "box": "rank",
    "notes": "Rank 29",
    "jp": "接待係",
-   "en": "",
-   "status": "new"
+   "en": "Client Schmoozer",
+   "status": "done"
   },
   {
    "id": "165_06C6E",
@@ -308,8 +308,8 @@
    "box": "rank",
    "notes": "Rank 30",
    "jp": "晴れ男",
-   "en": "",
-   "status": "new"
+   "en": "Sunshine Magnet",
+   "status": "done"
   },
   {
    "id": "165_06C79",
@@ -318,8 +318,8 @@
    "box": "rank",
    "notes": "Rank 31",
    "jp": "顧客獲得",
-   "en": "",
-   "status": "new"
+   "en": "Landed a Client",
+   "status": "done"
   },
   {
    "id": "165_06C84",
@@ -328,8 +328,8 @@
    "box": "rank",
    "notes": "Rank 32",
    "jp": "通勤電車王",
-   "en": "",
-   "status": "new"
+   "en": "Commuter King",
+   "status": "done"
   },
   {
    "id": "165_06C8F",
@@ -338,8 +338,8 @@
    "box": "rank",
    "notes": "Rank 33",
    "jp": "皆勤賞",
-   "en": "",
-   "status": "new"
+   "en": "Never Absent",
+   "status": "done"
   },
   {
    "id": "165_06C9A",
@@ -348,8 +348,8 @@
    "box": "rank",
    "notes": "Rank 34",
    "jp": "頑張り屋",
-   "en": "",
-   "status": "new"
+   "en": "Hard Worker",
+   "status": "done"
   },
   {
    "id": "165_06CA5",
@@ -358,8 +358,8 @@
    "box": "rank",
    "notes": "Rank 35",
    "jp": "人気者",
-   "en": "",
-   "status": "new"
+   "en": "Office Favorite",
+   "status": "done"
   },
   {
    "id": "165_06CB0",
@@ -368,8 +368,8 @@
    "box": "rank",
    "notes": "Rank 36",
    "jp": "平社員",
-   "en": "",
-   "status": "new"
+   "en": "Office Grunt",
+   "status": "done"
   },
   {
    "id": "165_06CBB",
@@ -378,8 +378,8 @@
    "box": "rank",
    "notes": "Rank 37",
    "jp": "花見場所取",
-   "en": "",
-   "status": "new"
+   "en": "Hanami Squatter",
+   "status": "done"
   },
   {
    "id": "165_06CC6",
@@ -388,8 +388,8 @@
    "box": "rank",
    "notes": "Rank 38",
    "jp": "地方出張",
-   "en": "",
-   "status": "new"
+   "en": "Regional Trip",
+   "status": "done"
   },
   {
    "id": "165_06CD1",
@@ -398,8 +398,8 @@
    "box": "rank",
    "notes": "Rank 39",
    "jp": "忘れ物王",
-   "en": "",
-   "status": "new"
+   "en": "Forgetful King",
+   "status": "done"
   },
   {
    "id": "165_06CDC",
@@ -408,8 +408,8 @@
    "box": "rank",
    "notes": "Rank 40",
    "jp": "遅刻常連",
-   "en": "",
-   "status": "new"
+   "en": "Always Late",
+   "status": "done"
   },
   {
    "id": "165_06CE7",
@@ -418,8 +418,8 @@
    "box": "rank",
    "notes": "Rank 41",
    "jp": "取引き失敗",
-   "en": "",
-   "status": "new"
+   "en": "Blown Deal",
+   "status": "done"
   },
   {
    "id": "165_06CF2",
@@ -428,8 +428,8 @@
    "box": "rank",
    "notes": "Rank 42",
    "jp": "大目玉",
-   "en": "",
-   "status": "new"
+   "en": "Chewed Out",
+   "status": "done"
   },
   {
    "id": "165_06CFD",
@@ -438,8 +438,8 @@
    "box": "rank",
    "notes": "Rank 43",
    "jp": "信頼なし",
-   "en": "",
-   "status": "new"
+   "en": "Untrusted",
+   "status": "done"
   },
   {
    "id": "165_06D08",
@@ -448,8 +448,8 @@
    "box": "rank",
    "notes": "Rank 44",
    "jp": "雨男",
-   "en": "",
-   "status": "new"
+   "en": "Rain Magnet",
+   "status": "done"
   },
   {
    "id": "165_06D13",
@@ -458,8 +458,8 @@
    "box": "rank",
    "notes": "Rank 45",
    "jp": "おちこぼれ",
-   "en": "",
-   "status": "new"
+   "en": "Washout",
+   "status": "done"
   },
   {
    "id": "165_06D1E",
@@ -468,8 +468,8 @@
    "box": "rank",
    "notes": "Rank 46",
    "jp": "さぼり魔",
-   "en": "",
-   "status": "new"
+   "en": "Slacker",
+   "status": "done"
   },
   {
    "id": "165_06D29",
@@ -478,8 +478,8 @@
    "box": "rank",
    "notes": "Rank 47",
    "jp": "いねむり王",
-   "en": "",
-   "status": "new"
+   "en": "Napping King",
+   "status": "done"
   },
   {
    "id": "165_06D34",
@@ -488,8 +488,8 @@
    "box": "rank",
    "notes": "Rank 48",
    "jp": "仲間はずれ",
-   "en": "",
-   "status": "new"
+   "en": "Outcast",
+   "status": "done"
   },
   {
    "id": "165_06D3F",
@@ -498,8 +498,8 @@
    "box": "rank",
    "notes": "Rank 49",
    "jp": "雑用係",
-   "en": "",
-   "status": "new"
+   "en": "Errand Runner",
+   "status": "done"
   },
   {
    "id": "165_06D4A",
@@ -508,8 +508,8 @@
    "box": "rank",
    "notes": "Rank 50",
    "jp": "ゴミ当番",
-   "en": "",
-   "status": "new"
+   "en": "Garbage Duty",
+   "status": "done"
   },
   {
    "id": "165_06D55",
@@ -518,8 +518,8 @@
    "box": "rank",
    "notes": "Rank 51",
    "jp": "トイレ掃除",
-   "en": "",
-   "status": "new"
+   "en": "Toilet Cleaner",
+   "status": "done"
   },
   {
    "id": "165_06D60",
@@ -528,8 +528,8 @@
    "box": "rank",
    "notes": "Rank 52",
    "jp": "万年平社員",
-   "en": "",
-   "status": "new"
+   "en": "Lifelong Grunt",
+   "status": "done"
   },
   {
    "id": "165_06D6B",
@@ -538,8 +538,8 @@
    "box": "rank",
    "notes": "Rank 53",
    "jp": "窓際族",
-   "en": "",
-   "status": "new"
+   "en": "Desk Warmer",
+   "status": "done"
   },
   {
    "id": "165_06D76",
@@ -548,8 +548,8 @@
    "box": "rank",
    "notes": "Rank 54",
    "jp": "存在感ゼロ",
-   "en": "",
-   "status": "new"
+   "en": "Zero Presence",
+   "status": "done"
   },
   {
    "id": "165_06D81",
@@ -558,8 +558,8 @@
    "box": "rank",
    "notes": "Rank 55",
    "jp": "生涯独身",
-   "en": "",
-   "status": "new"
+   "en": "Single for Life",
+   "status": "done"
   },
   {
    "id": "165_06D8C",
@@ -568,8 +568,8 @@
    "box": "rank",
    "notes": "Rank 56",
    "jp": "上司は後輩",
-   "en": "",
-   "status": "new"
+   "en": "Junior's My Boss",
+   "status": "done"
   },
   {
    "id": "165_06D97",
@@ -578,8 +578,8 @@
    "box": "rank",
    "notes": "Rank 57",
    "jp": "減俸",
-   "en": "",
-   "status": "new"
+   "en": "Pay Cut",
+   "status": "done"
   },
   {
    "id": "165_06DA2",
@@ -588,8 +588,8 @@
    "box": "rank",
    "notes": "Rank 58",
    "jp": "小銭王",
-   "en": "",
-   "status": "new"
+   "en": "Penny King",
+   "status": "done"
   },
   {
    "id": "165_06DAD",
@@ -598,8 +598,8 @@
    "box": "rank",
    "notes": "Rank 59",
    "jp": "左遷",
-   "en": "",
-   "status": "new"
+   "en": "Banished",
+   "status": "done"
   },
   {
    "id": "165_06DB8",
@@ -608,8 +608,8 @@
    "box": "rank",
    "notes": "Rank 60",
    "jp": "もてない王",
-   "en": "",
-   "status": "new"
+   "en": "Dateless King",
+   "status": "done"
   },
   {
    "id": "165_06DC3",
@@ -618,8 +618,8 @@
    "box": "rank",
    "notes": "Rank 61",
    "jp": "ハレンチ王",
-   "en": "",
-   "status": "new"
+   "en": "Shameless King",
+   "status": "done"
   },
   {
    "id": "165_06DCE",
@@ -628,8 +628,8 @@
    "box": "rank",
    "notes": "Rank 62",
    "jp": "昇給むり",
-   "en": "",
-   "status": "new"
+   "en": "No Raise Ever",
+   "status": "done"
   },
   {
    "id": "165_06DD9",
@@ -638,8 +638,8 @@
    "box": "rank",
    "notes": "Rank 63",
    "jp": "ＯＬの敵",
-   "en": "",
-   "status": "new"
+   "en": "Office Gals' Foe",
+   "status": "done"
   },
   {
    "id": "165_06DE4",
@@ -648,8 +648,8 @@
    "box": "rank",
    "notes": "Rank 64",
    "jp": "人気なし",
-   "en": "",
-   "status": "new"
+   "en": "Unpopular",
+   "status": "done"
   },
   {
    "id": "165_06DEF",
@@ -658,8 +658,8 @@
    "box": "rank",
    "notes": "Rank 65",
    "jp": "謹慎",
-   "en": "",
-   "status": "new"
+   "en": "Suspended",
+   "status": "done"
   },
   {
    "id": "165_06DFA",
@@ -668,8 +668,8 @@
    "box": "rank",
    "notes": "Rank 66",
    "jp": "バイト降格",
-   "en": "",
-   "status": "new"
+   "en": "Cut to Part-Time",
+   "status": "done"
   },
   {
    "id": "165_06E05",
@@ -678,8 +678,8 @@
    "box": "rank",
    "notes": "Rank 67",
    "jp": "大遅刻王",
-   "en": "",
-   "status": "new"
+   "en": "Super-Late King",
+   "status": "done"
   },
   {
    "id": "165_06E10",
@@ -688,8 +688,8 @@
    "box": "rank",
    "notes": "Rank 68",
    "jp": "一文なし",
-   "en": "",
-   "status": "new"
+   "en": "Penniless",
+   "status": "done"
   },
   {
    "id": "165_06E1B",
@@ -698,8 +698,8 @@
    "box": "rank",
    "notes": "Rank 69",
    "jp": "トイレ通勤",
-   "en": "",
-   "status": "new"
+   "en": "Toilet Commuter",
+   "status": "done"
   },
   {
    "id": "165_06E26",
@@ -708,8 +708,8 @@
    "box": "rank",
    "notes": "Rank 70",
    "jp": "社員のはず",
-   "en": "",
-   "status": "new"
+   "en": "Employee, Maybe",
+   "status": "done"
   },
   {
    "id": "165_06E31",
@@ -718,8 +718,8 @@
    "box": "rank",
    "notes": "Rank 71",
    "jp": "人生はずれ",
-   "en": "",
-   "status": "new"
+   "en": "Lost at Life",
+   "status": "done"
   },
   {
    "id": "165_06E3C",
@@ -728,8 +728,8 @@
    "box": "rank",
    "notes": "Rank 72",
    "jp": "借金地獄",
-   "en": "",
-   "status": "new"
+   "en": "Debt Hell",
+   "status": "done"
   }
  ]
 }

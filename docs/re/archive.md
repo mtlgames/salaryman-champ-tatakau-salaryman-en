@@ -39,3 +39,10 @@ format, a decompressor and a compressor whose output is within a few bytes of th
 - EXE zero runs: 0x8000F87B (1,925 bytes), 0x8004611D (4,203), 0x8004BCAE (1,054), 0x8004E157 (1,705).
 - RAM zero at the title: 0x8006C2C3 (189 KB), 0x8009D84F (403 KB), 0x801374B0 (285 KB), 0x8019E000 (400 KB).
   Overlays and load buffers use these later, so measure per scene before claiming any.
+
+## Load buffers (measured with `tools/debug/unpacks.lua` and `gap.lua`)
+
+Packed entries are read to 0x100000 (title cards and others; the next buffer, the instruction banner, is at 0x10FA00),
+0x116400 (entry 004), 0x11F400 (entry 005, read once at boot, stays), 0x12EE00 (play screens and others), 0x113880,
+0x136B00, 0x13E800 and 0x14E200. The read size comes from the archive table. RAM 0x12C400-0x12EE00 stayed unused in 8
+scenes; the packed tower map now sits behind entry 005 and must end before 0x12EE00.

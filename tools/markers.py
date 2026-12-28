@@ -97,7 +97,8 @@ def widths(values):
                 yield key, group, jp, value
 
 
-def patch_archive(archive):
+def patch_archive(archive, text=marker):
+    """Install the quiz engine and write text(i, row) into every script field."""
     stage = archive.parent
     with archive.open("r+b") as out:
         directory = out.read(2048)
@@ -117,7 +118,7 @@ def patch_archive(archive):
         latin.unlink()
         for e, i, row in scripts():
             start, size = field(i, row)
-            raw = encode(row, marker(i, row))
+            raw = encode(row, text(i, row))
             if len(raw) >= size:
                 raise ValueError(f"{row['id']}: {len(raw)} bytes, max {size-1}")
             data[e][start:start+size] = raw.ljust(size, b"\0")
