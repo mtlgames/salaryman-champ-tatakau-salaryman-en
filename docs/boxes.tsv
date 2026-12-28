@@ -1,0 +1,6 @@
+# group	wrap	line_max	shot	note
+question	none	22	work/qa/markers/quiz/final.png	Three 176 px lines from (112,32), y step 24. Eleven texture slots each.
+answer	none	26	work/qa/markers/quiz/final.png	Three shuffled answers from (72,124), y step 24. Last pixel x279, next pair reaches the frame at 295.
+result	none	22	work/qa/markers/result3/final.png	Question template after sprintf including its arguments. Same three 176 px lines.
+choice	none	26	work/qa/markers/result2/final.png	Formatted answers including player lists, rank names and win counts. Same 208 px as answer.
+save	none	42	work/qa/markers/browser/final.png	21 full-width SJIS cells, 16 px each. BIOS card browser title strip, y392..423. Source capacity 42 bytes.

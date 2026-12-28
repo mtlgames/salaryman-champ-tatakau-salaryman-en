@@ -1,5 +1,9 @@
 # Skill gotchas
 
+- emulator-qa.md §PCSX-Redux: to see the BIOS card browser on qa-3, explicitly pass `-no-fastboot`, mount the disc and call `PCSX.CDRom.openLid()` early. Omitting `-fastboot` alone can leave it enabled in portable settings.
+- emulator-qa.md §Screenshots: SCPH-5500's interlaced card browser gave 640×478 shots. Even-divisor sheets sampled only dark scanlines. Check the original PNG at full resolution.
+- pipeline.md §Width gate: an animated wrong-answer X crossed the first 7 px of an otherwise clear answer row. Check both sides of every line with feedback visible.
+
 - pipeline.md §Extract (PS1): a MIPS shift such as `0x00081840` can look like a pointer into a KUSEG text pool. Disassemble the referring word before recording a pointer or splitting a field.
 
 - emulator-qa.md / warp.lua.template: `scene_states.py regen` passes no route, so a warp that must press through menus queues the presses itself (`L.press(spec, frames)` at script load, PS1 driver).

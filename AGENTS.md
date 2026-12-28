@@ -5,7 +5,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 ## Commands (run from repo root)
 `tools/skillrun.py NAME.py ...` runs any skill script from any shell.
 - Setup:    `python -X utf8 tools/doctor_check.py` (phase-0 check: doctor, guard, smoke of the original disc)
-- Build:    `python -X utf8 tools/build.py` -> build/salaryman_en.bin + .cue (checks the dump first, then unpacks a fresh tree)
+- Build:    `python -X utf8 tools/build.py` -> build/salaryman_en.bin + .cue (identity by default, `--marker` for English engine and IDs). Full width check: `python -X utf8 tools/marker_check.py`.
 - Identity: `python -X utf8 -m pytest -q tests/test_identity.py` (slow, excluded from pre-commit)
 - Extract:  `python -X utf8 tools/extract.py` (original disc to missing files in `script/` only, layout in `docs/re/text.md`)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)

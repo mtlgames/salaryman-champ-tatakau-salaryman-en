@@ -40,14 +40,60 @@ The memory card title `サラリーマンチャンプ　たたかうサラリー
 (`save.json`, 42 bytes plus NUL). The u32 at 0x2F48 points to 0x6BA50. Keep the adjacent
 `BISLPM-86820TATASALA` save identifier unchanged.
 
-## Fonts and drawing
+## English renderer and marker disc (verified)
 
-- The quiz overlay calls the game's KanjiFnt library (open 0x80040E14, print 0x80040F74), which draws the PS1
-  **BIOS kanji font** through `Krom2RawAdd` (B0:51h, stub 0x80041B24, called from 0x80041084). Half-width input
-  goes through 0x800419A4, and the EXE has `bad hankaku code`: whether ASCII draws is to be tried in phase 5.
-  (verified call sites; on-screen result not yet seen)
-- Rank titles are presumably also drawn from the kanji glyph sprites in blocks 005z, 011z, 013z, 019z, whose
-  cells follow the titles' characters in order of first appearance. The character-to-cell table is not found yet.
-  (guess)
+`python -X utf8 tools/build.py --marker` builds ID strings without changing the script JSON.
+`python -X utf8 tools/marker_check.py` also reads the fields back from the raw sectors, boots to the
+title, tests both static and generated quiz layouts, saves to a disposable card and opens the Japanese
+BIOS browser. It exports `work/qa/markers/text.tsv` with the longest possible substitutions and runs
+`boxes.py` against `docs/boxes.tsv`. The pixel test compares white ink with the bitmap for each byte,
+including the last pixel row, all printable ASCII, double spaces and the shuffled answer order.
 
-The extracted strings use NUL terminators and seven printf `%s` arguments.
+The original quiz overlay calls KanjiFnt (open 0x80040E14, print 0x80040F74, BIOS B0:51h).
+The EXE converts half-width input at 0x800419A4, but the overlay at 0x80070664 takes two bytes
+per texture and uses floor(strlen/2). Forcing six 30-byte ASCII lines on the original stalled on the
+first draw. That test also exceeded the question sprite count. It doesn't isolate the cause.
+
+`tools/quiz.asm` replaces the per-pair call at 0x800706D4 with a 16×15 4bpp TIM at 0x17D000.
+It uses two 8 px advances and leaves at least one column clear after every glyph. The upload loop
+and both sprite loops round up, drawing a space beside an odd final byte. No VWF or glyph cache.
+The 95 bitmaps occupy the old rank array at 0x723A4. The quiz-only fallback for unsupported
+kanji (0x713B8..0x71AA7) now holds 73 rank names at stride 17 and the converter at 0x718A0.
+Four multiply-by-11 sequences are patched. Archive sizes, EXE, and all six 31-byte fields stay fixed.
+
+### Translation limits
+
+- Printable ASCII 0x20..0x7E. One line per field. Use all three question rows if needed,
+  **22 characters per question row and 26 per answer**, including spaces. The six texture
+  starts at 0x722BC are 51, 62, 73, 84, 99, 114. The game has room for 78 sprite records
+  (0xD8 bytes each) before the counters at +0x41DC. The marker uses 72. Do not use the 30-byte
+  capacity as a wrap limit. The question occupies x112..287. The X animation reaches x70
+  over the old answer start at x64. The new answer spans x72..279 inside the gold frame.
+- `rank` now allows **16** letters despite the original JSON max of 10. `winner` also takes 16.
+  `digit` uses one ASCII numeral. Keep the seven `%s` tokens and two format-only templates.
+  For `result`, enforce both original byte capacity and the expanded width. The templates at
+  0x94, 0xB8 and 0x108 insert a winner, two win digits and a rank respectively. 0xB0
+  concatenates digits, 0xE8 passes through a winner or rank. The latter two draw as choices.
+  All other templates draw in the question slots. The game builds the six fields at 0x864A8.
+- The card title takes 21 full-width characters. Encode from ASCII with `markers.encode`.
+  The marker reaches x393 in the 640-wide BIOS view. The 42-byte source limit binds first.
+- Quiz IDs are zero-based decimal question number plus 1/2/3 or A/B/C (A is correct).
+  W1..W7 are masks, R00..R72 are ranks and T0..TA are template indices in file order.
+  Digits identify themselves. The two format-only rows show their arguments. [S] is the save.
+
+The gate checks every field on disc and representative in-game layouts. It doesn't play all 236
+questions, test every combination of player scores or translate the surrounding Japanese sprites.
+The first visible question is preceded by a separate preparatory draw. For a single question set
+both QFIRST and QLAST to the same number. `tools/debug/quiztrace.lua` can force RESULT=0..3
+at the variant switch, or TORTURE=1 for the glyph test. These hooks are external to the disc.
+
+### Sprite rank names (verified by tests/test_markers.py)
+
+The quiz and sprite screens use the same rank order. Overlays 010 and 012 contain 73 pointers at
+0x1CB8 and 0x152C respectively. Their records start at 0x238 and 0x21C, stride 12, with five
+signed halfwords (-1 fills unused positions). In overlay 018, 0x1AF6 has 73 records of five
+halfwords, stride 10. At 0x8006C564..580 the code skips values under four and subtracts four
+to index the sprite bank. The padding value is 2. All three tables agree for every character.
+The 179 sprite images are byte-identical in 011z at 75, 013z at 69 and 019z at 0. Only 167
+indices are used. Some repeated kanji have multiple indices. In 005z a visually similar set
+starts at 4, with different pixel data. Its consumer remains to be confirmed during graphics QA.

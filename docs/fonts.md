@@ -5,5 +5,6 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `fonts/quiz.txt` | Original hand-drawn bitmap alphabet for this project | MIT | yes | Quiz and generated result questions | 95 printable ASCII glyphs, 8×8 source, 8×15 on screen |
+
+The memory card browser draws Shift-JIS with the console's own font. The patch includes no BIOS data.
