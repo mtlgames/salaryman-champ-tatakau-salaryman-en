@@ -16,6 +16,8 @@ CUE = "salaryman_en.cue"
 
 def rebuild(output, marker=False, english=False):
     check_rom.check()
+    if english:
+        check_rom.check_tree()  # the movie is made from work/disc/tree
     output.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output) as folder:
         stage = Path(folder)

@@ -119,13 +119,13 @@ def patch(archive, log=None, shots=True):
         raise ValueError("\n".join(wide))
     data = archive.read_bytes()
     original = [data[off:off + size] for off, size in arc.table(data)]
+    made, cells, problems = gfx.entries(archive=archive)  # drawn from this archive while it is still original
+    if problems:
+        raise ValueError("\n".join(problems))
     writes = []
     markers.patch_archive(archive, text, writes)
     data = archive.read_bytes()
     entries = [data[off:off + size] for off, size in arc.table(data)]
-    made, cells, problems = gfx.entries()
-    if problems:
-        raise ValueError("\n".join(problems))
     packed = sorted(n for n in made if n.endswith("z"))
     with ProcessPoolExecutor(max_workers=6) as pool:
         for name, block in zip(packed, pool.map(lz.compress, [made[n] for n in packed])):

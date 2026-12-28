@@ -544,7 +544,7 @@ def draw(job):
 def stamp():
     h = hashlib.sha1()
     for p in [Path(__file__), Path(footage.__file__), ROOT / "tools/mdec.py", ROOT / "gfx/movie.tsv", footage.TABLE, ROOT / "fonts" / TITAN,
-              ROOT / "fonts" / LILITA, ROOT / "script/quiz.json", ROOT / "fonts/quiz.txt"]:
+              ROOT / "fonts" / LILITA, ROOT / "script/quiz.json", ROOT / "fonts/quiz.txt", SOURCE, gfx.arc.ARC]:
         h.update(p.read_bytes())
     h.update(gfx.stamp().encode())  # the English sprites in the recorded play scenes
     return h.hexdigest()

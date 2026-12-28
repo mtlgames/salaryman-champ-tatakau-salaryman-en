@@ -23,6 +23,11 @@ def check(listing=ROOT / "rom.sha1"):
             sys.exit(f"{name.strip()}: SHA-1 {got}, expected {want}. Wrong revision, a header, or already patched?")
 
 
+def check_tree():
+    """The unpacked disc (work/disc/tree) still holds the ROM's files."""
+    check(ROOT / "tree.sha1")
+
+
 if __name__ == "__main__":
     check()
     print("rom ok")

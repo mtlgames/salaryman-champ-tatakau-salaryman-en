@@ -17,6 +17,8 @@ import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import numpy as np
+
 import english
 import gfx
 import lz
@@ -304,6 +306,24 @@ def text_and_art(built, made):
     return problems
 
 
+def untouched_sprites(original, built):
+    """A sprite with no row in gfx/ decodes as in the original. Doesn't go through the redraw code."""
+    problems = []
+    drawn = gfx.covered()
+    for name in gfx.blocks():
+        number = int(name[:3])
+        old, new = (gfx.Block(lz.decompress(side[number])[0]) for side in (original, built))
+        redrawn = drawn.get(name, set())
+        for i, sprite in enumerate(old.sprites):
+            if i in redrawn:
+                continue
+            other = new.sprites[i] if i < len(new.sprites) else None
+            if (other is None or (other.x, other.y, other.palette) != (sprite.x, sprite.y, sprite.palette)
+                    or not np.array_equal(other.pixels, sprite.pixels) or new.colours(other) != old.colours(sprite)):
+                problems.append(f"{name} sprite {i}: changed, and no row in gfx/ redraws it")
+    return problems
+
+
 def japanese(files, folder):
     """jp_left.py on each {name: bytes}. docs/jp_known.tsv lists what is not text: file, offset, the bytes there, why.
     A row counts only while the file still holds those bytes."""
@@ -330,10 +350,12 @@ def archive(original_data, built_data, logs, exe, shots=True):
     if problems:
         return problems
     original, built = entries(original_data), entries(built_data)
-    made, cells, notes = gfx.entries()
-    problems += notes
     with TemporaryDirectory() as folder:
         folder = Path(folder)
+        source = folder / "original.bin"
+        source.write_bytes(original_data)
+        made, cells, notes = gfx.entries(archive=source)
+        problems += notes + untouched_sprites(original, built)
         spans = markers.asm_writes(len(original[QUIZ]), folder)
         problems += ranges(original, built, spans, folder)
         problems += written(original, built, logs, folder)

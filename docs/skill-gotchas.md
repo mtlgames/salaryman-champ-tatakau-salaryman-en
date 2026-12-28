@@ -23,3 +23,4 @@
 - translation.md §Review: a codex review through `review_agent.py` can lose its shell (`CreateProcessAsUserW failed: 5`) and still finish by reading through its MCP tools; read the whole log before trusting a short report.
 - pipeline.md §Checks (load buffers): "a grown entry ends before the next buffer address" is too strict when buffers are reused per scene. Log each archive read's destination (fifth argument, on the stack) and count only the buffers the same scenes use (`tools/loads.py`, `verify.buffers` here).
 - tools: `disasm.py dis work/disc/tree/SLPM_868.20 800203d4 60` printed nothing and exited 0 here; a direct capstone script worked. Don't name that script `dis.py`.
+- pipeline.md §Checks: a build and its verifier must not draw from the same loose unpacked files: damage there passes both. Decode sources from the original archive being patched, and separately require untouched sprites to decode as in the original.

@@ -18,6 +18,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import build
+import check_rom
 import english
 import movie
 import verify
@@ -70,6 +71,7 @@ def disc():
 
 def patched():
     """The same checks on a patched copy of the unpacked archive; no disc image is written."""
+    check_rom.check_tree()
     with TemporaryDirectory() as temp:
         temp = Path(temp)
         archive = temp / "TATASALA.BIN"
@@ -87,6 +89,7 @@ def main(argv):
     if argv == ["--archive"]:
         problems = patched()
     else:
+        check_rom.check_tree()
         problems = sources()
         if not problems:  # a disc from text that fails its own checks proves nothing
             problems = disc()

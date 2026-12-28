@@ -29,17 +29,18 @@ import re
 import struct
 import sys
 from concurrent.futures import ProcessPoolExecutor
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+import arc
 import cpt
+import lz
 
 ROOT = Path(__file__).resolve().parents[1]
-UNPACKED = ROOT / "work/unpacked"
 OUT = ROOT / "work/gfx"
 FONTS = ROOT / "fonts"
 SCALE = 6  # drawing scale; the result is averaged down and snapped to the sprite's own palette
@@ -186,8 +187,19 @@ class Block:
         return (struct.pack("<I", len(self.sprites)) if first == self.count else self.head[:4]) + self.head[4:]
 
 
-def load(block):
-    return Block((UNPACKED / f"{block}.bin").read_bytes())
+def source(name, archive=arc.ARC):
+    """Entry NNN of an original archive, NNNz decompressed. Decoded from the archive every time: a loose unpacked copy
+    could be damaged, and the build and its check would both draw from the damage."""
+    with open(archive, "rb") as f:
+        f.seek(8 * int(name[:3]))
+        offset, size = struct.unpack("<II", f.read(8))
+        f.seek(offset)
+        data = f.read(size)
+    return lz.decompress(data)[0] if name.endswith("z") else data
+
+
+def load(block, archive=arc.ARC):
+    return Block(source(block, archive))
 
 
 # ---- lettering -----------------------------------------------------------------------------------------------------
@@ -729,23 +741,21 @@ GAME_OVER = [(0, 4), (4, 0), (1, 1), (2, 5), (4, 2), (3, 3), (4, 4)]
 
 # ---- everything ----------------------------------------------------------------------------------------------------
 
-def tower_cells():
-    import lz
-    data = (UNPACKED / "006.bin").read_bytes()
-    raw, _ = lz.decompress(data[TOWER_MAP:])
+def tower_cells(archive=arc.ARC):
+    raw, _ = lz.decompress(source("006", archive)[TOWER_MAP:])
     return np.frombuffer(raw, "<i2").reshape(-1, TOWER_W)
 
 
-def draw_block(name):
+def draw_block(name, archive=arc.ARC):
     """(name, new block bytes, {"title": records, "cells": map} side data, problems)"""
-    block = load(name)
+    block = load(name, archive)
     problems, side = [], {}
     for row in read_rows("text.tsv"):
         if row["block"] == name:
             problems += [f"{name} {row['sprites']} {row['en']!r}: {p}" for p in redraw(block, row)]
     for row in read_rows("titles.tsv"):
         if row["block"] == name:
-            lists = title_lists((UNPACKED / "006.bin").read_bytes())
+            lists = title_lists(source("006", archive))
             slots = len(lists[TITLES.index(name)][1])
             side["title"], notes = title_card(block, row["en"], slots)
             problems += [f"{name} {row['en']!r}: {p}" for p in notes]
@@ -755,7 +765,7 @@ def draw_block(name):
         # the gap in GAME_OVER (a 1 x 1 blank shows as a dot here)
         block.sprites.append(Sprite(np.zeros((8, 8), np.uint8), -3, -3, block.sprites[0].palette))
     if name == "005z":
-        side["cells"], notes = tower(block, tower_cells())
+        side["cells"], notes = tower(block, tower_cells(archive))
         problems += [f"{name} {p}" for p in notes]
     return name, block.write(), side, problems
 
@@ -765,14 +775,15 @@ def blocks():
     return sorted(names | set(RANK_TABLES) | {"005z"})
 
 
-def entries(only=None):
-    """({"NNNz" or "NNN": bytes} for the archive, the results-tower cells, problems)"""
+def entries(only=None, archive=arc.ARC):
+    """({"NNNz" or "NNN": bytes} for the archive, the results-tower cells, problems). archive: the original to draw
+    from."""
     names = [n for n in blocks() if not only or n in only]
     out, problems, cells = {}, [], None
-    layouts = bytearray((UNPACKED / "006.bin").read_bytes())
+    layouts = bytearray(source("006", archive))
     lists = title_lists(bytes(layouts))
     with ProcessPoolExecutor(max_workers=6) as pool:
-        for name, data, side, notes in pool.map(draw_block, names):
+        for name, data, side, notes in pool.map(partial(draw_block, archive=archive), names):
             out[name] = data
             problems += notes
             if "title" in side:
@@ -784,9 +795,9 @@ def entries(only=None):
     out["006"] = bytes(layouts)
     for name, spec in RANK_TABLES.items():
         if name in out:
-            out[spec[0]] = rank_table((UNPACKED / f"{spec[0]}.bin").read_bytes(), name)
+            out[spec[0]] = rank_table(source(spec[0], archive), name)
     if "021z" in out:
-        code = bytearray((UNPACKED / "020.bin").read_bytes())
+        code = bytearray(source("020", archive))
         for slot, (old, new) in enumerate(GAME_OVER):
             at = 0x0C + 12 * slot
             assert struct.unpack_from("<h", code, at)[0] == old, slot

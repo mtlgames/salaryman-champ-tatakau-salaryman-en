@@ -11,16 +11,16 @@ import movie
 
 def test_original_blocks_write_back_identical():
     for name in gfx.blocks():
-        data = (gfx.UNPACKED / f"{name}.bin").read_bytes()
+        data = gfx.source(name)
         assert gfx.Block(data).write() == data, name
 
 
 def test_redrawn_blocks_follow_the_loader_rules():
-    names = [p.stem for p in gfx.OUT.glob("*z.bin")]
-    assert len(names) == len(gfx.blocks()), "run tools/gfx.py build"
+    made, _, problems = gfx.entries()  # drawn now: work/gfx can be from an earlier build
+    assert not problems
     redrawn = gfx.covered()
-    for name in names:
-        data = (gfx.OUT / f"{name}.bin").read_bytes()
+    for name in gfx.blocks():
+        data = made[name]
         at = 0
         while data[at:at + 3] != b"EOF":  # the game steps to offset + size without aligning
             _, offset, size = struct.unpack_from("<III", data, at + 4)

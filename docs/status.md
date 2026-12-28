@@ -15,6 +15,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   lines, `jp_left.py` with `docs/jp_known.tsv`), the movie cache records its output's digest, and the pre-commit hook runs
   the same checks on a patched archive (`insert_check.py --archive`). Mutation tests: `tests/test_insert_check.py`.
   `tools/boxes.py` and `tools/jp_left.py` are copies of the skill's scripts, so the hook runs without the skill.
+  The second review failed on one Important point, fixed: a damaged `work/unpacked` sprite reached the disc unnoticed.
+  `gfx.py` now decodes every block from the original archive being patched, `tree.sha1` pins the `work/disc/tree` files,
+  and `verify.untouched_sprites` requires sprites without a `gfx/` row to decode as in the original. Its minor point (the
+  loader test read old `work/gfx` files) is fixed too. The disc is byte-identical to the reviewed one.
 - **Done:**
   - Repo wired; PCSX-Redux qa-3, SCPH-5500 BIOS, mkpsxiso, xdelta3, armips. Cold boot reaches the title (`tools/routes/boot.txt`).
   - Disc unpacked to `work/disc/` (command in AGENTS.md); `python -X utf8 tools/unpack.py` unpacks the archive to `work/unpacked/`.

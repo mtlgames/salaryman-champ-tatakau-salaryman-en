@@ -2,13 +2,16 @@
 
 The mutations of the phase-7 review are here. Those that need a patched archive are `slow` (one build of about a
 minute); insert_check.py runs this whole file."""
+import hashlib
 import shutil
 import struct
 
 import pytest
 
+import check_rom
 import english
 import gfx
+import lz
 import markers
 import movie
 import verify
@@ -100,6 +103,32 @@ def patched(tmp_path_factory):
     made, cells, _ = gfx.entries()
     spans = markers.asm_writes(len(verify.entries(ORIGINAL)[165]), folder)
     return folder, verify.entries(ORIGINAL), verify.entries(archive.read_bytes()), made["005z"], cells, spans
+
+
+def test_a_damaged_unpacked_disc_is_refused(tmp_path):
+    (tmp_path / "TATASALA.BIN").write_bytes(ORIGINAL[:-1] + bytes([ORIGINAL[-1] ^ 1]))
+    listing = tmp_path / "tree.sha1"
+    listing.write_text(f"{hashlib.sha1(ORIGINAL).hexdigest()} *{(tmp_path / 'TATASALA.BIN').as_posix()}\n")
+    with pytest.raises(SystemExit, match="SHA-1"):
+        check_rom.check(listing)
+
+
+@pytest.mark.slow
+def test_a_damaged_source_sprite_fails(patched, tmp_path):
+    """The review's mutation: sprite 0 of 002z, which nothing redraws, cleared before the drawings were made."""
+    _, original, built, _, _, _ = patched
+    block = gfx.Block(lz.decompress(built[2])[0])
+    assert not verify.untouched_sprites(original, built)
+    assert block.sprites[0].pixels.any() and 0 not in gfx.covered()["002z"]
+    block.sprites[0].pixels[:] = 0
+    damaged = list(built)
+    damaged[2] = lz.compress(block.write())
+    assert verify.untouched_sprites(original, damaged) == ["002z sprite 0: changed, and no row in gfx/ redraws it"]
+    # and the whole-block comparison, with the drawings decoded from the original archive
+    source = tmp_path / "original.bin"
+    source.write_bytes(ORIGINAL)
+    made = gfx.entries(["002z"], source)[0]
+    assert any(p.startswith("002z") for p in verify.text_and_art(damaged, made))
 
 
 @pytest.mark.slow
