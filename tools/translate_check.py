@@ -70,16 +70,17 @@ def manifest_problems(now, story):
 
 
 def main():
-    running = {name: subprocess.Popen([sys.executable, "-X", "utf8", *step], cwd=ROOT, stdout=subprocess.PIPE,
-                                      stderr=subprocess.STDOUT, text=True, encoding="utf-8") for name, step in STEPS.items()}
     now, lost = current_chapters()
     failed = 0
     for name, bad in (("story chapters", lost + stale_chapters(now, STORY / "chapters")),
                       ("story manifest", manifest_problems(now, STORY))):
         failed += len(bad)
         print("\n".join([f"{'FAIL' if bad else 'ok  '} {name}: {len(now)} chapters, {len(bad)} problems", *bad]))
-    for name, process in running.items():
-        out = process.communicate()[0].strip().splitlines()
+    # One at a time: the graphics and movie steps each start worker processes, and both together run out of memory.
+    for name, step in STEPS.items():
+        process = subprocess.run([sys.executable, "-X", "utf8", *step], cwd=ROOT, stdout=subprocess.PIPE,
+                                 stderr=subprocess.STDOUT, text=True, encoding="utf-8")
+        out = process.stdout.strip().splitlines()
         failed += process.returncode != 0
         print(f"{'ok  ' if process.returncode == 0 else 'FAIL'} {name}: {out[-1] if out else ''}")
         if process.returncode:

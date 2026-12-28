@@ -10,5 +10,5 @@ STEPS = (["-m", "pytest", "-q", "-m", "not slow", "tests"], ["tools/batches.py",
          ["tools/movie.py", "check"])
 
 if __name__ == "__main__":
-    running = [subprocess.Popen([sys.executable, "-X", "utf8", *step], cwd=ROOT) for step in STEPS]
-    sys.exit(max([process.wait() != 0 for process in running]))
+    # One at a time: the tests and the graphics and movie checks start worker processes, together they run out of memory.
+    sys.exit(max([subprocess.run([sys.executable, "-X", "utf8", *step], cwd=ROOT).returncode != 0 for step in STEPS]))

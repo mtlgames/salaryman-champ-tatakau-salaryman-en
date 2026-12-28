@@ -101,7 +101,7 @@ frames	art	place	opts	jp	en
 459	051z:5	106,6,1.18,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
 460	051z:5	114,2,1.14,1.08,-22	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
 461	066z:6	191,199,1.14,1.06,29	slack=90	梅田さん！	Umeda-san!
-462	066z:6	200,177,1.14,1.06,26	slack=90	梅田さん！	Umeda-san!
+462	066z:6	198,182,1.14,1.06,26	slack=110 own	梅田さん！	Umeda-san!
 463	066z:6	205,165.2,1.14,1.06,21	slack=90	梅田さん！	Umeda-san!
 464	066z:6	208.1,162.9,1.14,1.06,20	slack=90	梅田さん！	Umeda-san!
 465	066z:6	210.6,161.8,1.14,1.06,17	slack=110 below=197.3,230.2,313.4,167.6	梅田さん！	Umeda-san!
@@ -114,7 +114,7 @@ frames	art	place	opts	jp	en
 633-634,638-639	182z:0	60,6,1.1,1.02	scroll=23 mix	問題	QUIZ
 635-637	182z:0	106,6,1.1,1.02	scroll=23	問題	QUIZ
 638-640	188z:0	53,25,1.02,0.98	scroll=23 mix	手相	PALMS READ
-642-645	188z:0	145,25,1.02,0.98	scroll=23	手相	PALMS READ
+642-645	188z:0	145,25,1.02,0.98	scroll=23 slack=200	手相	PALMS READ
 # Play scenes 646-794
 651	086z:56	213.4,21.3,1.219,1.153		消火器	FIRE EXTINGUISHER
 652	086z:56	212.4,21.7,1.219,1.153		消火器	FIRE EXTINGUISHER

@@ -2,9 +2,14 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 7. Insert, fit, check: not started. Phases 0-6 are done. Last build: `build/salaryman_en.cue` (2026-12-29 02:29,
-  `build.py --english`), BIN SHA-1 `76a3c928809cb99302accd950f1427719b0e98f6`, cold boot reached the title
-  (`work/qa/smoke/final.png`). An xdelta against the original is 7.0 MB.
+- **Phase:** 8. QA in the emulator: not started. Phases 0-7 are done. Last build: `build/salaryman_en.cue` (2026-12-29,
+  `build.py --english`), BIN SHA-1 `2f3f453e472610709a66a6ac686cfdccf5b0a0dd`, cold boot reached the title
+  (`work/qa/smoke/final.png`). The xdelta of the phase-6 build was 7.0 MB.
+- **Phase 7:** `docs/polish.md` is fully ticked. `tools/gfx.py check` now fails on leftover original strokes, which found
+  five sprites with Japanese remnants or damaged art that the reviews had passed; all fixed. Chapter 3 of the story pass
+  was reviewed again by codex after the quiz edits (`ok`). `tools/insert_check.py` compares the built disc with the
+  original. Not measured by the stroke check: rows cleared with `oval=` or `erase=`; look at them in phase 8.
+  The redrawn sprites of this phase have not been seen in the game yet.
 - **Done:**
   - Repo wired; PCSX-Redux qa-3, SCPH-5500 BIOS, mkpsxiso, xdelta3, armips. Cold boot reaches the title (`tools/routes/boot.txt`).
   - Disc unpacked to `work/disc/` (command in AGENTS.md); `python -X utf8 tools/unpack.py` unpacks the archive to `work/unpacked/`.
@@ -25,8 +30,9 @@ Updated at the end of every session. Keep it to what the next session needs; his
     now wants exactly one manifest row per chapter, with the current path and hash.
   - Opening movie: codex passed 118 original/English frame pairs (`work/qa/movie/`, not in git); all 911 frames of the built
     disc's movie decode in ffmpeg. Never seen playing (below).
-- **Next:** phase 7. Tick off `docs/polish.md` (a changed quiz line needs `batches.py chapters`, `qa_gate.py init` on the
-  story manifest, a new story review of that chapter and a new verdict), run `romdiff.py` for writes outside the allowed ranges, set the phase-7 check.
+- **Next:** phase 8. Tour every scene from a cold boot (`tools/tour.py`), make contact sheets and a quiz-text view, run
+  the visual-QA reviewer (codex, `vqa.py`) and `qa_gate.py`, then `textcover.py`; set the phase-8 check with the real skill path
+  (`python -X utf8 tools/skillrun.py qa_gate.py check work/qa/manifest.tsv work/qa/verdicts`).
   - `tools/marker_check.py` (phase 5) writes the marker disc over `build/`: run `build.py --english` after it.
 - **Open bugs:**
   - Emulator: the opening movie does not decode in PCSX-Redux (black until Start; no movie frame in VRAM at frame 2000). A translated movie has to be checked outside the emulator (`docs/re/movies.md`).

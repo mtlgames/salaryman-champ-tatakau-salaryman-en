@@ -84,7 +84,7 @@ def patch(archive):
     if problems:
         raise ValueError("\n".join(problems))
     packed = sorted(n for n in made if n.endswith("z"))
-    with ProcessPoolExecutor() as pool:
+    with ProcessPoolExecutor(max_workers=6) as pool:
         for name, block in zip(packed, pool.map(lz.compress, [made[n] for n in packed])):
             entries[int(name[:3])] = block
     for name in made.keys() - set(packed):

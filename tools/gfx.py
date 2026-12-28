@@ -883,8 +883,59 @@ def build(only=None):
     return problems
 
 
+# Rows where original pixels may run over the edge of a cleared area: (block, sprites) -> (pixels, what they are).
+# Looked at zoomed, original beside English; a different count means the row changed and must be looked at again.
+ADJOINING = {
+    ("009z", "0"): (1, "title logo outline next to the subtitle"),
+    ("026z", "12"): (4, "laurel wreath under the stamp"),
+    ("046z", "5"): (12, "station sign frame"),
+    ("051z", "4"): (11, "shop awning stripes"),
+    ("051z", "5"): (5, "police box sign and the flag's edge"),
+    ("056z", "7"): (14, "door sign frame"),
+    ("106z", "23"): (2, "folder outline"),
+    ("106z", "24"): (2, "folder outline"),
+    ("111z", "6"): (2, "banknote border"),
+    ("121z", "10"): (9, "banner cloth shading"),
+    ("146z", "24"): (4, "speech bubble rim"),
+    ("156z", "9"): (4, "sleeve behind the price"),
+    ("161z", "25"): (7, "paper border and tape"),
+}
+
+
+def cut_strokes(row, block=None):
+    """Pixels outside a kept picture's clear=/wipe= areas that carry on a stroke inside them: a leftover of the
+    original lettering, unless the art itself goes on there (ADJOINING). Returns the set of (x, y)."""
+    opt = options(row["opts"])
+    if row["en"] == "=" or row["style"] == "menus" or "keep" not in opt:
+        return set()
+    block = block or load(row["block"])
+    before = np.hstack([block.sprites[int(n)].pixels for n in row["sprites"].split("+")])
+    h, w = before.shape
+    area, ink = np.zeros((h, w), bool), np.zeros((h, w), bool)
+    for kind in ("clear", "wipe"):
+        for item in opt[kind]:
+            where, index, *old = item.split(":")
+            x, y, cw, ch = ints(where)
+            inside = before[y:y + ch, x:x + cw]
+            area[y:y + ch, x:x + cw] = True
+            ink[y:y + ch, x:x + cw] |= np.isin(inside, ints(old[0])) if old else (inside != int(index)) & (inside != 0)
+    return {(int(x + dx), int(y + dy)) for y, x in zip(*np.nonzero(ink)) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))
+            if 0 <= y + dy < h and 0 <= x + dx < w and not area[y + dy, x + dx] and before[y + dy, x + dx] == before[y, x]}
+
+
+def leftovers(rows):
+    """Cut strokes by row, against ADJOINING. Two rows of one sprite (two signs) are counted together."""
+    found = {}
+    for row in rows:
+        key = row["block"], row["sprites"]
+        found[key] = found.get(key, set()) | cut_strokes(row)
+    return [f"{b} {s}: {len(px)} original pixels run over the cleared area at {sorted(px)[:4]}, "
+            f"{ADJOINING.get((b, s), (0,))[0]} allowed" for (b, s), px in found.items()
+            if len(px) != ADJOINING.get((b, s), (0,))[0]]
+
+
 def check():
-    problems = []
+    problems = leftovers(read_rows("text.tsv"))
     have = covered()
     for block, sprites in survey().items():
         missing = sorted(sprites - have.get(block, set()))

@@ -11636,7 +11636,7 @@
    "question": 176,
    "notes": "line 2",
    "jp": "化学記号はどれ？",
-   "en": "symbol for diamond?",
+   "en": "formula for diamond?",
    "status": "done"
   },
   {
@@ -11768,7 +11768,7 @@
    "question": 178,
    "notes": "line 2",
    "jp": "その月の１日は何曜日？",
-   "en": "What weekday was the",
+   "en": "What day of the",
    "status": "done"
   },
   {
@@ -11779,7 +11779,7 @@
    "question": 178,
    "notes": "line 3",
    "jp": "",
-   "en": "1st of that month?",
+   "en": "week was the 1st?",
    "status": "done"
   },
   {
@@ -13253,7 +13253,7 @@
    "question": 200,
    "notes": "wrong answer 1",
    "jp": "ホトトギス",
-   "en": "Cuckoo",
+   "en": "Lesser cuckoo",
    "status": "done"
   },
   {
@@ -13748,7 +13748,7 @@
    "question": 208,
    "notes": "line 2",
    "jp": "四大悲劇に入らないのは",
-   "en": "Shakespeare's four",
+   "en": "Shakespeare's 4",
    "status": "done"
   },
   {
@@ -14540,7 +14540,7 @@
    "question": 220,
    "notes": "line 2",
    "jp": "芸能人と同じ名前の",
-   "en": "peak shares its name",
+   "en": "peak shares a name",
    "status": "done"
   },
   {
@@ -14562,7 +14562,7 @@
    "question": 220,
    "notes": "correct answer",
    "jp": "野口五郎岳",
-   "en": "Mount Noguchigoro",
+   "en": "Mount Goro Noguchi",
    "status": "done"
   },
   {
@@ -14573,7 +14573,7 @@
    "question": 220,
    "notes": "wrong answer 1",
    "jp": "西城秀樹岳",
-   "en": "Mount Saijohideki",
+   "en": "Mount Hideki Saijo",
    "status": "done"
   },
   {
@@ -14584,7 +14584,7 @@
    "question": 220,
    "notes": "wrong answer 2",
    "jp": "郷ひろみ岳",
-   "en": "Mount Gohiromi",
+   "en": "Mount Hiromi Go",
    "status": "done"
   },
   {
@@ -15398,7 +15398,7 @@
    "question": 233,
    "notes": "line 2",
    "jp": "男性なら行ってみたい",
-   "en": "sounds like \"erotic",
+   "en": "sounds like dirty",
    "status": "done"
   },
   {
@@ -15409,7 +15409,7 @@
    "question": 233,
    "notes": "line 3",
    "jp": "島は？",
-   "en": "manga\" in Japan?",
+   "en": "comics in Japan?",
    "status": "done"
   },
   {

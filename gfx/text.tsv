@@ -12,13 +12,13 @@ block	sprites	style	opts	jp	en
 002z	25	training	full size=40	研	TRAI
 002z	26	training	full size=40	修	NING
 002z	29	newhire	full size=38	新入社員登場！	A New Hire/Appears!
-002z	36	burst	keep clear=20,14,64,29:13 rect=14,12,76,32 size=20	研修中	Training
+002z	36	burst	keep wipe=0,0,104,56:13:1,2,3,4,5,6,7,8,9,10,11,12 rect=14,12,76,32 size=20	研修中	Training
 004z	0+1	rule_orange	size=44	１位が勝ち抜け！	1st Survives!
 004z	2+3	rule_orange	size=44	１位２位が勝ち抜け！	1st & 2nd Survive!
 004z	4	rule_green	size=40	制限時間	Time Limit
 004z	5	rule_green	size=40	秒！	seconds!
 004z	6	rule_green	size=44	ノルマは	Goal:
-004z	7	rule_green	size=40	点！	points!
+004z	7	rule_green	size=40	点！	or more!
 004z	8	rule_teal	size=40	制限時間は	Time Limit:
 004z	9	rule_teal	size=38	秒！	seconds!
 004z	10	rule_teal	size=44	万円！	0,000 yen!
@@ -31,8 +31,8 @@ block	sprites	style	opts	jp	en
 009z	0	ribbon	keep clear=60,97,118,13:1 rect=58,95,122,16 size=15 fill=14	たたかうサラリーマン	Fighting Salaryman
 009z	1	title	why=logo(D5)	サラリーマンチャンプ	=
 009z	2	copyright	fill=5	©SUCCESS・プライムシステム ©2000 KONAMI	©SUCCESS//PRIME SYSTEM ©2000 KONAMI
-011z	72	bold	keep wipe=22,24,31,122:6:13,14,15 rect=22,24,31,122 rot=90 over=6 fill=15 size=30	出世街道	FAST TRACK
-013z	67	bold	keep wipe=22,24,31,122:6:13,14,15 rect=22,24,31,122 rot=90 over=6 fill=15 size=30	出世下位道	LAST TRACK
+011z	72	bold	keep wipe=22,24,31,125:6:13,14,15 rect=22,34,31,104 rot=90 over=6 fill=15 size=30	出世街道	FAST TRACK
+013z	67	bold	keep wipe=22,24,31,126:6:13,14,15 rect=22,34,31,104 rot=90 over=6 fill=15 size=30	出世下位道	LAST TRACK
 015z	4	attract_blue	size=40	全部で	In All,
 015z	5	attract_blue	why=number	27	=
 015z	6	attract_blue	size=46	ゲーム！	Games!
@@ -51,10 +51,10 @@ block	sprites	style	opts	jp	en
 021z	3	gameover	size=36	ば	ER
 021z	4	gameover	size=40	～	~
 023z	2	plain	keep clear=0,0,34,15:11 rect=0,0,34,15 fill=15 align=l size=17	世寿	CESS
-023z	2	plain	keep clear=0,17,20,9:11 clear=38,40,34,8:11 rect=32,38,44,11 fill=15 size=11	ぶんしつ	Branch
+023z	2	plain	keep clear=0,17,20,9:11 clear=38,40,35,8:11 rect=32,38,44,11 fill=15 size=11	ぶんしつ	Branch
 023z	3	plain	keep clear=43,7,33,15:6 rect=43,8,34,15 fill=8 size=15 align=l	医院	Clinic
 023z	5	tiny	keep clear=101,25,37,7:8 rect=101,25,37,7 fill=1	サクセス	SUCCESS
-023z	25+26	comeagain	keep join clear=20,5,284,54:15 rect=20,3,284,56 size=50	また来てね	Come Again!
+023z	25+26	comeagain	keep join clear=20,3,280,56:15 rect=20,3,280,56 size=50	また来てね	Come Again!
 024z	0	credit	size=24	＊プロデューサー＊	* Producer *
 024z	1	credit	size=24	＊ディレクター＊	* Directors *
 024z	2	credit	size=24	＊サウンド＊	* Sound *
@@ -102,8 +102,8 @@ block	sprites	style	opts	jp	en
 024z	50	credit1	size=24	コナミ株式会社	KONAMI Co., Ltd.
 026z	10	stamp_ring	keep oval=32,32,24,24:0 rect=9,12,46,40 size=17	もっとがんばろう	Try/Harder!
 026z	11	best	size=15	ベスト	BEST
-026z	12	stamp_ring	keep clear=17,2,30,56:0 rect=13,10,38,40 size=17	よくできました	Well/Done!
-026z	69	key	keep clear=8,2,28,15:13 rect=4,1,38,16 size=17	戻る	Back
+026z	12	stamp_ring	keep clear=17,2,30,50:0 rect=13,10,38,40 size=17	よくできました	Well/Done!
+026z	69	key	keep clear=8,1,30,16:13 rect=4,1,38,16 size=17	戻る	Back
 026z	92	nameentry	size=30	ネ〜ムエントリ〜	Name Entry
 026z	93	worst	size=15	ワースト	WORST
 028z	2	best10	size=22	ベスト10	Best 10
@@ -169,7 +169,7 @@ block	sprites	style	opts	jp	en
 051z	4	tiny	keep clear=49,0,34,5:4 rect=49,0,34,5 fill=14	たたサラ	TATASALA
 051z	5	tiny	keep clear=112,53,14,7:10 rect=111,53,16,7 fill=14	ジコ	HURT
 051z	5	tiny	keep clear=112,61,14,6:10 rect=111,61,16,6 fill=14	死亡	DEAD
-051z	5	small	keep wipe=50,59,12,66:13:1 rect=52,62,11,58 rot=90 over=13 fill=1	大売り出し	BIG SALE
+051z	5	tiny	keep wipe=50,59,12,66:13:1 rect=52,62,11,58 rot=90 over=13 fill=1	大売り出し	BIG SALE
 052z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
 056z	7	tiny	keep clear=59,13,34,6:9 clear=58,12,1,8:15 clear=93,12,1,8:15 clear=59,12,34,1:15 clear=59,19,34,1:15 clear=94,13,2,8:5 clear=60,20,34,1:5 rect=60,13,33,6 fill=10	たたサラ	TATASALA
 057z	0+1	banner	join size=22 align=l	連打して画面内に残れ！	Mash to stay on the screen!
@@ -275,7 +275,7 @@ block	sprites	style	opts	jp	en
 117z	0	banner	size=22 align=l w=232	うまく崖をおりろ！	Climb down the cliff safely!
 121z	7	tiny	keep wipe=26,7,50,12:5:6,7,8 rect=26,7,50,12 fill=6 lead=6	スーパーライト1500	SUPERLITE/1500
 121z	9	tiny	keep clear=5,18,20,6:5 rect=4,18,24,6 fill=7	アリ〼	HERE
-121z	10	tiny	keep clear=11,4,8,32:13 rect=10,3,10,34 rot=90 fill=8	大売り出し	BIG SALE
+121z	10	tiny	keep clear=11,3,8,33:13 rect=10,3,10,34 rot=90 fill=8	大売り出し	BIG SALE
 121z	11	tiny	keep clear=3,10,10,26:13 rect=2,9,12,27 rot=90 fill=6	○○荘	OO INN
 122z	0	banner	size=22 align=l	攻撃をよけろ！	Dodge the attacks!
 126z	5	speech	w=64 mid size=22	本日は	This/day,
@@ -321,13 +321,13 @@ block	sprites	style	opts	jp	en
 147z	0	banner	size=22 align=l	愚痴にこたえろ！	Answer the gripes!
 151z	17	drunk	keep clear=4,3,100,26:1 rect=3,3,102,26 fill=15 size=16	あちらから	From over there.
 152z	0	banner	size=22 align=l w=176	♥で止めろ！	Stop it on the {0,0,24,24}!
-156z	9	tiny	keep wipe=24,83,18,12:10:1,3,5 rect=23,84,20,9 fill=1	えん	yen
+156z	9	tiny	keep wipe=24,83,21,12:10:1,3,5 rect=23,84,20,9 fill=1	えん	yen
 157z	0	banner	size=22 align=l	音符を集めよう！	Collect the notes!
 161z	10	chug	keep oval=47,37,30,18:9 oval=70,37,20,12:9 rect=10,14,76,46 fill=4 ring=5 size=30 angle=6	イッキ	CHUG!
 161z	11	chug	keep oval=47,37,30,18:9 oval=70,37,20,12:9 rect=10,14,76,46 fill=4 ring=5 size=30 angle=6	イッキ	CHUG!
 161z	22	bold	keep clear=91,38,40,62:4 rect=91,36,40,66 rot=90 fill=1 size=30	湯	MEN'S
 161z	24	plain	keep clear=2,1,44,62:1 rect=2,2,44,60 fill=7 size=14	お風呂は静かに入りましょう	Please/bathe/quietly
-161z	25	tiny	keep clear=4,6,63,24:3 clear=4,30,56,8:3 rect=4,6,64,30 fill=6 lead=9	今週の限定メニュー＊ブタの丸焼き＊5000円！	WEEK'S SPECIAL/WHOLE ROAST PIG/5,000 YEN!
+161z	25	tiny	keep clear=12,4,48,2:3 clear=4,6,63,24:3 clear=4,30,56,8:3 rect=4,6,64,30 fill=6 lead=9	今週の限定メニュー＊ブタの丸焼き＊5000円！	WEEK'S SPECIAL/WHOLE ROAST PIG/5,000 YEN!
 161z	26	plain	keep clear=5,6,39,36:1 rect=4,4,40,40 fill=5 size=14	汗かけ！サウナ月間	Sweat!/Sauna/Month
 162z	0+1	banner	size=22 align=l	コールと同じ色を押せ！	Press the color of the chant!
 166z	39	quiz_a	size=20 align=l lead=20 fill=6 ring=12	あー　そこのキミ/クイズが来るから/下がって。	Hey, you there./Quiz coming./Stand back.
@@ -346,7 +346,7 @@ block	sprites	style	opts	jp	en
 166z	130	number	size=50	問	!
 167z	0	banner	size=22 align=l	三択早押しクイズ！	Buzz in! Three choices!
 161z	23	bold	keep clear=11,38,44,62:4 rect=13,36,40,66 rot=90 fill=1 size=30	男	BATH
-168z	0	plain	keep oval=118,28,8,8:130 rect=108,20,20,16 fill=255 size=13	電	RR
+168z	0	tiny	keep oval=118,28,8,8:130 rect=108,20,20,16 fill=255	電	Rail
 172z	0+2	plain	why=illegible(smudges_3_to_4_px_tall,_no_character_can_be_read)	(magazine cover print, no readable character)	=
 178z	0	badge	keep smear=40,160,38,12:158 rect=36,159,46,13 fill=252 ring=13 size=13	ミケネコ	CALICO
 178z	0	badge	keep smear=44,210,30,11:221 rect=36,209,46,13 fill=252 ring=13 size=13	宅配便	EXPRESS

@@ -217,10 +217,10 @@ def shot_stairs(en):
     """Two lines over the climbing race; the first slides in, the second is typed."""
     ramp = [[(20, 8, 0), (90, 40, 0), (230, 130, 20), (60, 25, 0), (10, 5, 0)]]
     rings = [(4.5, BLACK), (3.5, (255, 235, 0)), (1, (120, 90, 0))]
-    first = layer([en["stairs", 1]], 33, ramp, rings, width=312)
+    first = layer([en["stairs", 1]], 49, ramp, rings, width=316)  # as tall as the Japanese: no smear is left bare
     words = en["stairs", 2].split(" ")
     out = {}
-    still = {1: (160, 75), 2: (160, 149)}
+    still = {1: (160, 82), 2: (160, 154)}
     left = {237: 294, 238: 264, 239: 220, 240: 164, 241: 90, 242: 28}  # where the first line starts while it slides in
     for n in range(237, 266):
         img = original(n)
@@ -234,8 +234,11 @@ def shot_stairs(en):
         img = put(img, first, still[1][0] + dx, still[1][1])
         shown = 0 if n < 245 else 1 if n < 250 else 2 if n < 255 else 3
         if shown:
-            whole = layer([" ".join(words)], 33, ramp, rings, width=312)
-            part = layer([" ".join(words[:shown])], 33, ramp, rings, width=312, align="l", room=whole.shape[1])
+            whole = layer([" ".join(words)], 49, ramp, rings, width=316)
+            # the typed part is squeezed like the whole line, so that no word moves when the next one appears
+            squeeze = layer([" ".join(words)], 49, ramp, rings, width=600).shape[1]
+            part = layer([" ".join(words[:shown])], 49, ramp, rings, width=600, align="l", room=squeeze)
+            part = cv2.resize(part, (whole.shape[1], part.shape[0]), interpolation=cv2.INTER_AREA)
             img = put(img, part if shown < len(words) else whole, *still[2])
         out[n] = img
     return out
@@ -247,7 +250,8 @@ GROUPS = {
     "mash": dict(head=(10, 24, 172, 52), text=(130, 68, 320, 162), rest=range(293, 310), shape=range(279, 285), span=(266, 309), slogan=278,
                  ramp=[(255, 240, 90), (240, 130, 20), (215, 20, 10)], fills=[(20, 20, 20), (225, 20, 20), (140, 30, 150)]),
     "pick": dict(head=(20, 16, 184, 48), text=(124, 74, 320, 164), rest=range(336, 351), shape=range(323, 330), span=(315, 350), slogan=324,
-                 ramp=[(225, 255, 150), (110, 205, 60), (20, 130, 20)], fills=[(20, 20, 20), (30, 150, 30), (110, 120, 125)]),
+                 ramp=[(225, 255, 150), (110, 205, 60), (20, 130, 20)],
+                 fills=[(20, 20, 20), (30, 150, 30), [(110, 120, 125), (140, 45, 160)]]),
     "timing": dict(head=(12, 14, 268, 44), text=(110, 72, 320, 152), rest=range(384, 399), shape=range(367, 378), span=(356, 399), slogan=368,
                    ramp=[(235, 255, 255), (110, 215, 240), (20, 150, 215)], fills=[(20, 20, 20), (30, 80, 200), (120, 40, 160)]),
 }
@@ -283,8 +287,8 @@ def shot_group(en, name):
     text, picture = still_letters(g["rest"], g["text"], 26)
     head, title_picture = still_letters(g["shape"], g["head"], 20)
     x0, y0, x1, y1 = g["text"]
-    title = layer([en[name, 0]], 24, [g["ramp"]], [(2.5, BLACK), (1.4, WHITE)], width=g["head"][2] - g["head"][0] + 60, align="l")
-    slogan = layer([en[name, n] for n in (1, 2, 3)], 23, g["fills"], [(3.4, WHITE)], font=LILITA, width=x1 - x0,
+    title = layer([en[name, 0]], 29, [g["ramp"]], [(2.5, BLACK), (1.4, WHITE)], width=g["head"][2] - g["head"][0] + 60, align="l")
+    slogan = layer([en[name, n] for n in (1, 2, 3)], 27, g["fills"], [(3.4, WHITE)], font=LILITA, width=x1 - x0,
                    lead=1.12, align="l")
     at_text = (x0 + slogan.shape[1] / 2 + 4, (y0 + y1) / 2 + 1)
     at_head = (g["head"][0] + title.shape[1] / 2, (g["head"][1] + g["head"][3]) / 2)
