@@ -12,4 +12,10 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 
 | File | Covers | State |
 |---|---|---|
-| <text.md> | <encoding, control codes, pointer tables> | <verified / partly guessed> |
+| [archive.md](archive.md) | disc files, `TATASALA.BIN`, LZ compression, free space | verified; free space untested |
+| [text.md](text.md) | Shift-JIS text (quiz, rank titles, save title), BIOS font | layout verified; rank-title glyph table unknown |
+| [graphics.md](graphics.md) | `CPT` sprite format and the survey of Japanese drawn as graphics | verified; some tiny sprites unreadable |
+| [movies.md](movies.md) | `OPENING.STR` captions, XA audio | movie verified; audio not listened to |
+
+Tools: `tools/arc.py`, `lz.py`, `unpack.py`, `cpt.py`, `mdis.py` (compact MIPS listing), `tools/debug/readpc.lua`
+(which code reads an address).
