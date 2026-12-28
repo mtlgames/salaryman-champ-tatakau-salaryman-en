@@ -19,6 +19,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   `gfx.py` now decodes every block from the original archive being patched, `tree.sha1` pins the `work/disc/tree` files,
   and `verify.untouched_sprites` requires sprites without a `gfx/` row to decode as in the original. Its minor point (the
   loader test read old `work/gfx` files) is fixed too. The disc is byte-identical to the reviewed one.
+  The harness re-run of the check then ran out of memory in the drawing pool: OpenBLAS committed about 600 MB in each
+  process. `gfx.py` now sets `OPENBLAS_NUM_THREADS=1` (a worker's peak went from 919 to 157 MB); same disc.
 - **Done:**
   - Repo wired; PCSX-Redux qa-3, SCPH-5500 BIOS, mkpsxiso, xdelta3, armips. Cold boot reaches the title (`tools/routes/boot.txt`).
   - Disc unpacked to `work/disc/` (command in AGENTS.md); `python -X utf8 tools/unpack.py` unpacks the archive to `work/unpacked/`.

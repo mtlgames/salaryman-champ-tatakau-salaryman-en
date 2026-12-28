@@ -25,6 +25,7 @@ Style `menus` writes the comma-separated words on the paper strips of a wall.
 """
 import hashlib
 import json
+import os
 import re
 import struct
 import sys
@@ -32,13 +33,17 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache, partial
 from pathlib import Path
 
-import cv2
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+# OpenBLAS commits 30 MB per core in every process that loads it (600 MB here) and nothing here needs its threads:
+# the drawing workers ran the machine out of memory. Set before numpy loads; child processes inherit it.
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-import arc
-import cpt
-import lz
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+import arc  # noqa: E402
+import cpt  # noqa: E402
+import lz  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "work/gfx"
@@ -341,11 +346,10 @@ def draw_text(en, style, palette, w, h, size=None, align="c", lead=None, angle=0
     img = lut[label]
     if colours is not None:
         ramp = rgb[fill]
-        at = colours * (len(fill) - 1)
+        at = colours[ink] * (len(fill) - 1)  # ink pixels only: the whole canvas in float64 is 60 MB a step
         lo = np.floor(at).astype(int)
         hi = np.minimum(lo + 1, len(fill) - 1)
-        mix = ramp[lo] + (ramp[hi] - ramp[lo]) * (at - lo)[..., None]
-        img[ink] = mix[ink]
+        img[ink] = ramp[lo] + (ramp[hi] - ramp[lo]) * (at - lo)[:, None]
     solid = (label != 0).astype(np.float32)
     cover = solid.reshape(h, scale, w, scale).mean((1, 3))
     total = (img * solid[..., None]).reshape(h, scale, w, scale, 3).mean((1, 3))
