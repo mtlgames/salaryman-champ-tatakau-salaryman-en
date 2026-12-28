@@ -9,7 +9,7 @@ Nearly all on-screen Japanese is sprites (`graphics.md`). Character text is Shif
 |---|---|---|---|
 | 0x80.. | result and question templates (`%s%s勝して`, `「%s」の役職で` ..) | NUL-terminated, built with sprintf | verified bytes; users not traced |
 | first `大富豪` (about 0x6B24) | 73 rank titles, `大富豪` .. `借金地獄` | 11-byte NUL-padded fields (5 characters max) | verified bytes |
-| 0x1003C..0x1ABB4 | 236 quiz questions: 3 question lines, 3 answers | 6 fields of 31 bytes (14 characters max), 186 bytes each; unused question lines are empty | verified layout; which answer is right: not traced |
+| 0x1003C..0x1ABB4 | 236 quiz questions: 3 question lines, 3 answers | 6 fields of 31 bytes (14 characters max), 186 bytes each; unused question lines are empty | verified layout; answer 1 is the right one (`flow.md`) |
 
 Pointers into the block are u32 `0x0006B880 + offset` (e.g. to 0x15FC0, 0x16043).
 
