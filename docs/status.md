@@ -10,6 +10,11 @@ Updated at the end of every session. Keep it to what the next session needs; his
   was reviewed again by codex after the quiz edits (`ok`). `tools/insert_check.py` compares the built disc with the
   original. Not measured by the stroke check: rows cleared with `oval=` or `erase=`; look at them in phase 8.
   The redrawn sprites of this phase have not been seen in the game yet.
+  The harness review of phase 7 failed on six Important points, all fixed: the check now lives in `tools/verify.py`
+  (table slots, logged writes, hook bytes and branches, tower references and map, load buffers, box widths on the stored
+  lines, `jp_left.py` with `docs/jp_known.tsv`), the movie cache records its output's digest, and the pre-commit hook runs
+  the same checks on a patched archive (`insert_check.py --archive`). Mutation tests: `tests/test_insert_check.py`.
+  `tools/boxes.py` and `tools/jp_left.py` are copies of the skill's scripts, so the hook runs without the skill.
 - **Done:**
   - Repo wired; PCSX-Redux qa-3, SCPH-5500 BIOS, mkpsxiso, xdelta3, armips. Cold boot reaches the title (`tools/routes/boot.txt`).
   - Disc unpacked to `work/disc/` (command in AGENTS.md); `python -X utf8 tools/unpack.py` unpacks the archive to `work/unpacked/`.

@@ -8,7 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Build:    `python -X utf8 tools/build.py` -> build/salaryman_en.bin + .cue (identity by default, `--english` for the translation, `--marker` for engine and IDs). Full width check: `python -X utf8 tools/marker_check.py`.
 - Identity: `python -X utf8 -m pytest -q tests/test_identity.py` (slow, excluded from pre-commit)
 - Extract:  `python -X utf8 tools/extract.py` (original disc to missing files in `script/` only, layout in `docs/re/text.md`)
-- Text:     `tools/batches.py` (script), `tools/gfx.py build|sheet|check` (`gfx/*.tsv` to sprites), `tools/movie.py` (opening movie: captions, and `gfx/footage.tsv` for its play scenes). Phase-6 check: `python -X utf8 tools/translate_check.py`; phase 7 (builds and compares the discs): `tools/insert_check.py`
+- Text:     `tools/batches.py` (script), `tools/gfx.py build|sheet|check` (`gfx/*.tsv` to sprites), `tools/movie.py` (opening movie: captions, and `gfx/footage.tsv` for its play scenes). Phase-6 check: `python -X utf8 tools/translate_check.py`; phase 7 (builds and compares the discs): `tools/insert_check.py` (`verify.py` holds the checks; `tools/loads.py` rewrites `docs/loads.tsv`)
 - Tour:     `python -X utf8 tools/tour.py build/salaryman_en.cue work/qa/<name> [scene ..]` (cold boots, one sheet per scene)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (ends on the title; original disc: `"rom/Salaryman Champ - Tatakau Salaryman (Japan).cue"`)

@@ -550,10 +550,20 @@ def stamp():
     return h.hexdigest()
 
 
+def mark(data):
+    """What the cache records: the inputs' stamp and the digest of the movie made from them."""
+    return f"{stamp()} {hashlib.sha1(data).hexdigest()}"
+
+
+def current():
+    """Is the cached movie the one these inputs made? A stamp and a length alone would pass the original movie."""
+    saved = OUT.with_suffix(".stamp")
+    return OUT.exists() and saved.exists() and saved.read_text() == mark(OUT.read_bytes())
+
+
 def build():
     """Write the English movie (kept while nothing it depends on changes). Returns its path."""
-    mark = OUT.with_suffix(".stamp")
-    if OUT.exists() and mark.exists() and mark.read_text() == stamp():
+    if current():
         return OUT
     data, shots = movie()
     new = bytearray(data)
@@ -567,7 +577,7 @@ def build():
     OUT.write_bytes(new)
     changed = sum(new[i:i + mdec.SECTOR] != data[i:i + mdec.SECTOR] for i in range(0, len(data), mdec.SECTOR))
     print(f"{count} frames redrawn, {changed} of {len(data) // mdec.SECTOR} sectors changed")
-    mark.write_text(stamp())
+    OUT.with_suffix(".stamp").write_text(mark(new))
     return OUT
 
 

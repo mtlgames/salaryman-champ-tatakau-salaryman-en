@@ -9,8 +9,9 @@ L.on_exec(0x800203d4, function()
   local off = reg("a2")
   for i = 0, 192 do
     if off ~= 0 and word(0x800553e8 + 8 * i) == off then
-      L.log(string.format("READ f%d entry %d a0=%08x a1=%08x a3=%08x ra=%08x", count, i, reg("a0"), reg("a1"),
-        reg("a3"), reg("ra")))
+      -- a1 = byte count; the destination is the fifth argument, on the stack
+      L.log(string.format("READ f%d entry %d dst=%08x size=%x ra=%08x", count, i, word(reg("sp") + 16), reg("a1"),
+        reg("ra")))
       return
     end
   end

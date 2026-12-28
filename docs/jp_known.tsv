@@ -1,0 +1,6 @@
+# file	offset	bytes there	why this jp_left.py hit is not text left to translate
+SLPM_868.20	3C98B	82af82be82cd82dc82eb	ordered JIS character table of the EXE's font data (every 16th code point, docs/re/text.md), not a string
+SLPM_868.20	3C99F	834683558364837483838392	the same table, its katakana part
+SLPM_868.20	3CD5B	82af82be82cd82dc82eb	second copy of that table
+SLPM_868.20	3CD6F	834683558364837483838392	second copy of that table, katakana part
+SLPM_868.20	17F2C	ac8220ac0600023cac82428c0600013ca88222ac0600023ca882	MIPS code (lui/lw/sw pairs) read as kana every 8 bytes

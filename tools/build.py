@@ -28,7 +28,7 @@ def rebuild(output, marker=False, english=False):
         if english:
             import english as patcher
             import movie
-            patcher.patch(stage / "tree/TATASALA.BIN")
+            patcher.patch(stage / "tree/TATASALA.BIN", log=output / "writes")
             shutil.copyfile(movie.build(), stage / "tree/OPENING.STR")
         subprocess.run([TOOLS / "mkpsxiso.exe", "-y", "-o", IMAGE, "-c", CUE,
                         "layout.xml"], cwd=stage, check=True)

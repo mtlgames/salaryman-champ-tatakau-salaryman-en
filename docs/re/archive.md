@@ -46,3 +46,8 @@ Packed entries are read to 0x100000 (title cards and others; the next buffer, th
 0x116400 (entry 004), 0x11F400 (entry 005, read once at boot, stays), 0x12EE00 (play screens and others), 0x113880,
 0x136B00, 0x13E800 and 0x14E200. The read size comes from the archive table. RAM 0x12C400-0x12EE00 stayed unused in 8
 scenes; the packed tower map now sits behind entry 005 and must end before 0x12EE00.
+
+`docs/loads.tsv` (verified: `tools/loads.py`, a warp to all 47 debug scenes) lists where each of 170 entries is read and in
+which scenes. The destination is the read routine's fifth argument. A grown entry must end before the next buffer used by
+any scene that reads it. "Before the next address in the table" is too strict: 0x12EE00 takes up to 0x13800 in the
+original, past the quiz-only block at 0x136B00 (entry 168). The English rank sprites (028, 0xA800 bytes) rely on that.
