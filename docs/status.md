@@ -21,10 +21,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - The harness review of phase 6 failed on two Important points, both fixed: the opening movie's play scenes are now English
     (`gfx/footage.tsv`, `tools/footage.py`; list in `docs/re/movies.md`), and `translate_check.py` runs the strict lint and
     fails when the script changed after the story review (`tests/test_translate_check.py`). Its minor points are in `docs/polish.md`.
+    The second review failed on one Important point, fixed: a chapter left out of the story manifest was skipped. The check
+    now wants exactly one manifest row per chapter, with the current path and hash.
   - Opening movie: codex passed 118 original/English frame pairs (`work/qa/movie/`, not in git); all 911 frames of the built
     disc's movie decode in ffmpeg. Never seen playing (below).
-- **Next:** phase 7. Tick off `docs/polish.md` (a changed quiz line needs `batches.py chapters`, a new story review of that
-  chapter and a new verdict), run `romdiff.py` for writes outside the allowed ranges, set the phase-7 check.
+- **Next:** phase 7. Tick off `docs/polish.md` (a changed quiz line needs `batches.py chapters`, `qa_gate.py init` on the
+  story manifest, a new story review of that chapter and a new verdict), run `romdiff.py` for writes outside the allowed ranges, set the phase-7 check.
   - `tools/marker_check.py` (phase 5) writes the marker disc over `build/`: run `build.py --english` after it.
 - **Open bugs:**
   - Emulator: the opening movie does not decode in PCSX-Redux (black until Start; no movie frame in VRAM at frame 2000). A translated movie has to be checked outside the emulator (`docs/re/movies.md`).
