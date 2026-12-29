@@ -15,7 +15,10 @@ Rules the game relies on (all verified by breaking them):
 - Sprite width a multiple of 4 and height a multiple of 8 (the VRAM allocator at 0x80028F34 counts rows of 8).
 - A sprite 256 or more px wide is stored as its left half, then its right half.
 - `READY` and the other words of 002z are drawn as quads from the original size and corner: keep the full sprite size.
-- Loaders: 0x80028860 (whole block), 0x8002976C (one sprite). Every block unpacks to 0x8017D000 (largest original
+- Loaders: 0x80028854 (slot, _, block: whole block), 0x8002976C (one sprite). Slots: 20 bytes each from 0x8005866C.
+  0x800296F4 (slot, sprite) returns a sprite's record; 0x8001C8AC (object, slot, sprite) sets up a sprite object (0xD8
+  bytes: x 0x10, y 0x14, corner 0x38, slot 0x6C, sprite 0x6E, draw handler 0x0C from the table at 0x800473D8).
+  `tools/debug/drawn.lua` logs what is on screen from these, `swap.lua` puts another sprite in a place. Every block unpacks to 0x8017D000 (largest original
   284,520 bytes); the packed copies share RAM with their neighbours, so a grown block needs a tour of its scene.
 
 ## English art
@@ -28,7 +31,7 @@ Tables patched besides the sprites (`tools/english.py`):
 
 | What | Where |
 |---|---|
-| Title-card layouts | entry 006 from 0x1C: 27 lists of s16 (x, y, sprite, 0), each ended by four -1, order 033z .. 163z |
+| Title-card layouts | entry 006 0x59F0: 28 pointers (RAM, overlay at 0x5BDD0) to lists of s16 (x, y, sprite, 0), each ended by four -1. Order 033z .. 163z with an unused list at index 7; the lists don't lie in that order in the file. A word sprite must stay under 256 px: the cards draw only the left half of a wider one |
 | Rank titles, vertical | 011z: entry 010 0x238, stride 12; 013z: entry 012 0x21C, stride 12; 019z: entry 018 0x1AF6, stride 10 |
 | Rank titles, ranking list | 028z: entry 027 0x9C, stride 12, sprites from 7 |
 | Tower map (005z) | 256 x 85 cells of 16 px, s16, packed at entry 006 0xF238 (RAM 0x6B008), unpacked to 0x12EE00 by 0x8005F030 |
@@ -56,17 +59,18 @@ Tables patched besides the sprites (`tools/english.py`):
 036z 58-63
 037z 0
 042z 0-1
-046z 5 8
+046z 5 8 12-13
 047z 0-1
 051z 4-5
 052z 0
 056z 7
 057z 0-1
-061z 16-24 43
+061z 0-8 16-24 43
 062z 0
-066z 6 26
+066z 4 6 26
 067z 0-2
 072z 0-1
+076z 23
 077z 0-2
 081z 10
 082z 0-1
@@ -97,7 +101,7 @@ Tables patched besides the sprites (`tools/english.py`):
 157z 0
 161z 10-11 22-26
 162z 0-1
-166z 39-50 129-130
+166z 6-7 39-50 129-130
 167z 0
 168z 0
 172z 0 2
@@ -135,7 +139,9 @@ Tables patched besides the sprites (`tools/english.py`):
 
 Kept Japanese: the logo (009z 1, decision D5; its subtitle is English) and the print on the magazine covers (172z), smudges
 of 3 to 4 px with no readable character. 166z 51-128 is a hiragana set that no code in the quiz overlay refers to
-(searched for its base number): unused, left alone. 041z 28-29 are pictures of paper with scribbles, no characters.
+(searched for its base number): unused, left alone. Scribbles with no readable character, looked at enlarged in phase 8
+(`tools/untouched.py` shows every sprite without a row): 041z 28-29 papers, 046z 2 a pink mark and 6 a sign of dots, 086z
+10-11 a seal, 116z 8 a mark on a plane.
 
 `python -X utf8 tools/cpt.py render work/sweep/cpt` renders one sheet per block; `cpt.py list 004z` lists a table.
 
@@ -173,13 +179,13 @@ every screen's Japanese is here.
 |---|---|---|---|
 | 036z (cooking) | 033z `朝飯作りは前！？` | 037z `ひたすら連打！` | 036z 58-63 `切る` `まぜる` `すくう` `おさえる` `まぜる` `盛る` |
 | 041z (stairs) | 038z `恋の階段登り！！` | 042z `階段の色に合わせて押せ！` | 041z 28-29 tiny icons |
-| 046z (running) | 043z `走れたサラ！僕らの為に` | 047z `連打で走れ！○でジャンプ！` | 046z 5, 8 small signs |
+| 046z (running) | 043z `走れたサラ！僕らの為に` | 047z `連打で走れ！○でジャンプ！` | 046z 5, 8 small signs, 12-13 election posters (`山田` `田中`) |
 | 051z (street race) | 048z `「ほら、こんなに」ゲーム！！` | 052z `ひたすら連打！` | 051z 4, 5 shop and accident signs |
 | 056z (train) | 053z `ガタン！ゴト！！！！！` | 057z `連打して画面内に残れ！` | 056z 7 plates |
-| 061z (phone) | 058z `小さな愛のメロディー` | 062z `鳴ってる電話をとれ！` | 061z 16-24 tiny phone screen text, 43 `♯試聴♪` |
-| 066z (Umeda-san) | 063z `あ゛っ！？梅田さんゲーム！！` | 067z `梅田さんをおぼえろ！` `梅田さんなら` `違ったら` | 066z 6 `梅田さん！`, 26 `梅田 好男` |
+| 061z (phone) | 058z `小さな愛のメロディー` | 062z `鳴ってる電話をとれ！` | 061z 0-8 tiny date on the phone (`00月00日`), 16-24 tiny phone screen text, 43 `♯試聴♪` |
+| 066z (Umeda-san) | 063z `あ゛っ！？梅田さんゲーム！！` | 067z `梅田さんをおぼえろ！` `梅田さんなら` `違ったら` | 066z 4 `もえ(るゴミ)` on a bin, 6 `梅田さん！`, 26 `梅田 好男` |
 | 071z (rhythm) | 068z `たいそーな体操だ！！` | 072z `リズムを覚えてボタンを押せ！` | none (English) |
-| 076z (handshake) | 073z `握手！商談成立ゲーム！！` | 077z `左手なら` `右手なら` `それ以外は` | |
+| 076z (handshake) | 073z `握手！商談成立ゲーム！！` | 077z `左手なら` `右手なら` `それ以外は` | 076z 23 `パシッ` (the slap) |
 | 081z (stamping) | 078z `脅威の！捺印マッシーン` | 082z `番号順にボタンを押せ！` | 081z 10 `印` |
 | 086z (daruma) | 083z `過労でよかろゲーム！！` | 087z `課長は○○を連打！` `ダルマは○を連打！` | 086z 56 `消火器` |
 | 091z (world map) | 088z `明るいインターナショナル` | 092z `同じ色を押せ！` | |
@@ -197,12 +203,12 @@ every screen's Japanese is here.
 | 151z (bar) | 148z `「あちらか」ゲーム！！` | 152z `♥で止めろ！` | 151z 17 `あちらから` |
 | 156z (karaoke) | 153z `力をあわせて大合唱！！` | 157z `音符を集めよう！` | 156z 9 beer poster (7 is a stereo, English) |
 | 161z (bathhouse drinking) | 158z `早飲みTHE牛乳！！` | 162z `コールと同じ色を押せ！` | 161z 10-11 `イッキ`, 22-26 wall signs |
-| 166z (quiz) | 163z `早押しクイズゲーム！！` | 167z `三択早押しクイズ！` | 166z 39-50 dark text blocks, 51-128 hiragana font, 129-130 `第` `問` |
+| 166z (quiz) | 163z `早押しクイズゲーム！！` | 167z `三択早押しクイズ！` | 166z 6-7 the big `問題` in front of a question, 39-50 dark text blocks, 51-128 hiragana font, 129-130 `第` `問` |
 
 168z-190z (even numbers) are the quiz hosts in 256 colours; 4 bits per pixel shows them as noise. Japanese on 168z (cap
 badge `電`), 172z (magazine covers), 178z (badge), 182z (paper `問題`) and 188z (sign `手相`).
 
-Blocks with no Japanese: 003z (English), 071z, 076z, 091z, 116z, 131z, 136z, 141z, 170z, 174z, 176z, 180z, 184z, 186z,
+Blocks with no Japanese: 003z (English), 071z, 091z, 116z, 131z, 136z, 141z, 170z, 174z, 176z, 180z, 184z, 186z,
 190z.
 
 ## Elsewhere

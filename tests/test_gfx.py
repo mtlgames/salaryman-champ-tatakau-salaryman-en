@@ -4,6 +4,8 @@ import struct
 import numpy as np
 import pytest
 
+import arc
+import english
 import gfx
 import mdec
 import movie
@@ -32,6 +34,7 @@ def test_redrawn_blocks_follow_the_loader_rules():
             if (w, h) == (1, 1) and i in redrawn[name] and not sprite.pixels.any():
                 continue  # a glyph slot no rank uses any more
             assert (w % 4 == 0 and h % 8 == 0) or (i < len(old) and old[i].size == (w, h)), (name, i, w, h)
+            assert w < 256 or name not in gfx.TITLES, f"{name} {i}: the title cards draw only its left half"
 
 
 def test_every_surveyed_sprite_has_a_row():
@@ -42,6 +45,24 @@ def test_every_surveyed_sprite_has_a_row():
 @pytest.fixture(scope="module")
 def film():
     return movie.movie()
+
+
+def test_every_title_card_gets_its_own_layout_list():
+    """The original list of a card places exactly the glyph sprites its block holds (phase 8 found 16 swapped)."""
+    for name, (_, items) in zip(gfx.TITLES, gfx.title_lists(gfx.source("006")), strict=True):
+        assert {sprite for _, _, sprite, _ in items} == set(range(4, len(gfx.load(name).sprites))), name
+
+
+def test_toast_pieces_do_not_overlap():
+    """The speech scene slides six pieces past, each a fixed distance behind the one before (english.SPEECH_CODE)."""
+    archive = arc.ARC.read_bytes()
+    offset, size = arc.table(archive)[english.SPEECH]
+    code, _ = english.speech(archive[offset:offset + size])
+    distance = [-struct.unpack_from("<h", code, at - english.SPEECH_AT)[0]
+                for at in (0x6D500, 0x6D640, 0x6D780, 0x6D8C0, 0x6DB08)]
+    sprites = gfx.Block(gfx.entries(["126z"])[0]["126z"]).sprites
+    widest = [max(s.size[0] for s in sprites[first:first + 5]) for first in range(5, 35, 5)]
+    assert all((a + b) / 2 + 4 <= d for a, b, d in zip(widest, widest[1:], distance)), (widest, distance)
 
 
 def test_movie_frames_encode_back_identical(film):

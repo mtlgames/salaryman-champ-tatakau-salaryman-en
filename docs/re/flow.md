@@ -25,6 +25,14 @@ Verified = the debug tool depends on it (`tools/debug/scenes.tsv`, 47 scenes).
 Idle on the title: banners (entry 15), demo games, rank ladders (entries 11 and 13). The loader functions are at
 table 0x80042108.
 
+## Wedding speech replay (verified by draw logs before and after the patch)
+
+Overlay entry 125 at 0x6B880. After the last choice each player's toast slides past from the left: 0x8006D3F0 sets up
+six pieces (126z 5-34), centre x -24 for the first and 40, 40, 44, 56, 56 px behind the one before for the rest;
+0x8006DBE0 waits 120 frames, then moves each piece 1 px on two frames of three until it is 144 px into the player's
+window (96 px wide). THAT'S ALL! comes on a timer, about 540 frames into the slide. English pieces are up to 64 px wide, so the
+build sets 66, 72, 72, 72, 72 and moves on seven frames of eight (`SPEECH_CODE` in `tools/english.py`).
+
 ## Quiz question choice (verified: forced ids match the records on screen)
 
 Overlay entry 165 picks `id = (59 * rand) >> 14` (0..235) at 0x8006C7E0 and 0x8006DAB4, rejects repeats, then

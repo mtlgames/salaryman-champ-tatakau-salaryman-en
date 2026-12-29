@@ -30,7 +30,7 @@ block	sprites	style	opts	jp	en
 005z	187	stamp	frame angle=7 size=34	リタイア	RETIRED
 009z	0	ribbon	keep clear=60,97,118,13:1 rect=58,95,122,16 size=15 fill=14	たたかうサラリーマン	Fighting Salaryman
 009z	1	title	why=logo(D5)	サラリーマンチャンプ	=
-009z	2	copyright	fill=5	©SUCCESS・プライムシステム ©2000 KONAMI	©SUCCESS//PRIME SYSTEM ©2000 KONAMI
+009z	2	copyright	keep clear=63,0,54,8:0 rect=63,0,54,8 fill=5	©SUCCESS・プライムシステム ©2000 KONAMI	PRIME SYSTEM
 011z	72	bold	keep wipe=22,24,31,125:6:13,14,15 rect=22,34,31,104 rot=90 over=6 fill=15 size=30	出世街道	FAST TRACK
 013z	67	bold	keep wipe=22,24,31,126:6:13,14,15 rect=22,34,31,104 rot=90 over=6 fill=15 size=30	出世下位道	LAST TRACK
 015z	4	attract_blue	size=40	全部で	In All,
@@ -38,7 +38,7 @@ block	sprites	style	opts	jp	en
 015z	6	attract_blue	size=46	ゲーム！	Games!
 015z	7+8	attract_green	size=50	ミニゲーム	Mini-Games
 015z	9	attract_green	size=58	バリバリ	By the
-015z	10	attract_green	size=44	満載！	Bucketload!
+015z	10	attract_green	size=42	満載！	Bucketload!
 017z	10	games_left	size=44	あと	Just
 017z	11	games_left	size=44	ゲーム！	To/Go!
 019z	179	place	size=36	１位	1st
@@ -63,78 +63,78 @@ block	sprites	style	opts	jp	en
 024z	5+6	credit	size=24	＊キャラクターデザイン＊	* Character Design *
 024z	7	credit	size=24	＊デザイナー＊	* Designers *
 024z	8	credit	size=24	＊クイズ問題作成＊	* Quiz Questions *
-024z	9	credit	size=24	＊テーマ曲＊	* Theme Song *
+024z	9	credit	size=24 w=168 mid	＊テーマ曲＊	* Theme Song *
 024z	10	credit	size=24	＊声の出演＊	* Voice Cast *
 024z	11+12	credit	size=24	＊スペシャルサンクス＊	* Special Thanks *
-024z	13	credit	size=24	＊制作＊	* Made by *
-024z	14	credit	size=24	＊監修＊	* Supervision *
+024z	13	credit	size=24 w=128 mid	＊制作＊	* Made by *
+024z	14	credit	size=24 w=168 mid	＊監修＊	* Supervision *
 024z	15	credit1	size=17	～曲かき～	~ Music ~
 024z	16	credit1	size=17	～詩かき～	~ Lyrics ~
 024z	17	credit1	size=17	～唄うたい～	~ Vocals ~
 024z	19	credit	size=24	とっても偉い人	A Very Big Shot
 024z	20	credit	size=24	ボンサワール坂井	Bonsoir Sakai
-024z	21	credit	size=24	Eコチン松木	E-Kochin Matsuki
-024z	22	credit	size=24 w=136	根本勝司	Katsuji Nemoto
+024z	21	credit	size=24 w=192 mid	Eコチン松木	E-Kochin Matsuki
+024z	22	credit	size=24 w=168 mid	根本勝司	Katsuji Nemoto
 024z	23	credit	size=24	ふるる	Fururu
 024z	25	credit	size=24	マッチョ小川	Macho Ogawa
-024z	26	credit	size=24	鈴木舟太	Shuta Suzuki
-024z	27	credit	size=24	山本淳司	Junji Yamamoto
-024z	28	credit	size=24	西村江太郎	Kotaro Nishimura
-024z	29	credit	size=24	小澤豊	Yutaka Ozawa
+024z	26	credit	size=24 w=144 mid	鈴木舟太	Shuta Suzuki
+024z	27	credit	size=24 w=176 mid	山本淳司	Junji Yamamoto
+024z	28	credit	size=24 w=192 mid	西村江太郎	Kotaro Nishimura
+024z	29	credit	size=24 w=160 mid	小澤豊	Yutaka Ozawa
 024z	30	credit	size=24	も〜いいや、	Mo Iiya,
-024z	32	credit	size=24	音屋参号	Otoya Sango
-024z	33	credit	size=24	唯我夜天	Yaten Yuiga
-024z	34	credit	size=24	B級グルメ	B-Grade Gourmet
+024z	32	credit	size=24 w=144 mid	音屋参号	Otoya Sango
+024z	33	credit	size=24 w=136 mid	唯我夜天	Yaten Yuiga
+024z	34	credit	size=24 w=192 mid	B級グルメ	B-Grade Gourmet
 024z	35	credit	size=24	すぱいらるちゃあぢ	Supairaru Chaji
-024z	36	credit	size=24	お下劣斎	Ogeretsusai
+024z	36	credit	size=24 w=136 mid	お下劣斎	Ogeretsusai
 024z	37	credit	size=24	ぷにぷに ぽよ	Punipuni Poyo
 024z	38	credit	size=24	ホルマリナー	Horumarina
 024z	39	credit	size=24	うずまき	Uzumaki
-024z	40	credit	size=24	長尾ケロ美	Keromi Nagao
+024z	40	credit	size=24 w=152 mid	長尾ケロ美	Keromi Nagao
 024z	41	credit	size=24	あきもふ	Akimofu
 024z	42	credit	size=24	あき	Aki
-024z	43	credit	size=24	田子(関口)美佐子	Misako Tago (Sekiguchi)
-024z	44	credit	size=24	横田麗子	Reiko Yokota
-024z	45	credit	size=24	當間祥代	Sachiyo Toma
-024z	46	credit	size=24	堀池円	Madoka Horiike
-024z	47	credit	size=24	菅谷恵	Megumi Sugaya
-024z	49	credit1	size=24	株式会社サクセス	SUCCESS Corporation
-024z	50	credit1	size=24	コナミ株式会社	KONAMI Co., Ltd.
+024z	43	credit	size=24 w=248 mid	田子(関口)美佐子	Misako Tago (Sekiguchi)
+024z	44	credit	size=24 w=144 mid	横田麗子	Reiko Yokota
+024z	45	credit	size=24 w=152 mid	當間祥代	Sachiyo Toma
+024z	46	credit	size=24 w=176 mid	堀池円	Madoka Horiike
+024z	47	credit	size=24 w=176 mid	菅谷恵	Megumi Sugaya
+024z	49	credit1	size=24 w=232 mid	株式会社サクセス	SUCCESS Corporation
+024z	50	credit1	size=24 w=192 mid	コナミ株式会社	KONAMI Co., Ltd.
 026z	10	stamp_ring	keep oval=32,32,24,24:0 rect=9,12,46,40 size=17	もっとがんばろう	Try/Harder!
 026z	11	best	size=15	ベスト	BEST
 026z	12	stamp_ring	keep clear=17,2,30,50:0 rect=13,10,38,40 size=17	よくできました	Well/Done!
 026z	69	key	keep clear=8,1,30,16:13 rect=4,1,38,16 size=17	戻る	Back
 026z	92	nameentry	size=30	ネ〜ムエントリ〜	Name Entry
 026z	93	worst	size=15	ワースト	WORST
-028z	2	best10	size=22	ベスト10	Best 10
-028z	3	worst10	size=22	ワースト10	Worst 10
-030z	2	menu	size=20 align=l	ゲームレベル	Game Level
-030z	3	menu	size=20	かんたん	Easy
-030z	4	menu	size=20	ふつう	Normal
-030z	5	menu	size=20	むずい	Hard
-030z	6	menu	size=20 align=l	ライフ数	Lives
-030z	7	menu	size=20	1コ	1
-030z	8	menu	size=20	2コ	2
-030z	9	menu	size=20	3コ	3
-030z	10	menu	size=20 align=l	サウンド設定	Sound Mode
-030z	11	menu	size=20	モノラル	Mono
-030z	12	menu	size=20	ステレオ	Stereo
-030z	13	menu	size=20 align=l	コントローラ	Controller
-030z	14	menu	size=20	ノーマルコントローラ	Standard Controller
-030z	15	menu	size=20	パーコン	Palm-Con
-030z	16	menu	size=20 align=l	ロード	Load
-030z	17	menu	size=20 align=l	セーブ	Save
-030z	19	menu	size=20 align=l	メモリーカード	Memory Card
-030z	22	menu	size=20	プレイヤー1	Player 1
-030z	23	menu	size=20	プレイヤー2	Player 2
-030z	24	menu	size=20	プレイヤー3	Player 3
-030z	25	menu	size=18	コントローラ端子1	Controller Port 1
-030z	26	menu	size=18	コントローラ端子2	Controller Port 2
-030z	27	menu	size=18	コントローラ端子2-A	Controller Port 2-A
-030z	28	menu	size=18	コントローラ端子2-B	Controller Port 2-B
-030z	29	menu	size=20	パーコン1	Palm-Con 1
-030z	30	menu	size=20	パーコン2	Palm-Con 2
-030z	31	menu	size=20	パーコン3	Palm-Con 3
+028z	2	best10	size=22 full	ベスト10	Best 10
+028z	3	worst10	size=22 full	ワースト10	Worst 10
+030z	2	menu	size=20 align=l full base=17	ゲームレベル	Game Level
+030z	3	menu	size=20 full base=17	かんたん	Easy
+030z	4	menu	size=20 full base=17	ふつう	Normal
+030z	5	menu	size=20 full base=17	むずい	Hard
+030z	6	menu	size=20 align=l full base=17	ライフ数	Lives
+030z	7	menu	size=20 full base=17	1コ	1
+030z	8	menu	size=20 full base=17	2コ	2
+030z	9	menu	size=20 full base=17	3コ	3
+030z	10	menu	size=20 align=l full base=17	サウンド設定	Sound Mode
+030z	11	menu	size=20 full base=17	モノラル	Mono
+030z	12	menu	size=20 full base=17	ステレオ	Stereo
+030z	13	menu	size=20 align=l full base=17	コントローラ	Controller
+030z	14	menu	size=20 full base=17	ノーマルコントローラ	Standard Controller
+030z	15	menu	size=20 full base=17	パーコン	Palm-Con
+030z	16	menu	size=20 align=l full base=17	ロード	Load
+030z	17	menu	size=20 align=l full base=17	セーブ	Save
+030z	19	menu	size=20 align=l full base=17	メモリーカード	Memory Card
+030z	22	menu	size=20 full base=17	プレイヤー1	Player 1
+030z	23	menu	size=20 full base=17	プレイヤー2	Player 2
+030z	24	menu	size=20 full base=17	プレイヤー3	Player 3
+030z	25	menu	size=18 full base=17	コントローラ端子1	Controller Port 1
+030z	26	menu	size=18 full base=17	コントローラ端子2	Controller Port 2
+030z	27	menu	size=18 full base=17	コントローラ端子2-A	Controller Port 2-A
+030z	28	menu	size=18 full base=17	コントローラ端子2-B	Controller Port 2-B
+030z	29	menu	size=20 full base=17	パーコン1	Palm-Con 1
+030z	30	menu	size=20 full base=17	パーコン2	Palm-Con 2
+030z	31	menu	size=20 full base=17	パーコン3	Palm-Con 3
 030z	33	option	size=36	おぷしょん	Options
 030z	36	message	size=15 align=l lead=17	メモリーカードをチェック中・・・/メモリーカードを抜かないで下さい	Checking the memory card.../Do not remove the memory card.
 030z	37	message	size=15 align=l lead=17	ロード中・・・/メモリーカードを抜かないで下さい	Loading.../Do not remove the memory card.
@@ -142,7 +142,7 @@ block	sprites	style	opts	jp	en
 030z	39	message	size=15 align=l	メモリーカードがありません	There is no memory card.
 030z	40	message	size=15 align=l	未初期化のメモリーカードです	Memory card is not formatted.
 030z	41	message	size=15 align=l	データがありません	There is no data.
-030z	42	message	size=15 align=l lead=17	上書きします/よろしいですか？	Overwrite the/data?
+030z	42	message	size=15 align=l lead=17 w=160	上書きします/よろしいですか？	Overwrite the data?/
 030z	43	message	size=15 align=l lead=17	はい/いいえ	Yes/No
 030z	45	message	size=15 align=l lead=17	セーブ中・・・/メモリーカードを抜かないで下さい	Saving.../Do not remove the memory card.
 030z	46	message	size=15 align=l	セーブが終了しました	Save complete.
@@ -151,8 +151,8 @@ block	sprites	style	opts	jp	en
 030z	49	message	size=15 align=l	空きブロックが足りません	Not enough free blocks.
 030z	50	message	size=15 align=l	ロードに失敗しました	Load failed.
 030z	51	message	size=15 align=l	セーブに失敗しました	Save failed.
-030z	52	message	size=15 align=l lead=17	ロードします/よろしいですか？	Load the/data?
-030z	53	message	size=15 align=l lead=17	セーブします/よろしいですか？	Save the/data?
+030z	52	message	size=15 align=l lead=17	ロードします/よろしいですか？	Load the data?/
+030z	53	message	size=15 align=l lead=17	セーブします/よろしいですか？	Save the data?/
 032z	12	entry	keep clear=0,0,176,24:11 size=20	エントリーうけつけ中！	Now Taking Entries!
 036z	58	cook	rot=90 size=20	切る	CUT
 036z	59	cook	rot=90 size=20	まぜる	MIX
@@ -164,6 +164,8 @@ block	sprites	style	opts	jp	en
 042z	0+1	banner	join size=22 align=l	階段の色に合わせて押せ！	Press to match the stair colors!
 046z	5	tiny	keep clear=7,9,23,6:7 rect=7,9,23,6 fill=14	改札口	GATE
 046z	8	tiny	keep clear=7,11,17,8:2 rect=6,11,20,8 fill=5	〒	MAIL
+046z	12	tiny	keep clear=8,5,6,12:5 rect=8,5,6,12 rot=90 fill=2	山田	YES
+046z	13	tiny	keep clear=3,5,11,5:5 rect=2,5,13,5 fill=2	田中	YES
 047z	0	banner	size=22 align=l	連打で走れ！	Mash to run!
 047z	1	banner	size=22 align=l	でジャンプ！	Jump!
 051z	4	tiny	keep clear=49,0,34,5:4 rect=49,0,34,5 fill=14	たたサラ	TATASALA
@@ -173,6 +175,15 @@ block	sprites	style	opts	jp	en
 052z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
 056z	7	tiny	keep clear=59,13,34,6:9 clear=58,12,1,8:15 clear=93,12,1,8:15 clear=59,12,34,1:15 clear=59,19,34,1:15 clear=94,13,2,8:5 clear=60,20,34,1:5 rect=60,13,33,6 fill=10	たたサラ	TATASALA
 057z	0+1	banner	join size=22 align=l	連打して画面内に残れ！	Mash to stay on the screen!
+061z	0	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	1	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	2	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	3	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	4	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	5	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	6	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	7	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
+061z	8	tiny	keep wipe=1,7,23,6:6:9 wipe=1,7,23,6:7:10 wipe=1,7,23,6:12:15 rect=1,7,23,6 fill=9	00月00日	00//00
 061z	16	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
 061z	16	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
 061z	17	tiny	keep wipe=2,8,31,6:14:12 wipe=2,8,31,6:15:10 rect=3,8,28,6 fill=12	00月00日	00//00
@@ -193,13 +204,15 @@ block	sprites	style	opts	jp	en
 061z	24	tiny	keep wipe=2,15,22,6:14:12 wipe=2,15,22,6:15:10 rect=3,15,21,6 fill=12	たい しろ♥	LOVE
 061z	43	preview	size=34	♯試聴♪	Preview
 062z	0	banner	size=22 align=l	鳴ってる電話をとれ！	Pick up the ringing phone!
+066z	4	tiny	keep wipe=70,15,14,9:7:2,8 rect=70,16,14,7 fill=2	もえ(るゴミ), cut off by the edge	TRA
 066z	6	bubble	keep oval=43,22,39,18:1 rect=6,8,76,28 fill=6 size=18	梅田さん！	Umeda-san!
 066z	26	name	size=28	梅田 好男	Yoshio Umeda
 067z	0	banner	size=22 align=l	梅田さんをおぼえろ！	Memorize Umeda-san!
 067z	1	banner	size=22 align=l	梅田さんなら	If it's Umeda-san
-067z	2	banner	size=22 align=r	違ったら	if not
+067z	2	banner	size=22 align=r full	違ったら	if not
 072z	0	banner	size=22 align=l	リズムを覚えて	Learn the rhythm,
 072z	1	banner	size=22 align=l w=216	ボタンを押せ！	then press the buttons!
+076z	23	smack	full size=54 angle=10 xmin=0.35	パシッ	SLAP!
 077z	0	banner	size=22 align=l	左手なら	Left hand
 077z	1	banner	size=22 align=l	右手なら	Right hand
 077z	2	banner	size=22 align=l	それ以外は	Anything else
@@ -330,6 +343,8 @@ block	sprites	style	opts	jp	en
 161z	25	tiny	keep clear=12,4,48,2:3 clear=4,6,63,24:3 clear=4,30,56,8:3 rect=4,6,64,30 fill=6 lead=9	今週の限定メニュー＊ブタの丸焼き＊5000円！	WEEK'S SPECIAL/WHOLE ROAST PIG/5,000 YEN!
 161z	26	plain	keep clear=5,6,39,36:1 rect=4,4,40,40 fill=5 size=14	汗かけ！サウナ月間	Sweat!/Sauna/Month
 162z	0+1	banner	size=22 align=l	コールと同じ色を押せ！	Press the color of the chant!
+166z	6	question	full size=225	問	QU
+166z	7	question	full size=225 align=l	題	IZ!
 166z	39	quiz_a	size=20 align=l lead=20 fill=6 ring=12	あー　そこのキミ/クイズが来るから/下がって。	Hey, you there./Quiz coming./Stand back.
 166z	40	quiz_a	size=20 align=l lead=20 fill=8 ring=5	ちょいと/お若いかた/クイズお忘れですよ。	Pardon me,/young one. You/forgot your quiz.
 166z	41	quiz_a	size=20 align=l lead=22 fill=1 ring=8	はい/500円です。	Here you go./500 yen.

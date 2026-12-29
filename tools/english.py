@@ -21,6 +21,20 @@ TILE_ROOM = 2168
 LUI, ADDIU, LW = 0x0F, 0x09, 0x23
 A0, A1, V0 = 4, 5, 2
 
+# The wedding speech (entry 125) replays each player's toast: six pieces slide past, each a fixed distance behind the
+# one before, 1 px on two frames of three. The English pieces are up to 64 px wide where most originals were 24 to 48:
+# wider distances, and seven frames of eight, so that the last piece still ends where the original's does.
+SPEECH, SPEECH_AT = 125, 0x6B880
+SPEECH_CODE = {  # RAM address: (original instruction, new one)
+    0x6D500: (0x26D0FFD8, 0x26D0FFBE), 0x6D514: (0x26D0FFD8, 0x26D0FFBE),  # addiu s0, s6, -66 (was -40)
+    0x6D640: (0x26D0FFD8, 0x26D0FFB8), 0x6D654: (0x26D0FFD8, 0x26D0FFB8),  # -72 (was -40)
+    0x6D780: (0x26D0FFD4, 0x26D0FFB8), 0x6D794: (0x26D0FFD4, 0x26D0FFB8),  # -72 (was -44)
+    0x6D8C0: (0x26D0FFC8, 0x26D0FFB8), 0x6D8D4: (0x26D0FFC8, 0x26D0FFB8),  # -72 (was -56)
+    0x6DB08: (0x26C3FFC8, 0x26C3FFB8),  # addiu v1, s6, -72 (was -56)
+    0x6DC30: (0x3C095555, 0x3C092000), 0x6DC34: (0x35295556, 0x35290000),  # frame / 8 (was / 3) by multiplying
+    0x6DC94: (0x00031040, 0x000310C0), 0x6DC98: (0x00431021, 0),  # v0 = quotient * 8 (was * 3)
+}
+
 
 def text(_, row):
     """English of one script row; format-only rows ("%s%s") stay as they are."""
@@ -43,6 +57,19 @@ def swap(data, address, old, new, writes):
         raise ValueError(f"{address:06x}: {have:08x}, expected {old:08x}")
     struct.pack_into("<I", data, at, new)
     writes.append((6, at, struct.pack("<I", old), struct.pack("<I", new), f"tower@{address:x}"))
+
+
+def speech(entry):
+    """(entry 125 with SPEECH_CODE, the writes)."""
+    data, writes = bytearray(entry), []
+    for address, (old, new) in SPEECH_CODE.items():
+        at = address - SPEECH_AT
+        have, = struct.unpack_from("<I", data, at)
+        if have != old:
+            raise ValueError(f"{address:06x}: {have:08x}, expected {old:08x}")
+        struct.pack_into("<I", data, at, new)
+        writes.append((SPEECH, at, struct.pack("<I", old), struct.pack("<I", new), f"speech@{address:x}"))
+    return bytes(data), writes
 
 
 def tower(entry6, block, cells):
@@ -134,6 +161,7 @@ def patch(archive, log=None, shots=True):
         entries[int(name)] = made[name]
     block = entries[5]
     entries[6], entries[5], _ = tower(entries[6], block, cells)
+    entries[SPEECH], moved = speech(entries[SPEECH])
     archive.write_bytes(repack(entries))
     if log:
-        write_log(log, writes + table_writes(original, made, block, gfx.RANK_TABLES, cells))
+        write_log(log, writes + moved + table_writes(original, made, block, gfx.RANK_TABLES, cells))

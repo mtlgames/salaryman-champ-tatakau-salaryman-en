@@ -1,0 +1,40 @@
+# Runs that show what an idle warp doesn't: tools/tour.py --cases. scene@case, frames, shot every, card, Lua globals.
+# card: a file of work/saves (tools/debug/cards.py; saved and broken from a card the game saved to), "none" to pull it,
+# "-" for the emulator's own empty one. Globals, " ;; " between them: PRESS or NOCARD loads press.lua, PLAY play.lua,
+# RANKSHIFT ranks.lua, SWAP or SEED swap.lua. name*A-B,C makes one run per number, * in the globals stands for it.
+options@values	2700	10	-	PRESS="60 -;6 right;60 -;6 right;60 -;6 down;60 -;6 right;60 -;6 right;60 -;6 down;60 -;6 right;60 -;6 right;60 -;6 down;40 -;6 down;40 -;6 down;60 -"
+options_controller@palm	2700	10	-	PRESS="60 -;6 right;200 -;6 right;60 -"
+options_controller@ports	2100	10	-	SWAP="54:25>27,26>28"
+options_save@new	3400	10	empty	PRESS="300 -;6 up;40 -;6 circle;900 -;6 circle;60 -"
+options_save@over	3800	10	saved	PRESS="300 -;6 up;40 -;6 circle;500 -;6 up;40 -;6 circle;900 -"
+options_save@raw	4200	10	raw	PRESS="300 -;6 up;40 -;6 circle;500 -;6 up;40 -;6 circle;1200 -"
+options_save@full	3800	10	full	PRESS="300 -;6 up;40 -;6 circle;1200 -"
+options_save@none	3400	10	none	PRESS="300 -;6 up;40 -;6 circle;900 -"
+options_save@failed	3400	10	empty	SWAP="54:46>51" ;; PRESS="300 -;6 up;40 -;6 circle;900 -"
+options_load@empty	3400	10	empty	PRESS="300 -;6 up;40 -;6 circle;900 -"
+options_load@ok	3800	10	saved	PRESS="300 -;6 up;40 -;6 circle;1200 -"
+options_load@broken	3800	10	broken	PRESS="300 -;6 up;40 -;6 circle;1200 -"
+options_load@failed	3800	10	saved	SWAP="54:38>50" ;; PRESS="300 -;6 up;40 -;6 circle;1200 -"
+options_load@raw	3400	10	raw	PRESS="300 -;6 up;40 -;6 circle;900 -"
+options_load@none	3400	10	none	PRESS="300 -;6 up;40 -;6 circle;900 -"
+name_entry@end	6000	10	-	PLAY="blue"
+name_entry@stamp*10,12	6000	10	-	PLAY="blue" ;; SWAP="150:11>*,81>*"
+name_entry@worst	2150	10	-	SWAP="150:11>93"
+ranking@rank*1,20,21,40,41,60,61	2150	10	-	RANKSHIFT=*
+final_result@rank*1-72	2420	100	-	RANKSHIFT=*
+final_result@second	2420	10	-	SWAP="216:179>180"
+final_result@third	2420	10	-	SWAP="216:179>181"
+attract_rank_down@rank*1,20,21,40,41,60,61	13100	10	-	RANKSHIFT=*
+ending@full	9000	10	-	FULL=true
+bar@rule	3400	10	-	SWAP="24:2>0,3>1"
+cliff@rule	3400	10	-	SWAP="24:4>8,5>9"
+phrases@nogood	5400	10	-	SWAP="37:23>16"
+phrases@clear	5400	10	-	SWAP="37:23>24"
+bar@newhire	5400	10	-	SWAP="37:21>29" ;; PLAY="mash"
+phrases@seed*1-8	5400	10	-	SEED=* ;; PLAY="slow"
+speech@seed*1-6	5400	10	-	SEED=* ;; PLAY="slow"
+quiz@seed*1-24	5400	10	-	SEED=*
+cooking@words1	3400	10	-	SWAP="86:76>58,77>59,78>60,79>61"
+cooking@words2	3400	10	-	SWAP="86:76>62,77>63"
+dash@signs	3400	10	-	SWAP="56:6>9,17>10,8>11"
+milk@special	3400	10	-	SWAP="54:28>25"

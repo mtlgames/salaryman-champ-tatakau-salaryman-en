@@ -70,6 +70,7 @@ def allowed(original, spans):
     for name, (number, offset, stride, slots, *_) in gfx.RANK_TABLES.items():
         out.setdefault(int(number), set()).update((offset + stride * rank, 2 * slots) for rank in range(73))
     out[20] = {(0x0C + 12 * slot, 2) for slot in range(len(gfx.GAME_OVER))}
+    out[english.SPEECH] = {(at - english.SPEECH_AT, 4) for at in english.SPEECH_CODE}
     six = {(english.TILE_TABLE - english.OVERLAY, english.TILE_ROOM)}
     six |= {(start, 8 * (len(items) + 1)) for start, items in gfx.title_lists(original[6])}
     out[6] = six | {(at, 4) for at in [*unpack_sites(original[6]), 0x611EC - english.OVERLAY, 0x611F0 - english.OVERLAY]}
@@ -118,7 +119,7 @@ def written(original, built, logs, folder):
 
 
 def allowed_numbers():
-    return {6, 20, 29, QUIZ, *(int(spec[0]) for spec in gfx.RANK_TABLES.values())}
+    return {6, 20, 29, english.SPEECH, QUIZ,*(int(spec[0]) for spec in gfx.RANK_TABLES.values())}
 
 
 # ---- MIPS ------------------------------------------------------------------------------------------------------------

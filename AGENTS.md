@@ -9,7 +9,8 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Identity: `python -X utf8 -m pytest -q tests/test_identity.py` (slow, excluded from pre-commit)
 - Extract:  `python -X utf8 tools/extract.py` (original disc to missing files in `script/` only, layout in `docs/re/text.md`)
 - Text:     `tools/batches.py` (script), `tools/gfx.py build|sheet|check` (`gfx/*.tsv` to sprites), `tools/movie.py` (opening movie: captions, and `gfx/footage.tsv` for its play scenes). Phase-6 check: `python -X utf8 tools/translate_check.py`; phase 7 (builds and compares the discs): `tools/insert_check.py` (`verify.py` holds the checks; `tools/loads.py` rewrites `docs/loads.tsv`)
-- Tour:     `python -X utf8 tools/tour.py build/salaryman_en.cue work/qa/<name> [scene ..]` (cold boots, one sheet per scene)
+- Tour:     `python -X utf8 tools/tour.py build/salaryman_en.cue work/qa/<name> [scene ..] [--cases] [--play mash,slow]` (cold boots; forced screens: `tools/debug/cases.tsv`); every quiz question: `tools/quiztour.py`
+- QA check: `python -X utf8 tools/qa_check.py` (phase 8: smoke, sprite and text coverage, centring, visual verdicts). A new build needs `tools/qa_round.py` first (tours, sheets, chunks)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (ends on the title; original disc: `"rom/Salaryman Champ - Tatakau Salaryman (Japan).cue"`)
 - Warp:     `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames N --debugger` (names and N: `tools/debug/scenes.tsv`; all states: phase-2 check in `docs/status.json`; never ask the user to play to a scene)

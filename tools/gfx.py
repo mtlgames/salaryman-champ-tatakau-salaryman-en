@@ -20,7 +20,8 @@ original picture, `=` keeps the original (opts why=reason). opts, space separate
     copy=x,y,w,h:sx,sy  cover with another part of the original (textured paper)
     smear=x,y,w,h:row   cover each column with its pixel in that row
     erase=a,b,c         repaint these palette indices from their surroundings
-    mid     w= widens to both sides              grid    four pieces, 2 x 2        full  keep the sprite's size
+    base=N  capitals of the first line stand on row N (default: centred, moved up for descenders)
+    mid     w= widens to both sides            grid    four pieces, 2 x 2        full  keep the sprite's size
 Style `menus` writes the comma-separated words on the paper strips of a wall.
 """
 import hashlib
@@ -94,7 +95,7 @@ STYLES = {
     "best10": dict(font=LILITA, rings=[(1.8, 11)], fill=14),
     "worst10": dict(font=LILITA, rings=[(1.8, 4)], fill=10),
     "menu": dict(font=LILITA, rings=[(1, 1)], fill=13),
-    "option": dict(font=TITAN, rings=[], fill=5),
+    "option": dict(font=TITAN, rings=[(1, 15)], shadow=(2, 2, 15), fill=5),
     "message": dict(font=LILITA, rings=[], shadow=(1, 1, 1), fill=15),
     "entry": dict(font=TITAN, rings=[(1.6, 6)], fill=7),
     "cook": dict(font=LILITA, rings=[(1.4, 7)], fill=1),
@@ -109,6 +110,8 @@ STYLES = {
     "chug": dict(font=TITAN, rings=[(1.4, 5)], fill=4),
     "quiz_a": dict(font=LILITA, rings=[(1.5, 1)], fill="dark"),
     "number": dict(font=TITAN, rings=[(2.6, 15)], fill=[1, 3, 5, 7, 9, 11, 13]),
+    "question": dict(font=ANTON, rings=[(6, 1), (1.6, 2)], fill=[3, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 3]),
+    "smack": dict(font=BANGERS, rings=[(3, 1)], fill=9),
     "tiny": dict(font=MICRO, pixel=True, size=11, rings=[], fill="dark"),
     "small": dict(font=JERSEY, pixel=True, size=14, rings=[], fill="dark"),
     "plain": dict(font=NARROW, rings=[], fill="dark"),
@@ -237,7 +240,7 @@ def cap(name, size):
     return box[1], box[3]
 
 
-def layout(en, style, size, box_w, box_h, lead, pad, align, scale):
+def layout(en, style, size, box_w, box_h, lead, pad, align, scale, base=None):
     """Draw the lines into a box_w x box_h mask (drawing scale). Returns (mask, top row and height of each line's
     capitals, narrowest horizontal scale used)."""
     lines = [line.replace("\0", "/") for line in en.replace("//", "\0").split("/")]
@@ -245,7 +248,7 @@ def layout(en, style, size, box_w, box_h, lead, pad, align, scale):
     height = bottom - top
     step = round(lead * scale) if lead else round(height * 1.28 + pad * scale * 1.2)
     total = height + step * (len(lines) - 1)
-    y0 = (box_h - total) // 2
+    y0 = (box_h - total) // 2 if base is None else round(base * scale) - height
     mask = np.zeros((box_h, box_w), np.uint8)
     rows, narrowest = [], 1.0
     room = box_w - round(2 * pad * scale)
@@ -256,7 +259,7 @@ def layout(en, style, size, box_w, box_h, lead, pad, align, scale):
     if inked and not style.get("pixel"):  # make room for descenders under the last line
         edge = round(pad * scale)
         over = max(b for _, b in inked) - (box_h - edge)
-        spare = min(a for a, _ in inked) - edge
+        spare = min(a for a, _ in inked) - edge if base is None else 0
         y0 -= max(0, min(over, spare))
         clipped = over > spare + scale
     for n, line in enumerate(lines):
@@ -283,10 +286,11 @@ def reach(style):
     return max(r, max(abs(s[0]), abs(s[1])) if s else 0)
 
 
-def draw_text(en, style, palette, w, h, size=None, align="c", lead=None, angle=0, rot=0, frame=False, xmin=MIN_XSCALE):
+def draw_text(en, style, palette, w, h, size=None, align="c", lead=None, angle=0, rot=0, frame=False, xmin=MIN_XSCALE,
+              base=None):
     """(index array h x w, 0 = nothing drawn, notes). Shrinks the size until the text fits the box."""
     if rot:
-        out, notes = draw_text(en, style, palette, h, w, size, align, lead, 0, 0, frame, xmin)
+        out, notes = draw_text(en, style, palette, h, w, size, align, lead, 0, 0, frame, xmin, base)
         return np.rot90(out, -1).copy(), notes
     pixel = style.get("pixel")
     scale = 1 if pixel else SCALE
@@ -295,7 +299,7 @@ def draw_text(en, style, palette, w, h, size=None, align="c", lead=None, angle=0
         pad += 7
     size = size or style.get("size") or h
     while True:
-        mask, rows, narrow, fits = layout(en, style, size, w * scale, h * scale, lead, pad, align, scale)
+        mask, rows, narrow, fits = layout(en, style, size, w * scale, h * scale, lead, pad, align, scale, base)
         if (fits and narrow >= xmin) or size <= 6 or pixel:
             break
         size -= 0.5
@@ -387,7 +391,7 @@ def options(text):
         key, _, value = item.partition("=")
         if key in ("clear", "wipe", "oval", "copy", "smear"):
             out[key].append(value)
-        elif key in ("size", "angle", "lead", "xmin"):
+        elif key in ("size", "angle", "lead", "xmin", "base"):
             out[key] = float(value)
         elif key in ("w", "rot", "over", "fill", "ring"):
             out[key] = int(value)
@@ -531,7 +535,8 @@ def redraw(block, row):
     image = re.match(r"^(.*?)\{(\d+),(\d+),(\d+),(\d+)\}(.*)$", text)
     palette = block.colours(parts[0])
     args = dict(size=opt.get("size"), align=opt.get("align", "c"), lead=opt.get("lead"), angle=opt.get("angle", 0),
-                rot=opt.get("rot", 0), frame="frame" in opt, xmin=opt.get("xmin", MIN_XSCALE))
+                rot=opt.get("rot", 0), frame="frame" in opt, xmin=opt.get("xmin", MIN_XSCALE),
+                base=opt.get("base"))
     if image:  # text, a piece of the original picture, text
         left, right = image[1].strip(), image[6].strip()
         ix, iy, iw, ih = (int(v) for v in image.groups()[1:5])
@@ -566,16 +571,22 @@ def redraw(block, row):
 
 # ---- title cards (entry 006 holds the glyph positions) -------------------------------------------------------------
 
-LAYOUTS = 0x1C  # first list in entry 006: records of 4 s16 x, y, sprite, 0; -1 x 4 ends a list
+LAYOUTS = 0x59F0  # entry 006: 28 pointers to lists of 4 s16 x, y, sprite, 0; -1 x 4 ends a list
+NO_GAME = 7  # the list of a title that is on no card
+OVERLAY_006 = 0x5BDD0
 TITLES = [f"{n:03d}z" for n in range(33, 164, 5)]
+WIDEST = 248  # a sprite of 256 px or more is stored in halves, and the title cards draw only the first
 BLANK = np.zeros((1, 1), np.uint8)
 
 
 def title_lists(data):
-    """[(offset, [(x, y, sprite, 0)])] of the 27 lists."""
-    out, pos = [], LAYOUTS
-    while len(out) < len(TITLES):
-        start, items = pos, []
+    """[(offset, [(x, y, sprite, 0)])] of the 27 lists, in the order of TITLES."""
+    out = []
+    for k, pointer in enumerate(struct.unpack_from(f"<{len(TITLES) + 1}I", data, LAYOUTS)):
+        if k == NO_GAME:
+            continue
+        start = pos = pointer - OVERLAY_006
+        items = []
         while True:
             rec = struct.unpack_from("<4h", data, pos)
             pos += 8
@@ -601,7 +612,8 @@ def title_card(block, en, slots):
     pad = reach(style)
     gap = 0.24
     wide = lambda line, s: sum(letters(w, style, s, 1).shape[1] for w in line) + (len(line) - 1) * (gap * s) + 2 * pad
-    while size > 20 and max(wide(line, size) for line in lines) > 300:
+    alone = lambda s: max(wide([w], s) for line in lines for w in line) + 6
+    while size > 20 and (max(wide(line, size) for line in lines) > 300 or alone(size) > WIDEST):
         size -= 1
     top, bottom = cap(style["font"], round(size * SCALE))
     row = (bottom - top) / SCALE
