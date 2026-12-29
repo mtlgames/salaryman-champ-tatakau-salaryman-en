@@ -1,12 +1,12 @@
 block	sprites	style	opts	jp	en
 001z	0+1+2+3	splash	keep grid erase=1,9,10,11,12,13,14 size=84 angle=6	サラリーマンチャンプ	SALARYMAN/CHAMP!
-002z	12	ready	full size=50	よ	REA
-002z	13	ready	full size=50	ー	DY
-002z	14	ready	full size=56	い	?
+002z	12	ready	full size=52	よ	RE
+002z	13	ready	full size=52	ー	AD
+002z	14	ready	full size=52 w=76 align=l	い	Y?
 002z	16	nogood	full size=34 angle=6	ダメッ	NO/GOOD!
 002z	19+20	start	full size=64	スタート	START!
 002z	21	stop	full size=52	それ	THAT'S
-002z	22	stop	full size=56	まで	ALL!
+002z	22	stop	full size=62	まで	ALL!
 002z	23	timeup	full size=36 angle=6	時間切れ	TIME'S/UP!
 002z	24	clear	full size=36 angle=6	クリア	CLEAR!
 002z	25	training	full size=40	研	TRAI
@@ -15,11 +15,11 @@ block	sprites	style	opts	jp	en
 002z	36	burst	keep wipe=0,0,104,56:13:1,2,3,4,5,6,7,8,9,10,11,12 rect=14,12,76,32 size=20	研修中	Training
 004z	0+1	rule_orange	size=44	１位が勝ち抜け！	1st Survives!
 004z	2+3	rule_orange	size=44	１位２位が勝ち抜け！	1st & 2nd Survive!
-004z	4	rule_green	size=40	制限時間	Time Limit
+004z	4	rule_green	size=40 w=136	制限時間	Time Limit
 004z	5	rule_green	size=40	秒！	seconds!
 004z	6	rule_green	size=44	ノルマは	Goal:
 004z	7	rule_green	size=40	点！	or more!
-004z	8	rule_teal	size=40	制限時間は	Time Limit:
+004z	8	rule_teal	size=40 w=176	制限時間は	Time Limit:
 004z	9	rule_teal	size=38	秒！	seconds!
 004z	10	rule_teal	size=44 w=116	万円！	0,000 yen!
 004z	11	rule_teal	size=40	以下がクリア！	or less to clear!
@@ -135,7 +135,7 @@ block	sprites	style	opts	jp	en
 030z	29	menu	size=20 full base=17	パーコン1	Palm-Con 1
 030z	30	menu	size=20 full base=17	パーコン2	Palm-Con 2
 030z	31	menu	size=20 full base=17	パーコン3	Palm-Con 3
-030z	33	option	size=36	おぷしょん	Options
+030z	33	option	full size=36	おぷしょん	Options
 030z	36	message	size=15 align=l lead=17	メモリーカードをチェック中・・・/メモリーカードを抜かないで下さい	Checking the memory card.../Do not remove the memory card.
 030z	37	message	size=15 align=l lead=17	ロード中・・・/メモリーカードを抜かないで下さい	Loading.../Do not remove the memory card.
 030z	38	message	size=15 align=l	ロードが終了しました	Load complete.
@@ -216,6 +216,7 @@ block	sprites	style	opts	jp	en
 077z	0	banner	size=22 align=l	左手なら	Left hand
 077z	1	banner	size=22 align=l	右手なら	Right hand
 077z	2	banner	size=22 align=l	それ以外は	Anything else
+078z	3	seal	keep oval=79,61,44,44:1 oval=79,61,41,41:14 rect=43,30,73,62 size=56	印	OK
 081z	10	bold	keep oval=12,12,8,8:0 rect=3,3,18,18 fill=1 size=12	印	OK
 082z	0+1	banner	join size=22 align=l	番号順にボタンを押せ！	Press in number order!
 086z	56	tiny	keep clear=4,6,21,52:5 rect=4,6,21,52 rot=90 fill=1 lead=8	消火器	FIRE/EXTINGUISHER

@@ -160,7 +160,7 @@ def sprite_sheets(out):
     text, blocks, pages = labels(), {}, 0
     for key in hits[0]:
         name, number = key.split()
-        if name not in gfx.TITLES:
+        if name not in gfx.TITLES or (name, int(number)) in text:  # the title words have sheets of their own
             blocks.setdefault(name, []).append(int(number))
     for name, numbers in sorted(blocks.items()):
         cells, x, y, row = [[]], 4, 4, 0

@@ -111,6 +111,7 @@ STYLES = {
     "quiz_a": dict(font=LILITA, rings=[(1.5, 1)], fill="dark"),
     "number": dict(font=TITAN, rings=[(2.6, 15)], fill=[1, 3, 5, 7, 9, 11, 13]),
     "question": dict(font=ANTON, rings=[(6, 1), (1.6, 2)], fill=[3, 3, 4, 5, 6, 7, 7, 6, 5, 4, 3, 3]),
+    "seal": dict(font=TITAN, rings=[(2.6, 1)], fill=9),
     "smack": dict(font=BANGERS, rings=[(3, 1)], fill=9),
     "tiny": dict(font=MICRO, pixel=True, size=11, rings=[], fill="dark"),
     "small": dict(font=JERSEY, pixel=True, size=14, rings=[], fill="dark"),

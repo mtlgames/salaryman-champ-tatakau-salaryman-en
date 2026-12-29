@@ -35,6 +35,7 @@ Tables patched besides the sprites (`tools/english.py`):
 | Rank titles, vertical | 011z: entry 010 0x238, stride 12; 013z: entry 012 0x21C, stride 12; 019z: entry 018 0x1AF6, stride 10 |
 | Rank titles, ranking list | 028z: entry 027 0x9C, stride 12, sprites from 7 |
 | Tower map (005z) | 256 x 85 cells of 16 px, s16, packed at entry 006 0xF238 (RAM 0x6B008), unpacked to 0x12EE00 by 0x8005F030 |
+| READY? | 002z 12-14 hang by their corners, 72 px apart; 13 is stretched sideways over a fixed 64 x 72 quad and pushes 14 along. Keep all three canvases (`full`) and split the word evenly |
 | GAME OVER | entry 020 0x0C, stride 12: sprite of each of the 7 slots, 40 px apart |
 | Phrase pieces (096z) | entry 095 0x548, three s32 each, -1 blank |
 
@@ -72,6 +73,7 @@ Tables patched besides the sprites (`tools/english.py`):
 072z 0-1
 076z 23
 077z 0-2
+078z 3
 081z 10
 082z 0-1
 086z 56

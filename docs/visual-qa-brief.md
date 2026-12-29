@@ -41,6 +41,10 @@ Standing non-bugs, `ok`:
 - `KIRIM`, `TATASALA`, `SUCCESS`, `BUNSHITSU`: the original's own Latin lettering or a kept joke;
 - on a sprite sheet, a picture shown in another one's place (`Try Harder!` twice, `NO GOOD!` over a face, a street sign in
   an odd spot, `Controller Port 2-A` beside Player 1): the tour forces rare pictures onto the screen. Judge the picture.
+- `PRESS START` blinking over a title card (the original does it too, on cards with text in the middle);
+- menu words in a column share their left edge (`Load`, `Save`, `EXIT`), so a short word ends sooner than the one below;
+- the burst behind `Training` blinks between white and blue in both games;
+- title cards: the lines step to the right on purpose, so the last one can stand right of the middle;
 - `PRESS START` drawn over the copyright line, and a sign that reads `FIRE EXTINGUISHER`: as in the original;
 - `CHUG!` bursts cut by the edge of a player's panel: they pop up at random places, the original's are cut the same way;
 - `bar.newhire`: the tour forces `A New Hire Appears!!`, so `THAT'S ALL!` can land on top of it;
