@@ -11,7 +11,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
   https://github.com/mtlgames/salaryman-champ-tatakau-salaryman-en/releases/tag/v1.0
 - **Next:** Player bug reports (GitHub issues). `clean.py` ran after the release: before a new build, refetch the
   emulator and tools and unpack the disc again (commands in AGENTS.md). `rom/` and `release/` are kept, and so are the
-  states and QA records under `work/`.
+  states and QA records under `work/`. The v1.0 disc was put back in `build/` from the release patch, because
+  `qa_gate.py check` calls every sheet stale without it.
 - **Phase 8:** `python -X utf8 tools/qa_check.py` (90 seconds) is the check; `tools/qa_round.py` makes its tours, sheets
   and chunks (`work/qa/`, not in git). Both discs were toured from cold boots: 47 scenes, the 27 games idle and with two
   ways of playing, the forced cases of `tools/debug/cases.tsv` (261 runs a disc), and every quiz question (English disc).

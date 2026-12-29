@@ -48,3 +48,4 @@
 - emulator-qa.md §Agent playtest: `play.py` parses `-*900` as an option. Start this PS1 game with `--wait 900`, then use `start --wait 300` on the next turn.
 - pipeline.md §Release: a harness re-runs the exact release command. Stage the ZIP with fixed member timestamps and compare it with any previous package before replacing files.
 - pipeline.md §Release: xdelta3 exited 1 without diagnostics under memory pressure even with a 179 MiB PS1 track. The template's coarse index (`-C 16,8,4,128,16,64,128`) passed reapplication and patchaudit with the same source and target windows.
+- pipeline.md §Release: `clean.py` deletes `build/`, after which `qa_gate.py check` calls every sheet STALE ("build is now missing"). Recreate the disc from the release xdelta and the gate passes again; no re-tour is needed.
