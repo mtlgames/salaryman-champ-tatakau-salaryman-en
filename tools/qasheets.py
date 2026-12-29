@@ -187,7 +187,7 @@ def sprite_sheets(out):
                 for side, hit in enumerate(pair):
                     label = f"{i} {text.get((name, i), '')}" if not side else f"{i}" if hit else f"{i} not shown"
                     at = x + side * (width + GAP)
-                    draw.text((at, y), label.encode("ascii", "replace").decode(), fill=(255, 255, 0))
+                    draw.text((at, y), label.replace("¥", "yen sign").encode("ascii", "replace").decode(), fill=(255, 255, 0))
                     if hit:
                         img.paste(crop(hit, size, zoom), (at, y + 14))
             img.save(out / f"sprites_{name}_{n:02d}.png")

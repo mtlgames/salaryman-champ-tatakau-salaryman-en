@@ -22,9 +22,9 @@ import gfx
 import gfxcover
 
 ACROSS, DOWN = 8, 12  # px: other letter shapes, descenders, a line less
-COLUMNS = {"005z": 96}  # drawn once per player, this far apart: which player gets which stamp differs per run
+COLUMNS = {"005z": 96, "036z": 96}  # drawn once per player, this far apart: which player gets which stamp differs per run
 MOVED = {  # placed otherwise on purpose, or never standing still: looked at on the sheets
-    **{("002z", i): "slides across the screen" for i in (12, 13, 14)},
+    **{("002z", i): "slides across the screen" for i in (12, 13, 14, 25, 26)},
     **{("021z", i): "GAME OVER has its own layout" for i in range(5)},
     **{("126z", i): "the speech's pieces have their own spacing (SPEECH_CODE)" for i in range(5, 35)}}
 
@@ -89,7 +89,7 @@ def main():
             for key in [k for k in found[0] if k[:2] == (block, i) and found[0][k] and found[1].get(k)]:
                 en, jp = (np.array(sorted(f[key])) for f in found)
                 x = [p[:, edge] if edge is not None else p[:, :2].mean(1) for p in (en, jp)]
-                y = [p[:, 2:].mean(1) for p in (en, jp)]
+                y = [p[:, 2] if "rot" in opts else p[:, 2:].mean(1) for p in (en, jp)]  # rot: a column, from the top
                 across, down = (np.abs(np.subtract.outer(*v)) for v in (x, y))
                 if step := COLUMNS.get(block):
                     across = np.minimum(across % step, step - across % step)

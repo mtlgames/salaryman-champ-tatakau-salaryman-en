@@ -1,8 +1,8 @@
 block	sprites	style	opts	jp	en
 001z	0+1+2+3	splash	keep grid erase=1,9,10,11,12,13,14 size=84 angle=6	サラリーマンチャンプ	SALARYMAN/CHAMP!
-002z	12	ready	full size=52	よ	RE
-002z	13	ready	full size=52	ー	AD
-002z	14	ready	full size=52 w=76 align=l	い	Y?
+002z	12	ready	full size=52 rect=0,0,64,72 base=56	よ	GET
+002z	13	ready	full size=52 rect=1,0,61,72 base=56	ー	SET
+002z	14	ready	full size=60 base=56 align=l	い	...
 002z	16	nogood	full size=34 angle=6	ダメッ	NO/GOOD!
 002z	19+20	start	full size=64	スタート	START!
 002z	21	stop	full size=52	それ	THAT'S
@@ -328,8 +328,8 @@ block	sprites	style	opts	jp	en
 142z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
 146z	0	menus	keep fill=6	(壁の品書き)	BEER,SAKE,TOFU,RICE,FISH,EGGS,STEW
 146z	19	reply	size=22	思う思う	Yes, yes!
-146z	20	reply	size=22	怒るなよ	Calm down!
-146z	21	reply	size=22	ねるなよ	Stay awake!
+146z	20	reply	size=22 w=92	怒るなよ	Calm down!
+146z	21	reply	size=22 w=88	ねるなよ	Stay awake!
 146z	23	drunk	keep clear=24,8,86,48:5 rect=27,6,84,52 fill=13 size=20	そう思うだろ？	Don't you/think so?
 146z	24	drunk	keep clear=24,8,86,48:5 clear=23,12,92,40:5 rect=27,6,84,52 fill=13 size=20	かーっ頭にきた！！	Argh! That/burns me up!!
 147z	0	banner	size=22 align=l	愚痴にこたえろ！	Answer the gripes!
@@ -347,7 +347,7 @@ block	sprites	style	opts	jp	en
 166z	6	question	full size=225	問	QU
 166z	7	question	full size=225 align=l	題	IZ!
 166z	39	quiz_a	size=20 align=l lead=20 fill=6 ring=12	あー　そこのキミ/クイズが来るから/下がって。	Hey, you there./Quiz coming./Stand back.
-166z	40	quiz_a	size=20 align=l lead=20 fill=8 ring=5	ちょいと/お若いかた/クイズお忘れですよ。	Pardon me,/young one. You/forgot your quiz.
+166z	40	quiz_a	size=18 align=l lead=20 fill=8 ring=5	ちょいと/お若いかた/クイズお忘れですよ。	Pardon me,/young one. You/forgot your quiz.
 166z	41	quiz_a	size=20 align=l lead=22 fill=1 ring=8	はい/500円です。	Here you go./500 yen.
 166z	42	quiz_a	size=20 align=l lead=20 fill=9 ring=1	クイズ/できる人って/いいですよね。	People good/at quizzes are/so dreamy.
 166z	43	quiz_a	size=20 align=l lead=20 fill=3 ring=10	よーし今日は/クイズの/はしごだ！	All right! We're/quiz-hopping/tonight!
@@ -357,7 +357,7 @@ block	sprites	style	opts	jp	en
 166z	47	quiz_a	size=20 align=l lead=20 fill=10 ring=2	このクイズ/今 売れて/るんですよー。	This quiz is/really selling/right now.
 166z	48	quiz_a	size=20 align=l lead=20 fill=6 ring=1	ハズれたら/お店に/寄ってってねぇ	Get it wrong/and you visit/my bar, okaaay?
 166z	49	quiz_a	size=20 align=l lead=20 fill=12 ring=1	あいや待たれい！/クイズの相が/出ておる！	Halt, I say!/I see a quiz/in thy face!
-166z	50	quiz_a	size=20 align=l lead=20 fill=10 ring=2	クイズが恐くて/酒が/飲めるかってんだ！	Think a quiz/can scare me/off my booze?!
+166z	50	quiz_a	size=18 align=l lead=20 fill=10 ring=2	クイズが恐くて/酒が/飲めるかってんだ！	Think a quiz/can scare me/off my booze?!
 166z	129	number	size=30	第	Quiz
 166z	130	number	size=50	問	!
 167z	0	banner	size=22 align=l	三択早押しクイズ！	Buzz in! Three choices!

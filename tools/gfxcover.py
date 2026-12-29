@@ -4,13 +4,15 @@
 
 TOUR: a tools/tour.py output (one folder of frames per run). The sprites come from the disc the tour ran on: `en` reads
 build/salaryman_en.bin, `jp` the original dump (there the survey's sprites). A sprite counts when at least half of it was
-on the screen in a shot that also exists as a picture; shots where it stays for several in a row are preferred.
-Writes work/qa/cover/<en|jp>.json: {"166z 39": {"scene", "frame", "x", "y", "w", "h"}}, one shot per sprite, and prints
-what was not found. docs/gfx_unshown.tsv answers for those (block, sprites, why). Exit 1 while an English sprite has
+on the screen in a shot that also exists as a picture. The shot kept is the one whose pixels are most like the sprite's
+(`like`, 0-1), then the one where it stays for several in a row.
+Writes work/qa/cover/<en|jp>.json: {"166z 39": {"scene", "frame", "x", "y", "w", "h", "like"}}, one shot per sprite, and
+prints what was not found. docs/gfx_unshown.tsv answers for those (block, sprites, why). Exit 1 while an English sprite has
 neither, when that table explains a sprite the tour did show, or when the tour ran on another disc.
 A sprite can still be hidden behind another one or transparent: qasheets.py cuts each hit out for the reviewer.
 """
 import argparse
+import functools
 import hashlib
 import json
 import struct
@@ -18,7 +20,9 @@ import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
-import gfx
+import gfx  # first: it limits numpy's threads
+import numpy as np
+from PIL import Image
 import lz
 from extract import ARCHIVE_LBA
 
@@ -76,10 +80,47 @@ def scenes_of():
     return out
 
 
-def on_screen(folder, alike):
+# The log keeps one place for each sprite, and an idle object in the corner hides the real one: where it hangs at rest.
+IDLE = {("019z", 0): ("82", "66")}
+
+
+@functools.cache
+def pixels_of(disc, name):
+    return [s.pixels for s in gfx.Block(raw_block(DISCS[disc], name)).sprites]
+
+
+@functools.lru_cache(4)
+def picture(path):
+    return np.asarray(Image.open(path).convert("RGB")).astype(int)
+
+
+def likeness(pixels, shot, x, y):
+    """0-1: how much of the sprite the shot shows at x, y. Its palette may be another one or faded, so each palette index
+    only has to have one colour there; the colours must differ from each other or from what is around the sprite."""
+    h, w = pixels.shape
+    top, left = max(0, -y), max(0, -x)
+    part = shot[y + top:y + h, x + left:x + w]
+    index = pixels[top:top + part.shape[0], left:left + part.shape[1]]
+    ink = pixels > 0
+    if not part.size or not (index > 0).any():
+        return 0
+    same, middles = 0, []
+    for i in np.unique(index):
+        there = part[index == i]
+        middle = np.median(there, axis=0)
+        if i:
+            same += (abs(there - middle).max(axis=1) <= 24).sum()
+        if len(there) * 20 >= index.size:
+            middles.append(middle)
+    if len(middles) < 2 or max(abs(a - b).max() for a in middles for b in middles) < 32:
+        return 0
+    return same / ink.sum()
+
+
+def on_screen(folder, alike, disc):
     """{(block, sprite): (score, record)} of one run. alike: {fingerprint: {block: [(w, h)]}}; blocks with one
     fingerprint (title cards with sprites of equal size) are told apart by the scene's loads."""
-    best, streak, before, sizes, loads = {}, {}, {}, {}, scenes_of()
+    best, streak, before, sizes, loads, last = {}, {}, {}, {}, scenes_of(), 0
     for mark, blocks in alike.items():
         # the quiz picks two of the hosts 168z-190z at random
         here = [n for n in blocks if folder.name.split("@")[0] in loads.get(n, {"quiz"})]
@@ -90,6 +131,7 @@ def on_screen(folder, alike):
             continue
         _, frame, *parts = line.split()
         shot, now = folder / f"f{int(frame):06d}.png", {}
+        passed, last = max(int(frame) - last, 1), int(frame)
         for part in parts:
             block, _, sprites = part.partition(":")
             if block not in sizes:
@@ -101,6 +143,8 @@ def on_screen(folder, alike):
                 if i >= len(size):
                     continue
                 w, h = size[i]
+                if place == ["0", "0"]:
+                    place = IDLE.get((name, i), place)
                 if place:
                     x, y = int(place[0]), int(place[1])
                     seen = max(0, min(x + w, 320) - max(x, 0)) * max(0, min(y + h, 240) - max(y, 0)) / (w * h)
@@ -112,9 +156,21 @@ def on_screen(folder, alike):
                 now[key] = place
                 # the third shot of a still sprite, or as near to that as it gets: past fade-ins, before it leaves
                 streak[key] = streak.get(key, 0) + 1 if key in before else 1
-                score = seen + min(streak[key], 3) + (before.get(key) == place)
-                if score > best.get(key, (0,))[0] and shot.exists():
-                    best[key] = score, dict(scene=folder.name, frame=shot.relative_to(ROOT).as_posix(), x=x, y=y, w=w, h=h)
+                if before.get(key) == place and streak[key] > 8 and streak[key] % 8:
+                    continue  # it has not moved: a look now and then is enough
+                calm = (seen + min(streak[key], 3) + (before.get(key) == place)) / 5
+                if key in best and (best[key][1]["like"] > 0.95 or 4 + calm <= best[key][0]) or not shot.exists():
+                    continue
+                like = 0
+                if place:
+                    # what scrolls is up to two frames behind the log on the picture
+                    old = before.get(key) or place
+                    spots = {(x - round((x - int(old[0])) * lag / passed), y - round((y - int(old[1])) * lag / passed))
+                             for lag in (0, 1, 2)}
+                    like, x, y = max((likeness(pixels_of(disc, name)[i], picture(shot), *spot), *spot) for spot in spots)
+                if 4 * like + calm > best.get(key, (0,))[0]:
+                    best[key] = 4 * like + calm, dict(scene=folder.name, frame=shot.relative_to(ROOT).as_posix(),
+                                                  x=x, y=y, w=w, h=h, like=round(float(like), 2))
         before = now
     return best
 
@@ -170,9 +226,10 @@ def main():
         sys.exit(f"{len(old)} runs are of another disc: {old[:5]}")
     hits = {}
     with ProcessPoolExecutor(max_workers=8) as pool:
-        for best in pool.map(on_screen, folders, [sizes] * len(folders)):
+        for best in pool.map(on_screen, folders, [sizes] * len(folders), [a.disc] * len(folders)):
             for key, hit in best.items():
-                if key in every and hit[0] > hits.get(key, (0,))[0]:
+                hidden = hit[1]["x"] is not None and hit[1]["like"] < 0.15  # behind something, or not drawn after all
+                if key in every and not hidden and hit[0] > hits.get(key, (0,))[0]:
                     hits[key] = hit
     (OUT / f"{a.disc}.json").write_text(json.dumps(
         {"disc": digest, "hits": {f"{n} {i}": hits[n, i][1] for n, i in sorted(hits)}}, indent=1), encoding="utf-8")

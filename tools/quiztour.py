@@ -134,7 +134,7 @@ def drawn(folder):
         elif word == "DRAW":
             out.append((item, int(rest), []))
         elif word == "ROW" and out:
-            out[-1][2].append(bytes.fromhex(rest.split()[1]) if " " in rest else b"")
+            out[-1][2].append(bytes.fromhex("".join(rest.split()[1:])))  # an empty line has only its number
     return out
 
 
@@ -159,10 +159,10 @@ def matching_shot(folder, start, end, rows, font):
             return bytes(min(p) > 240 for p in part.get_flattened_data())
         for i in range(3):
             if (line := ink(72, 124 + 24 * i, 26)) in answers:
-                places.setdefault(line, i)
+                places[i] = line
         if not best and all(ink(112, 32 + 24 * i, 22) == lines[i] for i in range(3)):
             best = path
-        if best and len(set(places.values())) == len(rows[3:]) == len(places):
+        if best and len(places) == len(rows[3:]) and set(places.values()) == answers:  # two answers can be equal
             return best
     return None
 

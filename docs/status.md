@@ -2,25 +2,25 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 8. QA in the emulator: not started. Phases 0-7 are done. Last build: `build/salaryman_en.cue` (2026-12-29,
-  `build.py --english`), BIN SHA-1 `2f3f453e472610709a66a6ac686cfdccf5b0a0dd`, cold boot reached the title
-  (`work/qa/smoke/final.png`). The xdelta of the phase-6 build was 7.0 MB.
-- **Phase 7:** `docs/polish.md` is fully ticked. `tools/gfx.py check` now fails on leftover original strokes, which found
-  five sprites with Japanese remnants or damaged art that the reviews had passed; all fixed. Chapter 3 of the story pass
-  was reviewed again by codex after the quiz edits (`ok`). `tools/insert_check.py` compares the built disc with the
-  original. Not measured by the stroke check: rows cleared with `oval=` or `erase=`; look at them in phase 8.
-  The redrawn sprites of this phase have not been seen in the game yet.
-  The harness review of phase 7 failed on six Important points, all fixed: the check now lives in `tools/verify.py`
-  (table slots, logged writes, hook bytes and branches, tower references and map, load buffers, box widths on the stored
-  lines, `jp_left.py` with `docs/jp_known.tsv`), the movie cache records its output's digest, and the pre-commit hook runs
-  the same checks on a patched archive (`insert_check.py --archive`). Mutation tests: `tests/test_insert_check.py`.
-  `tools/boxes.py` and `tools/jp_left.py` are copies of the skill's scripts, so the hook runs without the skill.
-  The second review failed on one Important point, fixed: a damaged `work/unpacked` sprite reached the disc unnoticed.
-  `gfx.py` now decodes every block from the original archive being patched, `tree.sha1` pins the `work/disc/tree` files,
-  and `verify.untouched_sprites` requires sprites without a `gfx/` row to decode as in the original. Its minor point (the
-  loader test read old `work/gfx` files) is fixed too. The disc is byte-identical to the reviewed one.
-  The harness re-run of the check then ran out of memory in the drawing pool: OpenBLAS committed about 600 MB in each
-  process. `gfx.py` now sets `OPENBLAS_NUM_THREADS=1` (a worker's peak went from 919 to 157 MB); same disc.
+- **Phase:** 9. Release: not started. Phases 0-8 are done. Last build: `build/salaryman_en.cue` (2026-12-29,
+  `build.py --english`), BIN SHA-1 `8bd364596b203bcd79399db21b8436242e7a3bbe`.
+- **Phase 8:** `python -X utf8 tools/qa_check.py` (90 seconds) is the check; `tools/qa_round.py` makes its tours, sheets
+  and chunks (`work/qa/`, not in git). Both discs were toured from cold boots: 47 scenes, the 27 games idle and with two
+  ways of playing, the forced cases of `tools/debug/cases.tsv` (261 runs a disc), and every quiz question (English disc).
+  Results on this disc: all 780 redrawn sprites seen, 1,518 of 1,518 strings shown, no label out of place, 507 of 507
+  sheets passed by codex. Some of those passes came on a second look, after the brief had been given the facts about the
+  crop or the original (`docs/visual-qa-brief.md`, "Standing non-bugs").
+  Fixed in this phase: title cards that used another card's layout list; the wedding speech's replay, whose pieces ran
+  into each other (`SPEECH_CODE` in `tools/english.py`); labels placed by their corner that had slid left; signs and
+  bubbles whose letters touched the frame; graphics rows the survey had missed; `よーい`, now `GET SET ...`, because the game
+  stretches its middle piece and `READY?` came out as `READ Y?`.
+  - Not proven by the tours: the opening movie (below), and play by a person: the games were played by idle, mashing and
+    slow scripts only. The agent playtest belongs to phase 9.
+  - A tour run is kept for a new disc when the program and every archive entry it read are the same (`tools/runs.py`).
+    Entries 002 and 004 are read by every scene, so a change there repeats the whole tour (15 to 60 minutes, depending on
+    how many emulator slots other projects use).
+  - `tools/marker_check.py` (phase 5) writes the marker disc over `build/`: run `build.py --english` after it.
+    `insert_check.py` (phase 7) rebuilds the same disc, and fails while an emulator has it open.
 - **Done:**
   - Repo wired; PCSX-Redux qa-3, SCPH-5500 BIOS, mkpsxiso, xdelta3, armips. Cold boot reaches the title (`tools/routes/boot.txt`).
   - Disc unpacked to `work/disc/` (command in AGENTS.md); `python -X utf8 tools/unpack.py` unpacks the archive to `work/unpacked/`.
@@ -41,10 +41,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
     now wants exactly one manifest row per chapter, with the current path and hash.
   - Opening movie: codex passed 118 original/English frame pairs (`work/qa/movie/`, not in git); all 911 frames of the built
     disc's movie decode in ffmpeg. Never seen playing (below).
-- **Next:** phase 8. Tour every scene from a cold boot (`tools/tour.py`), make contact sheets and a quiz-text view, run
-  the visual-QA reviewer (codex, `vqa.py`) and `qa_gate.py`, then `textcover.py`; set the phase-8 check with the real skill path
-  (`python -X utf8 tools/skillrun.py qa_gate.py check work/qa/manifest.tsv work/qa/verdicts`).
-  - `tools/marker_check.py` (phase 5) writes the marker disc over `build/`: run `build.py --english` after it.
+- **Next:** phase 9. Write `tools/release.py` from the skill's `assets/release.py`, run the agent playtest on the release
+  candidate, take the four page screenshots, fill in the README, build and verify the zip. Never publish without the user.
 - **Open bugs:**
   - Emulator: the opening movie does not decode in PCSX-Redux (black until Start; no movie frame in VRAM at frame 2000). A translated movie has to be checked outside the emulator (`docs/re/movies.md`).
 - **Waiting on the user:** non-blocking:

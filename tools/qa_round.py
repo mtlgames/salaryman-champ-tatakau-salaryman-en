@@ -51,9 +51,10 @@ def card_title():
 
 
 def sheets():
-    run("tools/gfxcover.py", "en", "work/qa/raw")
-    run("tools/gfxcover.py", "jp", "work/qa/raw_jp")
-    run("tools/quiztour.py", "check")
+    with ThreadPoolExecutor(3) as pool:
+        list(pool.map(lambda args: run(*args), (("tools/gfxcover.py", "en", "work/qa/raw"),
+                                                ("tools/gfxcover.py", "jp", "work/qa/raw_jp"),
+                                                ("tools/quiztour.py", "check"))))
     run("tools/qasheets.py", "scenes", "work/qa/raw", "work/qa/raw_jp", OUT)
     run("tools/qasheets.py", "sprites", OUT)
     run("tools/quiztour.py", "sheets", OUT)

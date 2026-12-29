@@ -14,7 +14,7 @@ Rules the game relies on (all verified by breaking them):
   odd size hangs the title cards.
 - Sprite width a multiple of 4 and height a multiple of 8 (the VRAM allocator at 0x80028F34 counts rows of 8).
 - A sprite 256 or more px wide is stored as its left half, then its right half.
-- `READY` and the other words of 002z are drawn as quads from the original size and corner: keep the full sprite size.
+- `GET SET ...` and the other words of 002z are drawn as quads from the original size and corner: keep the full sprite size.
 - Loaders: 0x80028854 (slot, _, block: whole block), 0x8002976C (one sprite). Slots: 20 bytes each from 0x8005866C.
   0x800296F4 (slot, sprite) returns a sprite's record; 0x8001C8AC (object, slot, sprite) sets up a sprite object (0xD8
   bytes: x 0x10, y 0x14, corner 0x38, slot 0x6C, sprite 0x6E, draw handler 0x0C from the table at 0x800473D8).
@@ -35,7 +35,7 @@ Tables patched besides the sprites (`tools/english.py`):
 | Rank titles, vertical | 011z: entry 010 0x238, stride 12; 013z: entry 012 0x21C, stride 12; 019z: entry 018 0x1AF6, stride 10 |
 | Rank titles, ranking list | 028z: entry 027 0x9C, stride 12, sprites from 7 |
 | Tower map (005z) | 256 x 85 cells of 16 px, s16, packed at entry 006 0xF238 (RAM 0x6B008), unpacked to 0x12EE00 by 0x8005F030 |
-| READY? | 002z 12-14 hang by their corners, 72 px apart; 13 is stretched sideways over a fixed 64 x 72 quad and pushes 14 along. Keep all three canvases (`full`) and split the word evenly |
+| GET SET ... (`よーい`) | 002z 12-14 hang by their corners, 72 px apart; 13 is stretched sideways over a fixed 64 x 72 quad and pushes 14 along. Keep all three canvases (`full`). A single word in three pieces (READ Y?) shows gaps, so each piece is a word of its own |
 | GAME OVER | entry 020 0x0C, stride 12: sprite of each of the 7 slots, 40 px apart |
 | Phrase pieces (096z) | entry 095 0x548, three s32 each, -1 blank |
 

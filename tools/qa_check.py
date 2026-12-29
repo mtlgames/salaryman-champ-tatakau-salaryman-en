@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = 5  # px, across: the widest miss a word drawn to another width and tilt makes
 TOLERANCE_EDGE = 8  # px, for labels aligned to one side: a kana starts up to 7 px inside its cell
 INSIDE = {  # sprite: the box its text is centred in, inside the sprite
-    "002z 36": (22, 14, 60, 28), "026z 69": (6, 3, 36, 13), "146z 23": (22, 8, 94, 48), "146z 24": (22, 8, 94, 48),
+    "002z 36": (12, 18, 80, 16), "026z 69": (6, 3, 36, 13), "146z 23": (25, 11, 88, 42), "146z 24": (25, 11, 88, 42),
     "151z 17": (5, 4, 98, 24)}
 CHECKS = {
     "smoke": ["tools/skillrun.py", "emu.py", "build/salaryman_en.cue", "--out", "work/qa/smoke", "--route",
@@ -71,9 +71,9 @@ def boxes():
     for key, (x, y, w, h) in INSIDE.items():
         hit = hits[key]
         done = subprocess.run([sys.executable, "-X", "utf8", "tools/skillrun.py", "inkbox.py", hit["frame"],
-                               f"{hit['x'] + x},{hit['y'] + y},{w},{h}", "--diff", "90"],
+                               f"{hit['x'] + x},{hit['y'] + y},{w},{h}", "--diff", "60"],  # the shot can be half faded in
                               cwd=ROOT, capture_output=True, text=True)
-        if done.returncode:
+        if done.returncode or "left 0" in done.stdout or "right 0" in done.stdout:  # 0: the box holds more than text
             out.append(f"{key} in {hit['frame']}: {(done.stdout + done.stderr).strip()}")
     return out
 

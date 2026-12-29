@@ -42,3 +42,6 @@
 - SKILL.md §TSV edits: the Edit tool also drops a space that ends an edit string, so `clear=..:1 ` + `rect=` became `1rect=`. End the edit in the middle of a value.
 - graphics.md §Survey: look at the art behind the text too. The seal in one title card's background read 印 through seven phases; a contact sheet of the 27 backgrounds showed it at once.
 - emulator-qa.md §Visual QA: English | original pairs in one image found what single sheets had not (a number over the last letter of "Time Limit" in every game, a hole in "READY ?"). Use pairs from the first round.
+- emulator-qa.md §Text coverage: a log of drawn sprites doesn't prove they were visible (behind a banner, an idle object in the corner). Comparing the sprite's own pixels with the shot, one colour for each palette index, found every hidden one and picks the best crop for the reviewer (`tools/gfxcover.py:likeness`).
+- emulator-qa.md §Centred text: `inkbox.py` passes with margins 0 and 0 when the box includes a border or a gradient. Treat a margin of 0 as a failure.
+- graphics.md §Edit: a word drawn in pieces that the game stretches (`よーい`) can't hold one English word: "READ Y?" showed gaps. Give each piece a word of its own ("GET", "SET", "...").

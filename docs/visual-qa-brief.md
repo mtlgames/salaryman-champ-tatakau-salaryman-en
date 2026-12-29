@@ -46,6 +46,15 @@ Standing non-bugs, `ok`:
 - the burst behind `Training` blinks between white and blue in both games;
 - title cards: the lines step to the right on purpose, so the last one can stand right of the middle;
 - `PRESS START` drawn over the copyright line, and a sign that reads `FIRE EXTINGUISHER`: as in the original;
+- `GET SET ...`: `SET` is stretched and squeezed sideways and pushes the dots along, as the long bar of `よーい` does;
+- the yellow instructions on the green strip start at its left edge on both discs, so a short one leaves room on the right;
+- rank titles (`Section Chief`, `Rising Star`) scroll up on their boards: a crop can catch one half risen over the edge;
+- a crop on a sprite sheet can catch its picture while it slides or bounces in (the yellow instructions come from the
+  right, `1st` from below), so its place in the crop says nothing. `tools/gfxplace.py` measures where they come to rest;
+- one picture built of several sprites (the bank book) carries the label of one of them on each part;
+- the blue parking signs stand one behind the other, so the front one hides half of `HERE`, as it hides half of the Japanese;
+- street signs a few pixels high in the running and dashing games: too small on a full screen, they have sprite sheets;
+- quiz question 79: `Prince of Stars` is a made-up perfume name in the original too;
 - `CHUG!` bursts cut by the edge of a player's panel: they pop up at random places, the original's are cut the same way;
 - `bar.newhire`: the tour forces `A New Hire Appears!!`, so `THAT'S ALL!` can land on top of it;
 - credits: staff pseudonyms are kept as jokes, `Mo Iiya,` with its comma;

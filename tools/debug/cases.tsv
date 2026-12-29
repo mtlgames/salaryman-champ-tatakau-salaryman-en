@@ -24,13 +24,15 @@ ranking@rank*1,20,21,40,41,60,61	2150	10	-	RANKSHIFT=*
 final_result@rank*1-72	2420	100	-	RANKSHIFT=*
 final_result@second	2420	10	-	SWAP="216:179>180"
 final_result@third	2420	10	-	SWAP="216:179>181"
-attract_rank_down@rank*1,20,21,40,41,60,61	13100	10	-	RANKSHIFT=*
+attract_rank_down@rank*1,2,20,21,40,41,43,58,60,61	13100	10	-	RANKSHIFT=*
 ending@full	9000	10	-	FULL=true
 bar@rule	3400	10	-	SWAP="24:2>0,3>1"
 cliff@rule	3400	10	-	SWAP="24:4>8,5>9"
 phrases@nogood	5400	10	-	SWAP="37:23>16"
 phrases@clear	5400	10	-	SWAP="37:23>24"
 bar@newhire	5400	10	-	SWAP="37:21>29" ;; PLAY="mash"
+phrases@words	5400	10	-	SWAP="84:0>3,6>9,10>12"
+quiz@host	3930	10	-	SWAP="134:46>44"
 phrases@seed*1-8	5400	10	-	SEED=* ;; PLAY="slow"
 speech@seed*1-6	5400	10	-	SEED=* ;; PLAY="slow"
 quiz@seed*1-24	5400	10	-	SEED=*
