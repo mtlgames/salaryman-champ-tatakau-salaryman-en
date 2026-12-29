@@ -14,7 +14,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/smoke --route tools/routes/boot.txt --smoke` (ends on the title; original disc: `"rom/Salaryman Champ - Tatakau Salaryman (Japan).cue"`)
 - Warp:     `python -X utf8 tools/skillrun.py emu.py build/salaryman_en.cue --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames N --debugger` (names and N: `tools/debug/scenes.tsv`; all states: phase-2 check in `docs/status.json`; never ask the user to play to a scene)
-- Release:  `python -X utf8 tools/release.py --version X.Y` (not written yet: phase 9; never publish without the user)
+- Release:  `python -X utf8 tools/release.py --version 1.0` (local xdelta and ZIP in `release/`, needs QA records and playtests in `docs/bugs.md`. Never publish without the user.)
 - Unpack:   from `work/disc/`: `../../tools/mkpsxiso/*/dumpsxiso.exe -x tree -s layout.xml "../../rom/Salaryman Champ - Tatakau Salaryman (Japan).cue"` (relative `-x`, or the rebuild packs the wrong tree)
 
 ## Paths

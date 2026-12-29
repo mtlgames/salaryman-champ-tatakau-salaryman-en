@@ -16,3 +16,4 @@ D1-D8 come from the owner's standing answers for harness runs, given before the 
 | D6 | 2026-12-28 | Specs and plans | need approval, pre-approved | Pre-approved: carry on through every checkpoint. Never create a GitHub release or change the repo's visibility; the run ends at a built and verified release zip. |
 | D7 | 2026-12-28 | Existing saves or savestates | - | None provided: build the debug tool. |
 | D8 | 2026-12-28 | Review agent | claude, codex, opencode, antigravity | codex, through the skill's `review_agent.py` / `vqa.py`. |
+| D9 | 2026-12-29 | Local release scope under D6 | change original presentation or keep it and document limits | Unattended default for v1.0. Preserve the original uppercase keyboard, brief badge overlaps, unreadable background marks and audio. Keep the main title in the 21-cell save slot. Document the PCSX-Redux movie limitation and separate frame review in both READMEs. D5 covers the logo. Hardware playback remains untested. |

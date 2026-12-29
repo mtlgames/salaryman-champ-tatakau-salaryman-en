@@ -45,3 +45,6 @@
 - emulator-qa.md §Text coverage: a log of drawn sprites doesn't prove they were visible (behind a banner, an idle object in the corner). Comparing the sprite's own pixels with the shot, one colour for each palette index, found every hidden one and picks the best crop for the reviewer (`tools/gfxcover.py:likeness`).
 - emulator-qa.md §Centred text: `inkbox.py` passes with margins 0 and 0 when the box includes a border or a gradient. Treat a margin of 0 as a failure.
 - graphics.md §Edit: a word drawn in pieces that the game stretches (`よーい`) can't hold one English word: "READ Y?" showed gaps. Give each piece a word of its own ("GET", "SET", "...").
+- emulator-qa.md §Agent playtest: `play.py` parses `-*900` as an option. Start this PS1 game with `--wait 900`, then use `start --wait 300` on the next turn.
+- pipeline.md §Release: a harness re-runs the exact release command. Stage the ZIP with fixed member timestamps and compare it with any previous package before replacing files.
+- pipeline.md §Release: xdelta3 exited 1 without diagnostics under memory pressure even with a 179 MiB PS1 track. The template's coarse index (`-C 16,8,4,128,16,64,128`) passed reapplication and patchaudit with the same source and target windows.

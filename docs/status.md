@@ -2,8 +2,12 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9. Release: not started. Phases 0-8 are done. Last build: `build/salaryman_en.cue` (2026-12-29,
-  `build.py --english`), BIN SHA-1 `8bd364596b203bcd79399db21b8436242e7a3bbe`.
+- **Phase:** 9. Complete. `python -X utf8 tools/release.py --version 1.0` exited 0 on 2026-12-29.
+  Cold boot passed on `build/salaryman_en.cue` (14:32 Sydney time). BIN SHA-1 `8bd364596b203bcd79399db21b8436242e7a3bbe`.
+  The patch reproduced the tested BIN byte for byte from the clean dump, passed patchaudit and went into
+  `release/Salaryman_Champ_EN_v1.0.zip` with only README.md. ZIP size 7,147,175 bytes,
+  SHA-1 `ce38d86aba6095e6f9abbcc240c1ed86cdd440de`. All four story chapters passed and no scenes need a re-tour.
+- **Next:** No remaining harness phases. The package stays local. Never publish without the owner.
 - **Phase 8:** `python -X utf8 tools/qa_check.py` (90 seconds) is the check; `tools/qa_round.py` makes its tours, sheets
   and chunks (`work/qa/`, not in git). Both discs were toured from cold boots: 47 scenes, the 27 games idle and with two
   ways of playing, the forced cases of `tools/debug/cases.tsv` (261 runs a disc), and every quiz question (English disc).
@@ -14,8 +18,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
   into each other (`SPEECH_CODE` in `tools/english.py`); labels placed by their corner that had slid left; signs and
   bubbles whose letters touched the frame; graphics rows the survey had missed; `よーい`, now `GET SET ...`, because the game
   stretches its middle piece and `READY?` came out as `READ Y?`.
-  - Not proven by the tours: the opening movie (below), and play by a person: the games were played by idle, mashing and
-    slow scripts only. The agent playtest belongs to phase 9.
+  - The tours did not check movie playback or human input. Phase 9 added five interactive agent sessions on this disc.
   - A tour run is kept for a new disc when the program and every archive entry it read are the same (`tools/runs.py`).
     Entries 002 and 004 are read by every scene, so a change there repeats the whole tour (15 to 60 minutes, depending on
     how many emulator slots other projects use).
@@ -41,8 +44,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
     now wants exactly one manifest row per chapter, with the current path and hash.
   - Opening movie: codex passed 118 original/English frame pairs (`work/qa/movie/`, not in git); all 911 frames of the built
     disc's movie decode in ffmpeg. Never seen playing (below).
-- **Next:** phase 9. Write `tools/release.py` from the skill's `assets/release.py`, run the agent playtest on the release
-  candidate, take the four page screenshots, fill in the README, build and verify the zip. Never publish without the user.
+- **Release evidence:** `docs/bugs.md` records the four quiz and session chapters, menu and curry playtests.
+  The project-page shots came from the English tour under `work/qa/raw/` at title 1250, quiz 3840, stamping 3780
+  and options 1700. Codex approved all four in `work/qa/page-review.tsv`.
+  The preliminary `pre`, `pre2` and `pre3` manifests under `work/qa/` are retired. The final tour covers the
+  scene pairs (using a dot in place of @), sprites and 27 title cards. Keep the final and story manifests,
+  verdicts and raw runs for release verification.
 - **Open bugs:**
   - Emulator: the opening movie does not decode in PCSX-Redux (black until Start; no movie frame in VRAM at frame 2000). A translated movie has to be checked outside the emulator (`docs/re/movies.md`).
 - **Waiting on the user:** non-blocking:
