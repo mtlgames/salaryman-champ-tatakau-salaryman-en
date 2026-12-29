@@ -6,7 +6,7 @@ Fight your way from Debt Hell to Tycoon in 27 minigames for one to three players
 ![Title](docs/screenshots/01-title.png) ![Quiz](docs/screenshots/02-quiz.png)
 ![Stamping game](docs/screenshots/03-stamping.png) ![Options](docs/screenshots/04-options.png)
 
-Version 1.0 is a local build. No release has been published. The repository contains the translation and tools.
+**[Download the English patch v1.0](../../releases/latest)**. This repository contains the translation and tools.
 You need your own dump of the Japanese game. Please share only the patch.
 
 [Report a bug](../../issues/new/choose) with your emulator, patch version and a screenshot or savestate.
