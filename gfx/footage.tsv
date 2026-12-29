@@ -95,11 +95,11 @@ frames	art	place	opts	jp	en
 396-399	ink	311,37,13,34	scroll=-5.3 dark=30 rot=90 pixel font=Micro5-Regular.ttf size=11 fill=60,50,50	（品書き）	BEER
 389-398	161z:10	294,33,0.98,0.97	scroll=-5.3 track=3 clip=310,33,440,120 follow whole	イッキ	CHUG!
 # Spinning clips 456-480
-456	051z:5	95,8.5,1.12,1.1,-31	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
-457	051z:5	101,6,1.12,1.08,-28	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
-458	051z:5	108,2,1.1,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
-459	051z:5	106,6,1.18,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
-460	051z:5	114,2,1.14,1.08,-22	track=1	大売り出し ジコ 死亡	BIG SALE, HURT, DEAD
+456	051z:5	95,8.5,1.12,1.1,-31	track=1	大売り出し ジコ 死亡	BIG SALE, HIT, RIP
+457	051z:5	101,6,1.12,1.08,-28	track=1	大売り出し ジコ 死亡	BIG SALE, HIT, RIP
+458	051z:5	108,2,1.1,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HIT, RIP
+459	051z:5	106,6,1.18,1.08,-25	track=1	大売り出し ジコ 死亡	BIG SALE, HIT, RIP
+460	051z:5	114,2,1.14,1.08,-22	track=1	大売り出し ジコ 死亡	BIG SALE, HIT, RIP
 461	066z:6	191,199,1.14,1.06,29	slack=90	梅田さん！	Umeda-san!
 462	066z:6	198,182,1.14,1.06,26	slack=110 own	梅田さん！	Umeda-san!
 463	066z:6	205,165.2,1.14,1.06,21	slack=90	梅田さん！	Umeda-san!

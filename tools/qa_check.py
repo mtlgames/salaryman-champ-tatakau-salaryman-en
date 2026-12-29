@@ -4,6 +4,7 @@
 
 - smoke: a cold boot reaches the title;
 - sprites: every redrawn sprite was on screen in a tour of this very disc (tools/gfxcover.py);
+- places: labels rest on the screen where the original's rest (tools/gfxplace.py);
 - quiz: every question was on screen, its pixels are the font's, its text is the script's; textcover.py finds no string
   that was never read (tools/quiztour.py check);
 - centring: labels centred in the original are centred on the same spot, labels aligned left start where the original's
@@ -24,13 +25,15 @@ import gfxcover
 
 ROOT = Path(__file__).resolve().parents[1]
 TOLERANCE = 5  # px, across: the widest miss a word drawn to another width and tilt makes
+TOLERANCE_EDGE = 8  # px, for labels aligned to one side: a kana starts up to 7 px inside its cell
 INSIDE = {  # sprite: the box its text is centred in, inside the sprite
-    "002z 36": (22, 14, 60, 28), "026z 69": (6, 3, 36, 13), "146z 23": (22, 8, 90, 48), "146z 24": (22, 8, 90, 48),
+    "002z 36": (22, 14, 60, 28), "026z 69": (6, 3, 36, 13), "146z 23": (22, 8, 94, 48), "146z 24": (22, 8, 94, 48),
     "151z 17": (5, 4, 98, 24)}
 CHECKS = {
     "smoke": ["tools/skillrun.py", "emu.py", "build/salaryman_en.cue", "--out", "work/qa/smoke", "--route",
               "tools/routes/boot.txt", "--smoke"],
     "sprites": ["tools/gfxcover.py", "en", "work/qa/raw"],
+    "places": ["tools/gfxplace.py", "work/qa/raw", "work/qa/raw_jp"],
     "quiz": ["tools/quiztour.py", "check"],
     "verdicts": ["tools/skillrun.py", "qa_gate.py", "check", "work/qa/manifest.tsv", "work/qa/verdicts"],
 }
@@ -52,9 +55,12 @@ def off_centre():
         if name not in blocks:
             blocks[name] = [gfx.Block(gfxcover.raw_block(gfxcover.DISCS[d], name)).sprites for d in ("jp", "en")]
         old, new = (span(sprites[i]) for sprites in blocks[name])
-        miss = new[0] - old[0] if opts.get("align") == "l" else (sum(new) - sum(old)) / 2
+        edge = {"l": 0, "r": 1}.get(opts.get("align"))
+        if "w" in opts and "mid" not in opts and edge is None:
+            edge = 0  # w= sets a new width from the left edge
+        miss = (sum(new) - sum(old)) / 2 if edge is None else new[edge] - old[edge]
         count += 1
-        if abs(miss) > TOLERANCE:
+        if abs(miss) > (TOLERANCE if edge is None else TOLERANCE_EDGE):
             out.append(f"{name} {i} {row['en']!r}: {miss:+} px from the original's place")
     return out, count
 

@@ -21,7 +21,7 @@ block	sprites	style	opts	jp	en
 004z	7	rule_green	size=40	点！	or more!
 004z	8	rule_teal	size=40	制限時間は	Time Limit:
 004z	9	rule_teal	size=38	秒！	seconds!
-004z	10	rule_teal	size=44	万円！	0,000 yen!
+004z	10	rule_teal	size=44 w=116	万円！	0,000 yen!
 004z	11	rule_teal	size=40	以下がクリア！	or less to clear!
 004z	12+13	rule_teal	size=44	逃げ切ったらクリア！	Get Away to Clear!
 005z	184	stamp	frame angle=7 size=34	１位	1ST
@@ -49,7 +49,7 @@ block	sprites	style	opts	jp	en
 021z	1	gameover	size=36	む	ME
 021z	2	gameover	size=36	お	OV
 021z	3	gameover	size=36	ば	ER
-021z	4	gameover	size=40	～	~
+021z	4	gameover	why=decoration(a_wavy_line,_no_word)	～	=
 023z	2	plain	keep clear=0,0,34,15:11 rect=0,0,34,15 fill=15 align=l size=17	世寿	CESS
 023z	2	plain	keep clear=0,17,20,9:11 clear=38,40,35,8:11 rect=32,38,44,11 fill=15 size=11	ぶんしつ	Branch
 023z	3	plain	keep clear=43,7,33,15:6 rect=43,8,34,15 fill=8 size=15 align=l	医院	Clinic
@@ -100,7 +100,7 @@ block	sprites	style	opts	jp	en
 024z	47	credit	size=24 w=176 mid	菅谷恵	Megumi Sugaya
 024z	49	credit1	size=24 w=232 mid	株式会社サクセス	SUCCESS Corporation
 024z	50	credit1	size=24 w=192 mid	コナミ株式会社	KONAMI Co., Ltd.
-026z	10	stamp_ring	keep oval=32,32,24,24:0 rect=9,12,46,40 size=17	もっとがんばろう	Try/Harder!
+026z	10	stamp_ring	keep oval=32,32,25,25:0 rect=9,12,46,40 size=17	もっとがんばろう	Try/Harder!
 026z	11	best	size=15	ベスト	BEST
 026z	12	stamp_ring	keep clear=17,2,30,50:0 rect=13,10,38,40 size=17	よくできました	Well/Done!
 026z	69	key	keep clear=8,1,30,16:13 rect=4,1,38,16 size=17	戻る	Back
@@ -169,8 +169,8 @@ block	sprites	style	opts	jp	en
 047z	0	banner	size=22 align=l	連打で走れ！	Mash to run!
 047z	1	banner	size=22 align=l	でジャンプ！	Jump!
 051z	4	tiny	keep clear=49,0,34,5:4 rect=49,0,34,5 fill=14	たたサラ	TATASALA
-051z	5	tiny	keep clear=112,53,14,7:10 rect=111,53,16,7 fill=14	ジコ	HURT
-051z	5	tiny	keep clear=112,61,14,6:10 rect=111,61,16,6 fill=14	死亡	DEAD
+051z	5	tiny	keep clear=112,53,14,7:10 rect=112,53,14,7 fill=14	ジコ	HIT
+051z	5	tiny	keep clear=112,61,14,6:10 rect=112,61,14,6 fill=14	死亡	RIP
 051z	5	tiny	keep wipe=50,59,12,66:13:1 rect=52,62,11,58 rot=90 over=13 fill=1	大売り出し	BIG SALE
 052z	0	banner	size=22 align=l	ひたすら連打！	Mash like mad!
 056z	7	tiny	keep clear=59,13,34,6:9 clear=58,12,1,8:15 clear=93,12,1,8:15 clear=59,12,34,1:15 clear=59,19,34,1:15 clear=94,13,2,8:5 clear=60,20,34,1:5 rect=60,13,33,6 fill=10	たたサラ	TATASALA
@@ -205,7 +205,7 @@ block	sprites	style	opts	jp	en
 061z	43	preview	size=34	♯試聴♪	Preview
 062z	0	banner	size=22 align=l	鳴ってる電話をとれ！	Pick up the ringing phone!
 066z	4	tiny	keep wipe=70,15,14,9:7:2,8 rect=70,16,14,7 fill=2	もえ(るゴミ), cut off by the edge	TRA
-066z	6	bubble	keep oval=43,22,39,18:1 rect=6,8,76,28 fill=6 size=18	梅田さん！	Umeda-san!
+066z	6	bubble	keep oval=43,22,39,18:1 clear=76,27,4,4:1 rect=9,8,70,28 fill=6 size=17	梅田さん！	Umeda-san!
 066z	26	name	size=28	梅田 好男	Yoshio Umeda
 067z	0	banner	size=22 align=l	梅田さんをおぼえろ！	Memorize Umeda-san!
 067z	1	banner	size=22 align=l	梅田さんなら	If it's Umeda-san
@@ -218,7 +218,7 @@ block	sprites	style	opts	jp	en
 077z	2	banner	size=22 align=l	それ以外は	Anything else
 081z	10	bold	keep oval=12,12,8,8:0 rect=3,3,18,18 fill=1 size=12	印	OK
 082z	0+1	banner	join size=22 align=l	番号順にボタンを押せ！	Press in number order!
-086z	56	plain	keep clear=4,6,21,52:5 rect=4,6,21,52 rot=90 fill=1 size=12 lead=9 xmin=0.45	消火器	FIRE/EXTINGUISHER
+086z	56	tiny	keep clear=4,6,21,52:5 rect=4,6,21,52 rot=90 fill=1 lead=8	消火器	FIRE/EXTINGUISHER
 087z	0	banner	keep clear=0,0,74,24:0 clear=134,0,90,24:0 rect=0,0,72,24 size=22 align=r	課長は○○	Chief?
 087z	0	banner	keep rect=136,0,88,24 size=22 align=l	を連打！	Mash!
 087z	1	banner	keep clear=0,0,98,24:0 clear=126,0,90,24:0 rect=0,0,96,24 size=22 align=r	ダルマは○	Daruma?
@@ -272,8 +272,8 @@ block	sprites	style	opts	jp	en
 101z	27	checkup	size=24	とめて	Hold
 101z	28	checkup	size=24	すって	In
 102z	0	banner	size=22 align=l	指示と同じ色を押せ！	Match the cue's color!
-106z	23	plain	keep clear=3,13,27,14:2 rect=2,12,29,16 fill=15 size=13	重要	VITAL
-106z	24	plain	keep clear=3,13,27,14:2 rect=2,12,29,16 fill=15 size=13	重要	VITAL
+106z	23	plain	keep clear=3,13,27,14:2 rect=5,12,23,16 fill=15 size=11	重要	VITAL
+106z	24	plain	keep clear=3,13,27,14:2 rect=5,12,23,16 fill=15 size=11	重要	VITAL
 107z	0	banner	size=22 align=l w=120	を撃て！	Shoot these!
 107z	1	banner	size=22 align=l w=232	を撃つと減点！	Hit this and lose points!
 111z	5	tiny	keep clear=29,8,5,9:1 rect=28,9,7,7 fill=7	円	¥
@@ -329,10 +329,10 @@ block	sprites	style	opts	jp	en
 146z	19	reply	size=22	思う思う	Yes, yes!
 146z	20	reply	size=22	怒るなよ	Calm down!
 146z	21	reply	size=22	ねるなよ	Stay awake!
-146z	23	drunk	keep clear=24,8,86,48:5 rect=22,6,90,52 fill=13 size=22	そう思うだろ？	Don't you/think so?
-146z	24	drunk	keep clear=24,8,86,48:5 rect=22,6,90,52 fill=13 size=22	かーっ頭にきた！！	Argh! That/burns me up!!
+146z	23	drunk	keep clear=24,8,86,48:5 rect=27,6,84,52 fill=13 size=20	そう思うだろ？	Don't you/think so?
+146z	24	drunk	keep clear=24,8,86,48:5 clear=23,12,92,40:5 rect=27,6,84,52 fill=13 size=20	かーっ頭にきた！！	Argh! That/burns me up!!
 147z	0	banner	size=22 align=l	愚痴にこたえろ！	Answer the gripes!
-151z	17	drunk	keep clear=4,3,100,26:1 rect=3,3,102,26 fill=15 size=16	あちらから	From over there.
+151z	17	drunk	keep clear=4,3,100,26:1 rect=6,3,95,26 fill=15 size=15	あちらから	From over there.
 152z	0	banner	size=22 align=l w=176	♥で止めろ！	Stop it on the {0,0,24,24}!
 156z	9	tiny	keep wipe=24,83,21,12:10:1,3,5 rect=23,84,20,9 fill=1	えん	yen
 157z	0	banner	size=22 align=l	音符を集めよう！	Collect the notes!

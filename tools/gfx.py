@@ -923,7 +923,6 @@ ADJOINING = {
     ("106z", "24"): (2, "folder outline"),
     ("111z", "6"): (2, "banknote border"),
     ("121z", "10"): (9, "banner cloth shading"),
-    ("146z", "24"): (4, "speech bubble rim"),
     ("156z", "9"): (4, "sleeve behind the price"),
     ("161z", "25"): (7, "paper border and tape"),
 }

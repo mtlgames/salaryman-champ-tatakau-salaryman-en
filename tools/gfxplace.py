@@ -22,7 +22,11 @@ import gfx
 import gfxcover
 
 ACROSS, DOWN = 8, 12  # px: other letter shapes, descenders, a line less
-MOVED = {}
+COLUMNS = {"005z": 96}  # drawn once per player, this far apart: which player gets which stamp differs per run
+MOVED = {  # placed otherwise on purpose, or never standing still: looked at on the sheets
+    **{("002z", i): "slides across the screen" for i in (12, 13, 14)},
+    **{("021z", i): "GAME OVER has its own layout" for i in range(5)},
+    **{("126z", i): "the speech's pieces have their own spacing (SPEECH_CODE)" for i in range(5, 35)}}
 
 
 def ink(sprite):
@@ -87,6 +91,8 @@ def main():
                 x = [p[:, edge] if edge is not None else p[:, :2].mean(1) for p in (en, jp)]
                 y = [p[:, 2:].mean(1) for p in (en, jp)]
                 across, down = (np.abs(np.subtract.outer(*v)) for v in (x, y))
+                if step := COLUMNS.get(block):
+                    across = np.minimum(across % step, step - across % step)
                 judged.add((block, i))
                 if not ((across <= ACROSS) & (down <= DOWN)).any() and (block, i) not in MOVED:
                     n = np.unravel_index((across + down).argmin(), across.shape)

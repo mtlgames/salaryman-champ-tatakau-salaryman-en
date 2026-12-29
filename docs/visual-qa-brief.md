@@ -3,10 +3,10 @@
 You review contact sheets from a translated build's QA tour and give each one a verdict. Read-only on everything
 except your one verdict file: no edits to the repo, no git, no subagents.
 
-## The sheets
-Each sheet is an English | Japanese pair: the left half is the translated build, the right half the original game at the
+## Judge
+(`vqa.py` passes on only what follows this heading.) Each sheet is an English | Japanese pair: the left half is the translated build, the right half the original game at the
 same frames. The game shows chance events, so a twin can hold another person, question or phrase, or be a few frames off.
-- `<scene>_<n>`, `<scene>@<case>_<n>`, `titles_<n>`: three full screens at twice their size, in the order they came.
+- `<scene>_<n>`, `<scene>.<case>_<n>`, `titles_<n>`: three full screens at twice their size, in the order they came.
 - `sprites_<block>_<n>`: pieces of screens, each redrawn picture where the game shows it, enlarged. The yellow label is
   its number and the English it should say, `/` for a line break. The label is not part of the game.
 - `quiz-text_<n>`: the question and answer boxes of six quiz questions, English only; the yellow label is the question's
@@ -14,7 +14,6 @@ same frames. The game shows chance events, so a twin can hold another person, qu
 - `card-title_01`: the console's memory card screen. Only the save's title in the strip below is ours; the rest is the
   console's own Japanese.
 
-## Judge
 An `issue` is any of:
 - Japanese still visible in the English half (list below: what stays);
 - text overflowing a box, clipped by a frame, or running off the screen where the original's doesn't;
@@ -42,6 +41,9 @@ Standing non-bugs, `ok`:
 - `KIRIM`, `TATASALA`, `SUCCESS`, `BUNSHITSU`: the original's own Latin lettering or a kept joke;
 - on a sprite sheet, a picture shown in another one's place (`Try Harder!` twice, `NO GOOD!` over a face, a street sign in
   an odd spot, `Controller Port 2-A` beside Player 1): the tour forces rare pictures onto the screen. Judge the picture.
+- `PRESS START` drawn over the copyright line, and a sign that reads `FIRE EXTINGUISHER`: as in the original;
+- `CHUG!` bursts cut by the edge of a player's panel: they pop up at random places, the original's are cut the same way;
+- `bar.newhire`: the tour forces `A New Hire Appears!!`, so `THAT'S ALL!` can land on top of it;
 - credits: staff pseudonyms are kept as jokes, `Mo Iiya,` with its comma;
 - `The phrases game` offers wrong wordings on purpose ("I am much a bridge."), and quiz answers can be jokes.
 
